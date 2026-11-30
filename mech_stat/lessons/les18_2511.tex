@@ -1,0 +1,232 @@
+
+\lesson{25/11}
+All permutations in the same conjugacy class, i.e. all $P'=QPQ^{-1}$, give the
+same result, since they are characterized by the same cycles (cfr with group
+theory): the conjugacy class of the identity, for example has $\delta_\mathbb{I}
+=1$ and the $f$'s are all $f_{ii}=1$, so their integral is simply $V^N$
+\[
+    Z = \frac{1}{V_T^N}\frac{1}{N!}\left\{V^N+...\right\}
+\]
+The second conjugacy class has just one exchange, one can choose as a
+representative the permutation $1\leftrightarrow2$ and there are
+$\binom{N}{2}$ equivalent possibilities: for these permutations
+$\delta_P = \pm 1$ for bosons and fermions respectively
+\[
+    \pm\binom{N}{2}\int_{}^{} \dd^3x_1...\dd^3x_N f_{12}f_{21}f_{33}...f_{NN} = 
+    \pm\binom{N}{2}V^{N-2}\int \dd^3x_1\dd^3x_2\exp\left[ -\pi \frac{\mathbf{|x_1-
+    x_2|^2}}{\lambda_T^2} -\pi \frac{\mathbf{|x_2-x_1|^2}}{\lambda_T^2}\right]
+\]
+The integral is explicitely
+\[
+    I = \int_{}^{} \dd^3x_1\dd^3x_2 \exp\left[ -2\pi\frac{|\mathbf{x_{12}}|^2}
+    {\lambda_T^2} \right]
+\]
+one can use coordinates $\mathbf{x_{cm}}=\frac{\mathbf{x_1+x_2}}{2}$ and
+$\mathbf{x_{12}}=\mathbf{x_2-x_1}$, whose Jacobian is $\mathbb{I}$,
+\[
+    I = \int_{}^{} \dd^3x_{cm}\dd^3x_{12} e^{-2\pi\frac{|\mathbf{x_{12}}|}{\lambda
+    _T^2}}=V\left(\frac{\lambda_T}{2}\right)^{3/2}
+\]
+So the partition function is
+\[
+    Z = \frac{1}{N!}\left(\frac{V}{V_T}\right)^N\left\{1\pm\binom{N}{2}
+        \frac{1}{2^{3/2}}\frac{V_T}{V}+...\right\}
+\]  
+$1$ is the classical result, then there are corrections which depend on the
+``statistical interaction" that are $O\left(\frac{V_T}{V}\right)$, i.e. they
+are suppressed in the high temperature limit ($V_T<<V$).
+
+The general expression is very complicated, so, unintuitively, for quantum systems
+it is better to use the \textit{grand-canonical ensemble}.
+\subsection{Grand-canonical ensemble}
+\subsubsection{Limitations of the Canonical ensemble}
+While using the occupation numbers to identify the microstate, the constraint
+of a fixed number of particles must be imposed and renders the sum
+\[
+    Z = \sum_{\{n_a\}} e^{-\beta\sum_{a}^{} n_a\varepsilon_a}  
+\]
+non factorizable and not easy to work with. Note that for classical systems
+the canonical approach yielded a factorizable $Z$.
+\subsubsection{Constructing the ensemble}
+In this ensemble, the system is \textit{open and non-isolated}, i.e. energy
+\textit{and} matter can be exchanged with the external chemical/thermal ``bath":
+this bath is ``bigger'' than the system and so the equilibrium of the system is
+given by its chemical potential and temperature.
+
+To determine the form of $P(\nu)$ at equilibrium, Gibbs' entropy must be
+maximized:
+\[
+    S[P]=-k\sum_{\nu}^{} P(\nu)\ln P(\nu)
+\]
+with constraints
+\[
+    \sum_{\nu}^{} P(\nu) = 1,\quad \left\langle E\right\rangle = \sum_{\nu}
+    P(\nu)E_\nu = \bar E,\quad \left\langle N\right\rangle =\sum_{\nu}^{} P(\nu)
+    N_\nu = \bar N
+\]
+where the ``bar'' quantities are TD values.
+
+As always, the technique is to use Lagrange multipliers:
+\[
+    \tilde S[P]=-k\sum_{\nu}^{} P(\nu)\ln P(\nu) + \alpha_0\left(\sum_{\nu}^{}
+    P(\nu)-1\right)+\alpha_E\left(\sum_{\nu} P(\nu)E_\nu-\bar E\right) +
+    \alpha_N\left(\sum_{\nu}^{} P(\nu)N_\nu-\bar N\right)
+\]
+Taking a small, arbitrary variation $\delta P$ yields
+\[
+    0 = \delta\tilde S[P]=\sum_{\nu}^{} \delta P(\nu)
+    \left\{-k\ln P(\nu)-k+\alpha_0+\alpha_EE_\nu +\alpha_NN_\nu\right\},\;\forall
+    \delta P(\nu),
+\]
+so the argument of the sum must be identically null:
+\[
+    \ln P(\nu) = \frac{\alpha_0-k}{k} + \frac{\alpha_E}{k}E_\nu +\frac{\alpha_N}
+    {k}N_\nu\to P(\nu) = e^{\frac{\alpha_0}{k} -1}\exp\left[
+    \frac{\alpha_E}{k}E_\nu+\frac{\alpha_N}{k}N_\nu \right]
+\]
+Calling the $\nu$-independent exponential $\frac{1}{Q}$, the constraints need
+to be fixed:
+\begin{gather*}
+    \sum_{\nu} P(\nu) = 1 \iff Q = \sum_{\nu} \exp\left[ \frac{\alpha_E}{k}
+    E_\nu + \frac{\alpha_N}{k}N_\nu\right]
+\end{gather*}
+The entropy can be rewritten as
+\[
+    S = -k\sum_{\nu}^{} P(\nu)\left(\frac{\alpha_E}{k}E_\nu+\frac{\alpha_N}{k}
+    -\ln Q\right) = -\alpha_E \left\langle E\right\rangle - \alpha_N\left\langle 
+    N\right\rangle + k \ln Q
+\]
+The other 2 constraints only identify $\left\langle E\right\rangle,\left\langle N
+\right\rangle$ with their TD counterpart: the TD equations of state impose
+\[
+    \eval{\pdv[]{S}{\bar E}}_{V,N} =\frac{1}{T},\;\eval{\pdv[]{S}{\bar N}}_{V,E}=
+    \frac{-\mu}{T}
+\]
+so the multipliers can be identified as
+\[
+    \alpha_E = -\frac{1}{T},\quad \alpha_N = \frac{\mu}{T}.
+\]
+So for the grand-canonical ensemble the probability is
+\[
+    \boxed{P(\nu) = \frac{1}{Q} \exp\left[ -\beta\left(E_\nu -\mu N_\nu\right)
+    \right],\; Q = \sum_{\nu} e^{-\beta(E_\nu-\mu N_\nu)}}
+\]
+The quantity
+\[
+    z := e^{\beta\mu}
+\]
+is called \textit{fugacity}, so
+\[
+    P(\nu) = \frac{1}{Q} z^{N_\nu}e^{-\beta E_\nu},\; Q = 
+    \sum_{\nu}^{} z^{N_\nu}e^{-\beta E_\nu}.
+\]
+Since
+\[
+    S = \frac{E}{T} - \frac{\mu}{T}N +k\ln Q,
+\]
+the meaning of $Q$ can be found by inverting
+\[
+    -kT\ln Q = E-TS-\mu N:=\bar\omega
+\]
+which is the grand-canonical potential, expressed as a Legendre transform
+\[
+    Q(T,V,\mu) = \exp(-\beta\bar\omega(T,V,\mu)),\;\bar\omega = -\frac{1}{\beta}
+    \ln Q
+\]
+so $Q$ can be found from statistical mechanics and from it the grand-canonical
+potential can be determined, from which one can compute
+\begin{gather*}
+    S = - \eval{\pdv[]{\bar\omega}{T}}_{V,\mu},\\
+    \left\langle N\right\rangle = -\eval{\pdv[]{\bar\omega}{\mu}}_{T,V},\\
+    p = -\frac{\bar\omega}{V}.
+\end{gather*}
+The TD energy is
+\[
+    \left\langle E\right\rangle =\bar\omega + TS+\mu N=\bar\omega
+    -T\pdv[]{\bar\omega}{T}-\mu\pdv[]{\bar\omega}{\mu}=\bar\omega +\beta
+    \pdv[]{\bar\omega}{\beta} - \mu\pdv[]{\bar\omega}{\mu}=
+    \eval{\pdv[]{}{\beta} \left(\beta\bar\omega\right)}_{V,\mu} - \mu \eval{\pdv[]
+    {\bar\omega}{\mu}}_{T,V}
+\]
+By using the fugacity instead of $\mu$ this becomes even simpler
+\[
+    \left\langle E\right\rangle = \sum_{\nu}^{} P(\nu)E_\nu = 
+    \frac{1}{Q}\sum_{\nu}^{} z^{N_\nu}e^{-\beta E_\nu} E_\nu=\frac{1}{Q}
+    \left(-\pdv[]{Q}{\beta}\right)_{V,z}=\eval{-\pdv[]{}{\beta}\ln Q}_{V,z}=
+    \eval{\pdv[]{}{\beta}\left(\beta\bar\omega\right)}_{V,z}.
+\]
+Then
+\[
+    \left\langle N\right\rangle = \sum_{\nu}^{} P(\nu)N_\nu = \frac{1}{Q}
+    \sum_{\nu}^{} N_\nu z^{N_\nu}e^{-\beta E_\nu}= \eval{\frac{1}{Q} z \pdv[]
+    {Q}{z}}_{T,V}=-\beta z \eval{\pdv[]{\bar\omega}{z}}_{T,V}.
+\]
+As for the canonical ensemble, one can prove (see the notes) that the variances
+of $E$ and $N$
+\begin{gather*}
+    \sigma^2_E\sim N,\; \frac{\sigma_E}{\left\langle E\right\rangle }\sim
+    \frac{1}{\sqrt{N}}\\
+    \sigma^2_N\sim N,\; \frac{\sigma_N}{\left\langle N\right\rangle }\sim
+    \frac{1}{\sqrt{N}}
+\end{gather*}
+are suppressed in the TD limit.
+
+All sums over $\nu$ can be seen as $\sum_{N}^{} \sum_{\nu_N}^{} $, where $\nu_N$
+are microstates with fixed $N$:
+\[
+    Q = \sum_{N}^{} \sum_{\nu_N}^{} e^{-\beta E_{\nu_N}}e^{\beta\mu N} = 
+    \sum_{N}^{} z^N Z(T,V,N)
+\]
+which is the canonical partition function! So $Q$ is the \textit{
+generating function} for the canonical partition function.\\
+
+\textbf{Example} classical ``gas''\\
+Consider a classical system of identical, non-interacting particles: the
+canonical partition function was found to be
+\[
+    Z_N = \frac{1}{N!}(Z_1)^N
+\]
+so 
+\[
+    Q = \sum_{N=0}^{\infty} z^NZ_N = \sum_{N=0}^{\infty} \frac{(zZ_1)^N}{N!} = 
+    e^{zZ_1}
+\]
+where
+\[
+    Z_1 = \sum_{a}^{} e^{-\beta\varepsilon_a}
+\]
+or, in the case of continuous energies, an integral.
+
+The grand-canonical potential is
+\[
+    \bar\omega=-\frac{1}{\beta}\ln Q = -\frac{z}{\beta}Z_1
+\]
+and from this, one gets
+\begin{gather*}
+    \left\langle N\right\rangle =-\beta z \eval{\pdv[]{\bar\omega}{z}}_{T,V} = 
+    zZ_1=\sum_{a}^{} \frac{z}{e^{\beta\varepsilon_a}}.
+\end{gather*}
+Recall that
+\[
+    N_\nu = \sum_{a} n_a \to \left\langle N\right\rangle = \sum_{a}^{}
+    \left\langle n_a\right\rangle 
+\]
+where $n_a$ are occupation numbers; by comparison, the average occupation number
+\[
+    \left\langle n_a\right\rangle = \frac{z}{e^{\beta\varepsilon_a}}
+\]
+So more energetic levels are less occupied, as $\left\langle n_a\right\rangle $
+goes down exponentially.
+\subsection{Grand-canonical ensemble for identical particles}
+For identical particles the sums should be over $\{n_a\}$, so
+\[
+    Q = \sum_{\{n_a\}} e^{-\beta E_\nu -\mu N_\nu}=
+    \sum_{\{n_a\}} \exp\left[ -\beta\sum_{a}^{} n_a (\varepsilon_a-\mu)\right]=
+    \sum_{\{n_a\}}\prod_{a}^{} e^{-\beta n_a(\varepsilon_a-\mu)}
+\]
+For fermions, the occupation numbers are $n_a=0,1$, so the sums are easy:
+\[
+    Q=\sum_{n_0=0}^{1} e^{-\beta n_0(\varepsilon_0-\mu)}\sum_{n_1=0}^{1}e^{-\beta n_1
+    (\varepsilon_1-\mu)}... = \prod_{a} (1+e^{-\beta(\varepsilon_a-\mu)})
+\]
+and so it is factorized!

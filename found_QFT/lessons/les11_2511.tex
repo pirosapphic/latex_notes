@@ -1,0 +1,163 @@
+
+\lesson{25/11}
+In momentum space, the monstrosity is in the form
+\[
+    \bra{out}\ket{in} = \mathcal{M}(p,v,u)(2\pi)^4\delta^4\left(\sum p\right)
+\]
+where $\mathcal{M}$ is (the transform of) the amputated Green function, multiplied
+by polarization factors.
+
+\textbf{Process 3, Yukawa Annihilation process}: $e^-e^+\to2\phi$
+
+See paper for diagrams: the amputated propagators $\mathcal{M}$ are
+summed, the first is
+\begin{gather*}
+    \delta^4\left(\sum_{}^{} p\right)\mathcal{M}_1 =
+    (-ig)^2
+    u_{s,\alpha}(p_1)S_{\delta\gamma}(l)\bar v_{
+    s,\beta}(p_2)\delta_{\alpha\gamma}\delta_{\beta\delta}(2\pi)^4
+    \delta^4(p_1-l-k_1)(2\pi)^4\delta^4(l+p_2-k_2)=\\
+    =(-ig)^2
+    u_{s\alpha}(p_1)\bar v_{s\beta}(p_2)\delta_{\alpha\gamma}\delta_{\beta\delta}
+    i\int\frac{\dd^4l}{(2\pi)^4}(\slashed{l} - M)_{\delta\gamma}(2\pi)^4\delta^4(
+    p_1-l-k_1)(2\pi)^4\delta^4(p_1+p_2-k_1-k_2)=\\
+    =i(-ig)^2 u_{s\alpha}(p_1)\bar v_{s\beta}(p_2)\delta_{\alpha\gamma}
+    \delta_{\beta\delta}(\slashed{p}_1 - \slashed{k}_1 - M)^{-1}_{\delta\gamma}
+    (2\pi)^4\delta^4(p_1+p_2-k_1-k_2)
+\end{gather*}
+using the $\delta$'s one can construct matrix multiplications
+\[
+    =\underbrace{i(-ig)^2\bar v_s(p_2)(\slashed{p}_1 - \slashed{k}_1 - m)^{-1}
+    u_s(p_1)}_{=\mathcal{M}_1}\delta^4(p_1+p_2-k_1-k_2)
+\]
+Finally,
+\[
+    \mathcal{M}_1 = \frac{-ig^2}{(p_1-k_1)^2-M^2}\bar v_s(p_2)(\slashed{p}_1-
+    \slashed{k}_1 + M)u_s(p_1).
+\]
+$\mathcal{M}_2$ is very similar (note that the process with the integral over $l$
+can be skipped in simple diagrams, since it is clear that $l=p_1-k_2$ in the
+second diagram).
+\[
+    \mathcal{M}_2=\frac{i(-ig)^2}{(p_2-k_2)^2-M^2} \bar v_s(p_2)
+    (\slashed{p}_1-\slashed{k}_2+M)
+\]
+To compute $A=\bra{out}\ket{in}$ these two must be summed: since the difference
+between them is just the exchange of scalar particles, their sign is the same,
+this is best seen with Gell-Man-Low and Wick theorem's contractions, see paper;
+to contract fermions, $3$ $-$ signs arise, while the different ways to contract
+the scalar fields do not yield signs, this means that the relative phase between
+the two diagrams is null.
+
+Consider now
+\[
+    |\mathcal{M}|^2 = |\mathcal{M}_1+\mathcal{M}_2|^2 = 
+    |\mathcal{M}_1|^2 + |\mathcal{M}_2|^2 +2\Re(\mathcal{M}_1^\dagger\mathcal{M}
+    _2)
+\]
+The conjugate of $\mathcal{M}_1$ is
+\begin{gather*}
+    \mathcal{M}_1^\dagger = \frac{ig^2}{(p_1-k_1)^2-M^2} \bar u_s(p_1)(\slashed{
+    p}_1-\slashed{k}_2+M)v_s(p_2)
+\end{gather*}
+so
+\[
+    |\mathcal{M}_1|^2 = \frac{g^4}{((p_1-k_1)^2-M^2)^2}\bar v_s(p_2)(
+    \slashed{p_1}-\slashed{k_1}+M)u_{s'}(p_1)
+    \bar u_{s'}(p_1)(\slashed{p}_1-\slashed{k}_
+    1+M)v_s(p_2)
+\]
+Since the initial polarizations $s,s'$ of the electron and positron respectively
+are not experimentally known, so they are mediated upon:
+\[
+    \sum_{s,s'} |\mathcal{M}_1|^2 = 
+    \frac{g^4}{((p_1-k_1)^2-M^2)^2}\left(\sum_{s=\pm\frac{1}{2}} \bar v_{s,\alpha}
+    (p_2)v_{s,\delta}(p_2)\right)\left(\sum_{s'=\pm\frac{1}{2}}u_{s',\beta}(p_1)
+\bar u_{s'\gamma}(p_1)\right)(\slashed{p}_1-\slashed{k}_1+M)_{\alpha\beta}
+    (\slashed{p}_1-\slashed{k}_1+M)_{\gamma\delta}
+\]
+recalling the properties of spinors $u,v$, the result is
+\[
+    =\frac{g^4}{((p_1-k_1)^2-M^2)^2}(\slashed{p}_2-M)_{\delta\alpha}
+    (\slashed{p}_1-\slashed{k}_1+M)_{\alpha\beta}(\slashed{p}_1+M)_{\beta\gamma}
+    (\slashed{p}_1-\slashed{k}_1+M)_{\gamma\delta}
+\]
+looking very intensely at the indices, one can conclude that there is a trace, so
+\[
+    =\frac{g^4}{((p_1-k_1)^2-M^2)^2}\tr\left[(\slashed{p}_2-M)
+    (\slashed{p}_1-\slashed{k}_1+M)(\slashed{p}_1+M)
+    (\slashed{p}_1-\slashed{k}_1+M)\right].
+\]
+A similar process has to be done for $\mathcal{M}_2$, but it is easier to think
+that
+\[
+    \mathcal{M}_2(p_1,p_2,k_1,k_2) = \mathcal{M}_1(p_1,p_2,k_2,k_1) 
+\]
+so
+\[
+    \sum_{s,s'}\left|\mathcal{M}_2\right|^2 =
+    \frac{g^4}{((p_1-k_2)^2-M^2)^2}\tr\left[(\slashed{p}_2-M)
+    (\slashed{p}_1-\slashed{k}_2+M)(\slashed{p}_1+M)
+    (\slashed{p}_1-\slashed{k}_2+M)\right].
+\]
+Finally, the interference term is
+\begin{gather*}
+    2\sum_{s,s'}\Re(\mathcal{M}_1^\dagger \mathcal{M}_2)=
+    \frac{2g^4}{((p_1-k_1)^2-M^2)((p_1-k_2)^2-M^2)}
+    \left(\sum_{s}v_{s,\alpha}(p_2)\bar v_{s,\gamma}(p_2)
+    \right)\left(
+    \sum_{s'}\bar u_{s',\beta}(p_1)u_{s',\delta}(p_1)\right)\\
+    (\slashed{p}_1-\slashed{k}_1+M)_{\beta\alpha}(\slashed{p}_1-
+    \slashed{k}_2+M)_{\gamma\delta}=\\=
+    \frac{2g^4}{((p_1-k_1)^2-M^2)((p_1-k_2)^2-M^2)}
+    \tr\left[(\slashed{p}_2-M)(\slashed{p}_1-\slashed{k}_2+M)(\slashed{p}_1+M)
+    (\slashed{p}_1-\slashed{k}_1+M)\right].
+\end{gather*}
+How can these traces be treated? Consider the part of $|\mathcal{M}_1|^2$ that
+yields the trace:
+\[
+    \sum_{ss'}\bar v_s(p_2)(\slashed{p}_1-\slashed{k}_1+M)u_{s'}(p_1)\bar u_{s'}
+    (p_1)(\slashed{p}_1-\slashed{k}_1+M)v_s(p_2)
+\]
+the sum over $s'$ makes the $u_{s'}\bar u_{s'}$ a matrix, which is contracted
+with the terms before and after it, while the sum over $s$ closes the trace of the
+full matrix.
+
+\subsection{Review: the $\gamma$ matrices}
+The $\gamma$ matrices satisfy a Clifford algebra:
+\[
+    \left\{\gamma^\mu,\gamma^\nu\right\}=2\eta^{\mu\nu}\mathbb{I}
+\]
+And $\gamma_5$ is so that
+\[
+    \gamma_5\gamma^\mu\gamma_5 = -\gamma^\mu,\;\gamma_5\gamma_5 = \mathbb{I}.
+\]
+Consider
+\[
+    \tr(\gamma^\alpha\gamma^\beta) = \frac{1}{2}\tr(\gamma^\alpha\gamma^\beta+
+    \gamma^\beta\gamma^\alpha) = \frac{1}{2}\tr\left\{\gamma^\alpha,
+    \gamma^\beta\right\} = \eta^{\alpha\beta}\tr\mathbb{I} = 4\eta^{\alpha\beta}.
+\]
+Now the generalized case for an odd number of $\gamma$:
+\[
+    T=\tr\left(\gamma^{\alpha_1}...\gamma^{\alpha_{2n+1}}\right)
+\]
+between each pair, the identity $\mathbb{I}=\gamma_5^2$ can be inserted,
+moreover, the trace is cyclic, so shifting everything of 1 place:
+\[
+    T=\tr\left((\gamma_5\gamma^{\alpha_1}\gamma_5)(\gamma_5\gamma^{\alpha_2}
+    \gamma_5)...(\gamma_5\gamma^{\alpha_{2n+1}}\gamma_5)\right)=(-1)^{2n+1}T=-T
+    \iff T=0.
+\]
+If the $\gamma$ are even, it has to be computed by hand, e.g.
+\[
+    T=\tr(\gamma^\alpha\gamma^\beta\gamma^\rho\gamma^\sigma)
+\]
+the trick is to anticommute
+\[
+    T = \tr\left(
+    \gamma^\alpha\gamma^\beta (2\eta^{\rho\sigma}-\gamma^\sigma\gamma^\rho)
+    \right)=2\eta^{\rho\sigma}\tr(\gamma^\alpha\gamma^\beta)-\tr(\gamma^\alpha
+    \gamma^\beta\gamma^\sigma\gamma^\rho)
+\]
+[PC died... see paper]

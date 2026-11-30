@@ -1,0 +1,214 @@
+
+\lesson{26/11}
+The trace of the $\gamma$'s is useful to compute the traces that arise from
+amplitude's modulus.
+\[
+    \tr(\gamma^\alpha\gamma^\beta\gamma^\rho\gamma^\sigma)=
+    4(\eta^{\alpha\beta}\eta^{\rho\sigma} - \eta^{\alpha\rho}\eta^{\beta\sigma}+
+    \eta^{\alpha\sigma}\eta^{\beta\rho})
+\]
+For example
+\[
+    \sum_{ss'}^{} |\mathcal{M}_1|
+    =\frac{g^4}{((p_1-k_1)^2-M^2)^2}\tr\left[(\slashed{p}_2-M)
+    (\slashed{p}_1-\slashed{k}_1+M)(\slashed{p}_1+M)
+    (\slashed{p}_1-\slashed{k}_1+M)\right].
+\]
+one can neglect the products that yield an odd number of $\gamma$'s and has
+\[
+    =\underbrace{\frac{g^4}{((p_1-k_1)^2-M^2)}}_{:=\mathcal{N}}
+    \tr\left[\slashed{p}_2\slashed{l}\slashed{p}_1\slashed{l}\right]-4M^2
+    +M^2\left(-\tr\left[\slashed{p}_1\slashed{l}\right]-\tr[\slashed{l}
+    \slashed{l}] - \tr\left[\slashed{l}\slashed{p}_1\right]+\tr\left[\slashed{p}_2
+    \slashed{l}\right]+\tr\left[\slashed{p}_2\slashed{p}_1\right]+\tr\left[
+    \slashed{p}_2\slashed{l}\right]\right)
+\]
+where $l = p_1-k_1$.
+By considering
+\[
+    \tr(\slashed{a}\slashed{b})=a^\mu b^\nu\tr(\gamma_\mu\gamma_\nu)=4\alpha^\mu
+    \beta^\nu\eta_{\mu\nu}
+\]
+and denoting the Minkowski product as $(\cdot,\cdot)$ the expression becomes
+\[
+    =4\mathcal{N}\left[-M^4+M^2\left(-2(p_1,l) + 2(p_2,l)+(p_1,p_2)-(l,l)
+    \right)+(2(p_2,l)(p_1,l)-(p_1,p_2)(l,l))\right].
+\]
+So, neglecting the mass terms (as is common in high energy calculations),
+the total amplitude squared and mediated over the spins is
+\begin{align*}
+    \sum_{ss'}|\mathcal{M}|^2=&\frac{4g^4}{(p_1-k_1)^4}\left[
+    2(p_1,l_1)(p_2,l_1)-(p_1,p_2)(l_1,l_1)\right] +\\
+    +&\frac{4g^4}{(p_1-k_2)^4}\left[2(p_1,l_2)(p_2,l_2)-(p_1,p_2)(l_2,l_2)\right]
+    +\\
+    +&\frac{8g^4}{(p_1-k_1)^2(p_1-k_2)^2}\left[(p_1,l_2)(p_2,l_1)-(p_1,p_2)
+    (l_1,l_2)+(p_1,l_1)(p_2,l_2)\right]
+\end{align*}
+
+Since all of this is Lorentz invariant, it can be expressed in terms of quantities
+called \textbf{Mandelstam variables}: there are many, but in this 4-particle
+case they are
+\begin{align*}
+    s=(p_1+p_2)^2 = (k_1+k_2)^2 = 2M^2 + 2p_1p_2&\sim 2p_1p_2 = 2k_1k_2\\
+    t = (p_1-k_1)^2 = (k_2-p_2)^2 = m^2 + M^2 - 2p_1k_1&\sim -2p_1k_1 = -2p_2k_2\\
+    u = (p_1-k_2)^2 = (k_1-p_2)^2 = m^2 + M^2 - 2p_1k_2&\sim -2p_1k_2 = -2p_2k_1
+\end{align*}
+They are not independent, since
+\[
+    s+t+u = [...] = p_1^2+p_2^2+k_1^2+k_2^2=\sum m_\text{in} + \sum m_\text{out}=
+    2M^2 + 2m^2\underset{\text{high energy}}\longrightarrow 0.
+\]
+Using the relations above and neglecting terms like $p_ip_i=M^2\sim 0$,
+one can rewrite the amplitude
+\begin{align*}
+    \sum_{ss'} |\mathcal{M}|^2&=\frac{g^4}{t^2}\left(-2t^2-2st\right)+\\
+    &+\frac{g^4}{u^2}\left(-2u^2 - 2su\right)+\\
+    &+\frac{2g^4}{tu}\left(-ut-ut\right)
+\end{align*}
+Simplifying
+\[
+    \boxed{\sum_{ss'} |\mathcal{M}|^2 = 2g^4\frac{u}{t}u+2g^4\frac{t}{u}-4g^4}
+\]
+
+\textbf{Process 1, Yukawa ``electron scattering''}: $e^-e^-\to e^-e^-$
+
+\begin{tikzpicture}
+\centering
+    \begin{feynman}
+\centering
+  \vertex (v0) at (10.5, -1.5) {};
+  \vertex (v1) at (10.5, 0.5) {};
+  \vertex (v2) at (-2.5, 2) {};
+  \vertex[dot] (v3) at (-1, 2) {};
+  \vertex (v4) at (-2.5, 0) {};
+  \vertex[dot] (v5) at (-1, 0) {};
+  \vertex (v6) at (-1.75, 2) {};
+  \vertex (v7) at (-1.75, 0) {};
+  \vertex (v8) at (0.5, 2) {};
+  \vertex (v9) at (0.5, 0) {};
+  \vertex (v10) at (1.5, 2) {};
+  \vertex[dot] (v11) at (3, 2) {};
+  \vertex (v12) at (1.5, 0) {};
+  \vertex[dot] (v13) at (3, 0) {};
+  \vertex (v14) at (4.5, 0) {};
+  \vertex[empty dot, minimum size=0.1mm] (v15) at (3.75, 1) {};
+  \vertex (v16) at (4.5, 2) {};
+  \diagram* {
+    (v2) -- [fermion] (v3),
+    (v4) -- [fermion] (v5),
+    (v3) -- [scalar] (v5),
+    (v3) -- [fermion] (v8),
+    (v5) -- [fermion] (v9),
+    (v10) -- [fermion] (v11),
+    (v12) -- [fermion] (v13),
+    (v11) -- [fermion] (v14),
+    (v13) -- [fermion] (v15),
+    (v15) -- [fermion] (v16),
+    (v11) -- [scalar] (v13)
+  };
+\end{feynman}
+\end{tikzpicture}
+
+See paper for names of momenta.
+
+The amputated Green functions need to be summed, the one for the first diagram
+is
+\[
+    \mathcal{M}_1 = 
+    (-ig)^2 \left(\bar u_{s_3}(p_3)u_{s_1}(p_1)\right)\left(\bar u_{s_4}(p_4)
+    u_{s_2}(p_2)\right)\frac{i}{(p_1-p_3)^2-m^2}
+\]
+The second diagram is the exact same with the exchange $3\leftrightarrow 4$:
+\[
+    \mathcal{M}_2 =
+    (-ig)^2 \left(\bar u_{s_4}(p_4)u_{s_1}(p_1)\right)\left(\bar u_{s_3}(p_3)
+    u_{s_2}(p_2)\right)\frac{i}{(p_1-p_4)^2-m^2}
+\]
+This time, the $\mathcal{M}$'s have a relative sign, since the time ordered
+product is, according to Gell-Man-Low's formula,
+\[
+    \bra{\Omega}T(\bar\psi_1\bar\psi_2\psi_3\psi_4)\ket{\Omega}=
+    \bra{0}T(\bar\psi_1\bar\psi_2\psi_3\psi_4\phi_u\bar\psi_u\psi_u\phi_v
+    \bar\psi_v\psi_v)\ket{0}
+\]
+In both diagrams fermions $1-u$ and $2-v$ are contracted, as are the scalars
+$u-v$: in the first diagram the other contractions are $3-u$ and $4-v$, while
+for the second they are $3-v$ and $4-u$;
+the interesting part of the $T$-product is
+\[
+    \psi_3\psi_4\bar\psi_u\bar\psi_v:
+\]
+in the first case the anticommutators yield a $-$ sign, while for the second they
+do not, so the relative sign is a $-$!
+\[
+    \mathcal{M} = \mathcal{M}_1-\mathcal{M}_2
+\]
+This can also be thought of a minus sign given by the permutation of $2$ fermionic
+legs in the diagram.
+
+So again consider the \textit{sum of all initial polarizations and the 
+mean over all final polarizations}.
+\[
+    \sum_{s_i} \frac{1}{4}|\mathcal{M}|^2
+\]
+Defining the variables
+\begin{gather*}
+    s = (p_1+p_2)^2\\
+    t = (p_1-p_3)^2\\
+    u = (p_1-p_4)^2
+\end{gather*}
+
+The first diagram yields (the index of the parentheses is the name of the
+contracted spinor index):
+\begin{gather*}
+    \sum_{s_i}\frac{1}{4} |\mathcal{M}_1|^2 = \frac{1}{4}\sum_{s_i}
+    \frac{g^4}{(t-m^2)^2}
+    \left[\bar u_{3}(p_3)u_{1}(p_1)\right]_\alpha
+    \left[\bar u_4(p_4)u_2(p_2)\right]_\beta
+    \left[\bar u_1(p_1)u_3(p_3)\right]_\gamma
+    \left[\bar u_2(p_2)u_4(p_4)\right]_\delta=\\=
+    \frac{g^4}{4(t-m^2)^2}\sum_{s_i}\left[u_{1,\alpha}\bar u_{1,\gamma}
+    u_{3,\gamma}\bar u_{3,\alpha}u_{2,\beta}\bar u_{2,\delta}u_{4,\delta}
+    \bar u_{4,\beta}\right]=\\=
+    \frac{g^4}{4(t-m^2)^2}(\slashed{p}_1+M)_{\alpha\gamma}(\slashed{p}_3+M )_
+    {\gamma\alpha} (\slashed{p}_2+M)_{\beta\delta}(\slashed{p}_4+M)_{\delta\beta}
+    =\\=
+    \frac{g^4}{4(t-m^2)^2}\tr((\slashed{p}_1+M)(\slashed{p}_3+M))
+    \tr((\slashed{p}_2+M)(\slashed{p}_4+M))
+\end{gather*}
+By inverting $3 \leftrightarrow4$ one gets the second diagram's term:
+\[
+    \frac{1}{4}\sum_{s_i}|\mathcal{M}_2|^2=
+    \frac{g^4}{4(u-m^2)^2}\tr((\slashed{p}_1+M)(\slashed{p}_4+M))
+    \tr((\slashed{p}_2+M)(\slashed{p}_3+M))
+\]
+while the mixed term is
+\begin{gather*}
+    \frac{1}{4}\sum_{s_i}\mathcal{M}_1\mathcal{M}_2^\dagger=[...]=
+    \frac{g^4}{4(u-m^2)(t-m^2)}\left((\slashed{p_1}+M)_{\alpha\gamma}
+    (\slashed{p}_4+M)_{\gamma\beta}(\slashed{p}_2+M)_{\beta\delta}(
+    \slashed{p}_3+M)_{\delta\alpha}\right)=\\=
+    \frac{g^4}{4(u-m^2)(t-m^2)}\tr\left((\slashed{p}_1+M)(\slashed{p}_4+M)
+    (\slashed{p}_2+M)(\slashed{p}_3+M)\right)
+\end{gather*}
+Now the traces need to be computed, in the high energy limit
+\[
+    \frac{1}{4}\sum_{s_i}|\mathcal{M}_1|^2 =
+    \frac{g^4}{4t^2}4(p_1,p_3)(p_2,p_4)=\frac{g^4}{t^2}t^2 = g^4
+\]
+then
+\[
+    \frac{1}{4}\sum_{s_1}^{} |\mathcal{M}_2|^2=\frac{g^4}{u^2}4(p_1,p_4)(p_3,p_2)=
+    g^4
+\]
+and finally
+\begin{gather*}
+    \frac{1}{4}\sum_{s_i} \mathcal{M}_1\mathcal{M}_2^\dagger = 
+    \frac{g^4}{4ut}\tr(\slashed{p}_1\slashed{p}_2\slashed{p}_3\slashed{p}_4)=
+    \frac{g^4}{ut}((p_1,p_4)(p_2,p_3)-(p_1,p_2)(p_4,p_3)+(p_1,p_3)(p_2,p_4))=\\=
+    \frac{g^4}{4ut}(u^2+t^2-\underbrace{(u+t)^2}_{=s^2}) = -\frac{g^4}{2}
+\end{gather*}
+The probability at high energy is \textit{constant} in this case:
+\[
+    \frac{1}{4}\sum_{s_i}|\mathcal{M}|^2 = 3g^4.
+\]

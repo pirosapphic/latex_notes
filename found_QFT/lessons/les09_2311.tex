@@ -146,8 +146,8 @@ the order is $\Lambda^2$ and there are 3 possible diagrams (since the
 hypotesis of no forward scattering implies only connected diagrams):\\
 \begin{tikzpicture}
 \begin{feynman}
-  \draw [scalar] (4, 0.5) arc [start angle=90, delta angle=180, radius=1];
-  \draw [scalar] (4, 0.5) arc [start angle=90, delta angle=-180, radius=1];
+  \draw [plain] (4, 0.5) arc [start angle=90, delta angle=180, radius=1];
+  \draw [plain] (4, 0.5) arc [start angle=90, delta angle=-180, radius=1];
   \vertex (v0) at (-2.5, 0.5) {};
   \vertex[dot] (v1) at (-1.5, -0.5) {};
   \vertex (v2) at (-2.5, -1.5) {};
@@ -169,29 +169,26 @@ hypotesis of no forward scattering implies only connected diagrams):\\
   \vertex (v18) at (10.5, -1.5) {};
   \vertex (v19) at (10.5, 0.5) {};
   \diagram* {
-    (v0) -- [scalar] (v1),
-    (v1) -- [scalar] (v2),
-    (v1) -- [scalar, bend right=45] (v3),
-    (v1) -- [scalar, bend left=45] (v3),
-    (v3) -- [scalar] (v4),
-    (v3) -- [scalar] (v5),
-    (v6) -- [scalar] (v7),
-    (v8) -- [scalar] (v9),
-    (v12) -- [scalar] (v13),
-    (v14) -- [scalar] (v15),
-    (v16) -- [scalar, bend right=45] (v17),
-    (v16) -- [scalar, bend left=45] (v17),
-    (v15) -- [scalar] (v19)
+    (v0) -- [plain] (v1),
+    (v1) -- [plain] (v2),
+    (v1) -- [plain, bend right=45] (v3),
+    (v1) -- [plain, bend left=45] (v3),
+    (v3) -- [plain] (v4),
+    (v3) -- [plain] (v5),
+    (v6) -- [plain] (v7),
+    (v8) -- [plain] (v9),
+    (v12) -- [plain] (v13),
+    (v14) -- [plain] (v15),
+    (v16) -- [plain, bend right=45] (v17),
+    (v16) -- [plain, bend left=45] (v17),
+    (v15) -- [plain] (v19)
   };
   \begin{scope}[even odd rule]
     \clip (-5, -4) rectangle (13, 3) (9.5, -0.5) circle (0.082cm);
-    \path (v13) edge [scalar] (v18);
+    \path (v13) edge [plain] (v18);
   \end{scope}
 \end{feynman}
 \end{tikzpicture}
 
-
-
-Using Feynman rules the propagator can be computed as the sum of $3$ propagators
-
-
+Using Feynman rules the Green function can be computed as the sum of $3$ diagrams:
+[calcola!]

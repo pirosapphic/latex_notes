@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1794994336.15349 "mech_stat.tex" "mech_stat.pdf" "mech_stat" 1794994342.16213 0
+["lualatex"] 1795599266.72783 "mech_stat.tex" "mech_stat.pdf" "mech_stat" 1795599269.28298 0
   "/etc/texmf/tex/generic/config/language.dat" 1788356983.60566 2850 b86a6c5c7bf423c3902454d7e037ed0f ""
   "/home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1785064381.88596 128397 dc8cded2bbafe8195c86cdaea92e40b2 ""
   "/home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-italic.luc" 1785084000.01982 136299 81dfec24bbf14622db1629e3fd551117 ""
@@ -221,9 +221,9 @@
   "/usr/share/texmf-dist/tex/luatex/luaotfload/luaotfload.lua" 1775415801 13566 16df94dd2de231b2bca0aaa0190941fe ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792593924 5385490 8673be925240dc2054d816ce847ba982 ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1792593917 5660320 6eb139e4aa32812856570795124dba69 ""
-  "aux/mech_stat.aux" 1794994341.41106 9161 a9fcebeeba99f50b11e4c8505dd82e46 "lualatex"
-  "aux/mech_stat.out" 1794994341.41406 11097 58ff96ee85eb0deb3d87433c95fd2ed4 "lualatex"
-  "aux/mech_stat.toc" 1794994341.41506 5928 19ad70e2ae49f3606d7600b6f13c1d37 "lualatex"
+  "aux/mech_stat.aux" 1795599268.95809 10144 9a71513103b027e4d074cca4366c7668 "lualatex"
+  "aux/mech_stat.out" 1795599268.96065 12055 75981c74bfa07c44b674e848baea5ee1 "lualatex"
+  "aux/mech_stat.toc" 1795599268.96065 6620 bd4bd29b4ede07f44d572f6b54b521b3 "lualatex"
   "lessons/les01_2309.tex" 1791632583.88145 70 6784d805a6ee967d6079accaa48c453e ""
   "lessons/les02_2909.tex" 1791815379.16472 6697 8be5cab640a8f3d86b53a025691fc7da ""
   "lessons/les03_3009.tex" 1792166188.15105 7654 20f0f2f529e6c083eeb18b6f5e35f3c2 ""
@@ -239,8 +239,10 @@
   "lessons/les13_1011.tex" 1794383088.73369 5144 0b35e667e744f5f297281251fbe85788 ""
   "lessons/les14_1111.tex" 1794389717.64664 5481 7f593841cd2d2876c05bb866fbcb9b84 ""
   "lessons/les15_1711.tex" 1794907720.20704 7480 fbe82cc1c9864b8c3675e4e665ce7d3d ""
-  "lessons/les16_1811.tex" 1794994334.69906 9259 d31a925634df2e480caee6563a8a7a84 ""
-  "mech_stat.tex" 1794988252.91567 4118 8fa66f1ae90ee3b9c7d1d9e2851ca837 ""
+  "lessons/les16_1811.tex" 1795506054.12502 9260 a06f4c1d489e607f68520c3074d687fe ""
+  "lessons/les17_2411.tex" 1795512833.988 7130 2b567dc385ed8322911a6d626fd7dd60 ""
+  "lessons/les18_2511.tex" 1795599266.29009 8853 3c6c8be004ed3b7aa6f6b72e0e0570eb ""
+  "mech_stat.tex" 1795592703.89682 4184 7b0fd1e4248cdbf20afbf2306416f51b ""
   "triple_water.png" 1791355612.19126 118992 05e3c3855db553697565b41900c2f52c ""
   (generated)
   "aux/mech_stat.aux"

@@ -1,0 +1,235 @@
+
+\lesson{24/11}
+\section{Interacting fermionic theory}
+Recall the expansion of a fermionic field
+\[
+    \psi(x)=\sum_{s} \int\dd^3p\left[b_s(p)u_s(p)g_p(x)+d^\dagger_s(p)v_s(p)g^*_p
+    (x)\right]
+\]
+where
+\begin{gather*}
+    (\slashed{p}-m)u_s(p)=0\\
+    (\slashed{p}+m)v_s(p)=0\\
+    \bar u_s(p)\gamma^\mu u_{s'}(p)=2p^\mu\delta_{ss'}\\
+    \bar v_s(p)\gamma^\mu v_{s'}(p)=2p^\mu\delta_{ss'}\\
+    g_p(x) = \frac{1}{(2\pi)^{3/2}}\frac{e^{-ipx}}{\sqrt{2E_p}}.
+\end{gather*}
+Consider the quantity
+\[
+    I=\int_{}^{} \dd^3x \bar u_{s'}(p')\gamma^0\psi(x):
+\]
+by substituting the transform of $\psi$ and doing some calculations, one gets
+\[
+    I = 2p^0b_{s'}(p')\frac{(2\pi)^{3/2}}{\sqrt{2E_{p'}}}
+\]
+and so the annihilation operator $b$ is
+\[
+    b_s(p) = \int_{}^{} \dd^3x\bar u_s(p)\gamma^0\psi(x)g^*_p(x)
+\]
+and its hermitian conjugate
+\[
+    b^\dagger_s(p)=\int_{}^{} \dd^3x \bar\psi(x)\gamma^0u_s(p)g_p(x).
+\]
+Similarly
+\[
+    d_s(p) = \int_{}^{} \dd^3x \bar\psi(x)\gamma^0v_s(p)g_p(x)
+\]
+and
+\[
+    d^\dagger_s(p) = \int_{}^{} \dd^3x \bar v_s(p)\gamma^0\psi(x)g^*_p(x).
+\]\\
+
+All of this is true for free fields: to get to interacting theories the hypotheses
+are the same and with a similar process one gets
+\[
+    i\pd_tb_s(p) = \int_{}^{} \dd^3x (\bar u_s(p)\gamma^0 i\pd_t\psi(x)g_p^*(x) +
+    \bar u_s(p)\gamma^0\psi(x)i\pd_tg_p^*)
+\]
+The first addend of the integrand yields
+\[
+    i\bar u_s(p)(ip^0\gamma^0)g_p^*
+\]
+since $\bar u_s(p)$ obeys the equation of motion $\bar u_s(\slashed{p}-m)=0$,
+$p^0\gamma^0$ can be replaced with $-p^i\gamma^i+m$
+\[
+    i\bar u_s(p)(ip^0\gamma^0)g_p^* = i\bar u_s(p)(\mathbf{\gamma\cdot\gradient}
+    +m)g^*_p(x)\footnote{occhio fattore i}
+\]
+where the gradient is substituted to $p^i$ with the usual trick.
+So integrating by parts to transform $\psi\gradient g_p^*\to\gradient\psi
+g_p^*$ yields
+\[
+    i\pd_tb_s(p)=\int_{}^{} \dd^3x \bar u_s (i\slashed{\pd}-m)\psi g_p^*(x)
+\]
+Similarly one gets
+\begin{gather*}
+    i\pd_t b_s^\dagger(p) = \int_{}^{} \dd^3x (i\slashed{\pd}\bar\psi+m\bar\psi)
+    u_s g_p(x)\\
+    i\pd_t d_s(p) = \int_{}^{} \dd^3x (i\slashed{\pd}\bar\psi+m\bar\psi)
+    v_s g_p(x)\\
+    i\pd_td_s^\dagger (p)=\int\dd^3x \bar v_s (i\slashed{\pd}-m)\psi g_p^*(x).
+\end{gather*}
+The LSZ formula defines the operators
+\begin{gather*}
+    b_{in,s}(p) = \lim\limits_{t\to-\infty}\sqrt{Z}b_s(t,p)\\
+    b_{out,s}(p) = \lim\limits_{t\to+\infty}\sqrt{Z}b_s(t,p)\\
+    ...
+\end{gather*}
+and these create/destroy particles/antiparticles in the far past or future:
+\begin{gather*}
+    \sqrt{2E_p}b^\dagger_{in}(p,s)\ket{0} = \ket{s,p}_\text{particle}\\
+    \sqrt{2E_p}d^\dagger_{in}(p,s)\ket{0} = \ket{s,p}_\text{antiparticle}.
+\end{gather*}
+Now consider the amplitude
+\[
+A = \bra{\underbrace{k_1...k_r}_\text{particles},\underbrace{l_1...l_s}_\text{
+antiparticles}}\ket{\underbrace{p_1...p_n}_\text{particles},
+\underbrace{q_1...q_m}_\text{antiparticles}}
+\]
+This can be written as
+\[
+    A = \sqrt{2E_{p_1}}\bra{...}b_{in}^\dagger (p_1,s_1)\ket{p_2...}
+\]
+adding $0 = b_{out}^\dagger(p_1,s_1)+b_{out}^\dagger(p_1,s_1)$ and excluding
+forward scattering yields
+\[
+    A=-\lim\limits_{t_1\to\infty}\frac{1}{\sqrt{Z}}\sqrt{2E_{p_1}}\bra{...}
+    b_{s_1}^\dagger(t_1,p_1)-b_{s_1}^\dagger (-t_1,p_1)\ket{p_2...}
+\]
+This can be written as the integral of the total derivative of $b^\dagger_{s_1}$,
+substituting
+\[
+    A = \frac{\sqrt{2E_{p_1}}}{\sqrt{Z}}\int_{-\infty}^{\infty} \dd t_1
+    \bra{...}\pd_tb^\dagger_{s_1}(t,p_1)\ket{p_2...}=
+    -i\frac{\sqrt{2E_{p_1}}}{Z}\int\dd^4x \bra{...}\bar\psi(x_1)\ket{p_2...}
+    (i\pd^\leftarrow_1 +m)u_{s_1}(p_1)\frac{e^{-ip_1x_1}}{(2\pi)^{3/2}\sqrt{
+    2E_{p_1}}}.
+\]
+Now with an antiparticle: consider only the sandwich term of A
+\[
+    \bra{...}\bar\psi(x_1)d^\dagger_{in}(q_1)\ket{p_2...q_2...}\sqrt{2E_{q_1}} =
+    \bra{...}\bar\psi(x_1)d^\dagger_{in}(q_1)-d^\dagger_{out}(q_1)\ket{p_2...
+    q_2...}\sqrt{2E_{q_1}}
+\]
+When taking the limit the product is time ordered
+\[
+    -(\lim\limits_{t_2\to\infty}-\lim\limits_{t\to-\infty})\frac{\sqrt{2E_{q_1}}}{
+    \sqrt{Z}}\bra{...}T(\bar\psi(x_1)d^\dagger(t,q_1)\ket{p_2...q_2...}
+\]
+and the process flows similarly.
+
+The result is
+\[
+    i\int_{}^{} \dd^4y_1\bar v_s(q_1)\left(\slashed{\pd}_{y_1}-m\right)\bra{...}
+    T(\bar\psi(x_1)\psi(y_1))\ket{p_2...q_2...}\frac{\sqrt{2E_{q_1}}}{\sqrt{Z}}
+    g^*_{q_1}(y_1)
+\]
+
+This can all be done for the out state as well, using $b,d$ to create
+bra states. The general final formula is
+\begin{gather*}
+    A=\frac{(-i)^{n+m}i^{r+s}}{Z^{(n+m+r+s)/2}}\int
+    \prod_{i=1}^{n}\frac{\dd^4x_i}{(2\pi)^{3/2}}e^{-ip_ix_i}
+    \prod_{i=1}^{m}\frac{\dd^4y_i}{(2\pi)^{3/2}}e^{-iq_iy_i}
+    \prod_{i=1}^{r}\frac{\dd^4u_i}{(2\pi)^{3/2}}e^{-ik_iu_i}
+    \prod_{i=1}^{s}\frac{\dd^4z_i}{(2\pi)^{3/2}}e^{-il_iz_i}\\
+    \bar v(q_1)...\bar v(q_m)\bar u(k_1)...\bar u(k_r)(i\spd_{y_1}-m)...(i
+    \spd_{u_r}-m)\\
+    \bra{\Omega}T(\psi(u_1)...\psi(u_r)\bar\psi(z_1)...\bar\psi(z_s)
+    \bar\psi(x_1)...\bar\psi(x_n)\psi(y_1)...\psi(y_m))\ket{\Omega}\\
+    (i\spd_{x_1}^\leftarrow +m)...(i\spd_{z_s}^\leftarrow +m)u(p_1)...u(p_n)
+    v(l_1)...v(l_s)
+\end{gather*}
+All the $u,v$ also need to have their polarization.
+
+The rules to construct this monstrosity are
+\begin{enumerate}
+    \item For each in particle at $x_i,p_i$, insert $\bar\psi(x_i),u_s(p_i)$;
+    \item For each in antiparticle at $y_i,q_i$, insert $\bar v_s(q_i),\psi(y_i)$;
+    \item For each out particle at $u_i,k_i$, insert $\bar u(k_i),\psi(u_i)$;
+    \item For each out antiparticle at $z_i,l_i$, insert
+        $\bar\psi(z_i),v_s(l_i)$.
+\end{enumerate}
+Moreover, the Green function is amputated by the $(\spd\pm m)$ terms and this
+is again a Fourier transform with a bunch of $v,u$'s.
+\subsection{Yukawa interaction}
+Recalling the Feynman rules for the Yukawa interaction, the simplest
+scattering processes are considered: the only 2-in 2-out scattering processes
+are
+\begin{enumerate}
+    \item $e^-e^-\to e^-e^-$: this process has 2 second order diagrams
+
+\begin{tikzpicture}
+\begin{feynman}
+  \vertex (v0) at (10.5, -1.5) {};
+  \vertex (v1) at (10.5, 0.5) {};
+  \vertex (v2) at (-2.5, 2) {};
+  \vertex[dot] (v3) at (-1, 2) {};
+  \vertex (v4) at (-2.5, 0) {};
+  \vertex[dot] (v5) at (-1, 0) {};
+  \vertex (v6) at (-1.75, 2) {};
+  \vertex (v7) at (-1.75, 0) {};
+  \vertex (v8) at (0.5, 2) {};
+  \vertex (v9) at (0.5, 0) {};
+  \vertex (v10) at (1.5, 2) {};
+  \vertex[dot] (v11) at (3, 2) {};
+  \vertex (v12) at (1.5, 0) {};
+  \vertex[dot] (v13) at (3, 0) {};
+  \vertex (v14) at (4.5, 0) {};
+  \vertex[empty dot, minimum size=0.1mm] (v15) at (3.75, 1) {};
+  \vertex (v16) at (4.5, 2) {};
+  \diagram* {
+    (v2) -- [fermion] (v3),
+    (v4) -- [fermion] (v5),
+    (v3) -- [scalar] (v5),
+    (v3) -- [fermion] (v8),
+    (v5) -- [fermion] (v9),
+    (v10) -- [fermion] (v11),
+    (v12) -- [fermion] (v13),
+    (v11) -- [fermion] (v14),
+    (v13) -- [fermion] (v15),
+    (v15) -- [fermion] (v16),
+    (v11) -- [scalar] (v13)
+  };
+\end{feynman}
+\end{tikzpicture}
+    \item $e^-\phi\to e^-\phi$: this process, too, admits two second order
+        diagrams
+
+        \begin{tikzpicture}
+\begin{feynman}
+  \vertex (v2) at (-2.5, 2) {};
+  \vertex[dot] (v3) at (-1, 2) {};
+  \vertex (v4) at (1.5, 2) {};
+  \vertex (v5) at (-1.75, 2) {};
+  \vertex[dot] (v6) at (0, 2) {};
+  \vertex (v7) at (-2.5, 3) {};
+  \vertex (v8) at (1.5, 1) {};
+  \vertex (v9) at (1.5, 2) {};
+  \vertex (v10) at (2.5, 2) {};
+  \vertex[dot] (v11) at (3.5, 2) {};
+  \vertex[dot] (v12) at (5, 2) {};
+  \vertex (v13) at (6, 2) {};
+  \vertex (v14) at (2.5, 3) {};
+  \vertex (v15) at (6, 1) {};
+  \diagram* {
+    (v2) -- [fermion] (v3),
+    (v3) -- [fermion] (v6),
+    (v7) -- [scalar] (v3),
+    (v6) -- [scalar] (v8),
+    (v6) -- [fermion] (v9),
+    (v10) -- [fermion] (v11),
+    (v11) -- [fermion] (v12),
+    (v12) -- [fermion] (v13),
+    (v14) -- [scalar] (v12),
+    (v11) -- [scalar] (v15)
+  };
+\end{feynman}
+\end{tikzpicture}
+    \item $e^+e^-\to2\phi$
+    \item $e^+e^-\to e^+e^-$
+\end{enumerate}
+and their charge-conjugates.
+
+2 of these will be done in class and all 4 will be object of exam.
+[rivedi struttura, anche con fogli]

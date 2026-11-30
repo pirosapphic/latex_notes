@@ -1,0 +1,202 @@
+
+\lesson{24/11}
+Obviously, the constraint in a canonical framework is
+\[
+    \sum_{a}^{} n_a = N
+\]
+and the state $\ket{\nu}$ must behave nicely under permutations of its components:
+defining the permutation
+\[
+    P:\ket{a_1}\otimes...\ket{a_n}\to\ket{a_{P(1)}}\otimes...\ket{a_{P(N)}},
+\]
+it must be that
+\[
+    P\ket{\nu}=\delta_p\ket{\nu}
+\]
+and the value of $\delta_p$ determines the kind of system
+\[
+    \begin{dcases*}
+        \delta_p = 1 &\to\text{ \textbf{bosonic} system}\\
+        \delta_p = \sigma(P)&\to\text{ \textbf{fermionic} system}
+    \end{dcases*}
+\]
+where $\sigma(P)$ is the sign of the permutation $P$.
+
+To make any microstate invariant under permutations, one must \textit{construct
+the orbit of the group of permutations}, i.e. symmetrize bosonic systems or
+anti-symmetrize fermionic systems:
+\[
+    \ket{\nu} = \mathcal{N}\sum_{P\in S_N}P\ket{\nu}=\mathcal{N}\sum_{P}^{}
+    \delta_p\ket{a_{P(1)}}\otimes...\ket{a_{P(N)}}\;\text{with }
+    \mathcal{N}=\frac{1}{\sqrt{N!\prod_{a}(n_a)!}}
+\]
+So any microstate is defined as the set of eigenstates $\left\{a_i\right\}$
+\textit{modulo permutations} or, equivalently, by the set of occupation
+numbers $\left\{n_a\right\}$.\\
+\textbf{Example} Consider $N=2$ for a bosonic system: there are only two
+possibilities
+\begin{itemize}
+    \item $a_1>a_2$ and so $n_a=0$ or $n_a=1$, so $\prod_{a}n_a! = 1$ and
+        \[
+            \ket{a_1,a_2} = \frac{1}{\sqrt{2}}\left(\ket{a_1}\otimes\ket{a_2}+
+            \ket{a_2}\otimes\ket{a_1}\right)
+        \]
+    \item $a_1=a_2$ so $n_{a_1}=2$ and
+        \[
+            \ket{a_1,a_2} = \ket{a_1}\otimes\ket{a_1}
+        \]
+\end{itemize}
+
+For Fermionic systems, it can be shown that \textbf{no occupation number can be
+$>1$}, or the state will be null for antisymmetry reasons.\\
+\textbf{Example:} classical vs bosonic vs fermionic\\
+Consider $N=2$ copies of a $2$ level system, i.e.
+\[
+    a=0,1\quad\varepsilon_0=0\quad\varepsilon_1=\varepsilon>0
+\]
+\begin{itemize}
+    \item Bosons: one possibility is
+        \[
+            \left\{a_i\right\}=\left\{0,0\right\}\quad\left\{n_a\right\}=
+            \left\{2,0\right\}
+        \]
+        which implies
+        \[
+            \ket{\nu}=\frac{1}{\sqrt{2!2!}}(\ket{0}\otimes\ket{0}+\ket{0}
+            \otimes\ket{0})=\ket{0}\otimes\ket{0}.
+        \]
+        Another is
+        \[
+            \left\{a_i\right\}=\left\{1,0\right\}\quad\left\{n_a\right\}=
+            \left\{1,1\right\}
+        \]
+        which implies
+        \[
+            \ket{\nu}=\frac{1}{\sqrt{2!}}(\ket{1}\otimes\ket{0}+\ket{0}
+            \otimes\ket{1}).
+        \]
+        The last possibility is
+        \[
+            \left\{a_i\right\}=\left\{1,1\right\}\quad\left\{n_a\right\}=
+            \left\{0,2\right\}
+        \]
+        and the state is
+        \[
+            \ket{\nu}=\ket{1}\otimes\ket{1}.
+        \]
+        This implies the partition function is
+        \[
+            Z_B=\sum_{\nu}^{} e^{-\beta E_\nu} = 1+e^{-\beta\varepsilon}+
+            e^{-2\beta\varepsilon}
+        \]
+    \item Fermions: the only possibility is
+        \[
+            \left\{a_i\right\}=\left\{1,0\right\}\;\left\{n_i\right\}=
+            \left\{1,1\right\}
+        \]
+        so
+        \[
+            \ket{\nu}=\frac{1}{\sqrt{2!}}(\ket{1}\otimes\ket{0}-\ket{0}\otimes
+            \ket{1})
+        \]
+        and
+        \[
+            Z_F = e^{-\beta\varepsilon}
+        \]
+    \item Classical system: exactly like bosons, with the key difference
+        of distinguishability, that implies
+        \[
+            Z_D = 1+2e^{-\beta\varepsilon}+e^{-2\beta\varepsilon}=
+            \left(1+e^{-\beta\varepsilon}\right)^2 = (Z_{(1)})^2.
+        \]
+\end{itemize}
+\textbf{Note} It is now clear that the first approximation, naively given before
+these considerations
+\[
+    Z_n = \frac{1}{N!}Z_{(1)}^n
+\]
+is correct only for systems in which all components occupy different levels.
+
+\textbf{Exercise} Write the partition functions $Z_B$, $Z_F$ for
+$N=2$ free particles in $d=1$, with periodic boundary conditions and in the TD
+limit.
+\subsection{Canonical density matrix}
+For a single component, consider a state $\ket{x}$, different from
+the $\left\{\ket{a}\right\}$ eigenbasis of energies $\varepsilon_a$:
+the wavefunction of the state $\ket{a}$ is
+\[
+    u_a(x)=\bra{x}\ket{a}.
+\]
+For multiple components, consider a state $\ket{x_1...x_N}=\ket{x_1}\otimes...
+\ket{x_N}$ and the microstate $\ket{\nu}$: the equivalent of the wavefunction
+is
+\[
+    u_\nu(x_1...x_n):=\bra{x_1...x_N}\ket{\nu} = \mathcal{N}\sum_{P}\delta_P\bra
+    {x_{P(1)}}\ket{a_1}...\bra{x_{P(N)}}\ket{a_N}=
+    \mathcal{N}\sum_{P}\delta_P u_{a_1}(x_{P(1)})..u_{a_n}(x_{P(N)}).
+\]
+These wavefunctions are (anti-)symmetrized for (fermionic) bosonic systems.
+
+Consider now the density matrix
+\[
+    \rho(x_1...x_N;y_1...y_N) := \bra{x_1,...x_N}\frac{e^{-\beta H}}{Z}\ket{y_1
+    ...y_N}
+\]
+adding the completeness relation $\sum_{\nu}^{} \ket{\nu}\bra{\nu}=\mathbb{I}$
+before the operator yields
+\[
+    \rho = \sum_{\nu}^{} \bra{x_1...x_N}\ket{\nu}\bra{\nu}\frac{e^{-\beta H}}{Z}
+    \ket{y_1...y_N} = \frac{1}{Z}\sum_{\nu} u_\nu^*(y_1...y_N)u_\nu(x_1...x_N)
+    e^{-\beta E_\nu}
+\]
+plugging in the wavefunction
+\[
+    \rho = \frac{1}{Z}\sum_{\nu}^{} |\mathcal{N}_\nu|^2\sum_{P,P'}
+    \delta_P\delta_{P'}u^*_{a_1}(y_{P_1})...u^*_{a_N}(y_{P(N)})u_{a_1}(x_{P'(1)})
+    ...u_{a_N}(x_{P'(N)}),
+\]
+It can be shown that the only important contributions come from the
+\textit{relative permutation} $R = PP'^{-1}$ and the sum can be rearranged as
+\[
+    \rho=\frac{1}{Z}\sum_{\nu}|\mathcal{N}_\nu|^2 N! f(\left\{a_i\right\}),\;
+    \text{with }f(\left\{a_i\right\}) = \sum_{R}\delta_R u^*_{a_1}(y_{R(1)})
+    u_{a_1}(x_1)e^{-\beta\varepsilon_{a_1}}...u^*_{a_N}(y_{R(N)})u_{a_N}(x_N)
+    e^{-\beta\varepsilon_N}.
+\]
+The microstate, for indistinguishable particles, can be identified by the
+occupation numbers and their order can be rearranged
+\[
+    \nu \iff \left\{a_1\geq a_2...\geq a_N\right\}
+\]
+so the expression of the density matrix can be written as\footnote{ocio
+normalizzazione}
+\[
+    \rho=\frac{1}{Z}\sum_{a_1\geq ...a_n}\frac{1}{\prod_{a}n_a}f(\left\{a_i
+    \right\})
+\]
+and also as [buco sui conti]
+\[
+    \rho = \frac{1}{Z}\frac{Z_{(1)}^N}{N!}\sum_{R}^{} \delta_R \rho(x_1,y_{R(1)})
+    ...\rho(x_N,y_{R(N)})
+\]
+and it is \textit{not factorized, despite the non-interacting Hamiltonian.}
+
+It was derived that the density matrix for a free particle in 3D is
+\[
+    \rho(\mathbf{x_i,x_j}) = \frac{1}{V}e^{-\frac{\pi}{\lambda_T^2}|\mathbf{x_i-
+    x_j}|^2} := \frac{1}{V}f_{ij}
+\]
+So the \textit{diagonal elements} of the density matrix for $N$ free particles
+in $3D$ is
+\[
+    Z\rho(x_1...x_N;x_1,...x_N) = \frac{1}{N!}\underbrace{\left(
+    \frac{V}{V_T}\right)^N}_{Z_{(1)}^N}\sum_{R}\delta_R \frac{f_{1,R(1)}}{V}...
+    \frac{f_{N,R(N)}}{V} = \frac{1}{N!}\frac{1}{V_T^N}\sum_{R}^{}\delta_R
+    f_{1,R(1)}...f_{N,R(N)}
+\]
+Since $\rho$ is normalized, integrating this expression yields
+\[
+    Z = \frac{1}{V_T^N}\frac{1}{N!}\sum_{R}\delta_R \int\dd^3x_1...\dd^3x_N
+    f_{1,R(1)}...f_{N,R(N)}
+\]
+[conj classes of permutations]
