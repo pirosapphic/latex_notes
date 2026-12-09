@@ -9,7 +9,7 @@ $$\forall x,y\in G,\,\exists g\in G\text{ s.t. }L_g(x)=y$$
 Consider $L_{g\cdot g'}$:
 $$L_{g\cdot g'}(x) = (g\cdot g')x(g\cdot g')^{-1} = 
 g\cdot(g'\cdot x \cdot (g')^{-1})\cdot g^{-1} = L_g(L_{g'}(x)) = L_g\circ L_{g'}
-(x)\qed$$
+(x)$$\qed
 
 Conjugation is transitive if $G$ is Abelian, but not in general.
 
@@ -19,8 +19,9 @@ $$gH := \left\{g'\in G\text{ s.t. }\exists h\in H\text{ s.t. }g'=L_g(h)=g\cdot h
 \right\}$$
 is called a \textit{left coset of} $H$.
 
-If $H$ is a proper subgroup, there exist more than one left coset. The set of
-all left cosets is called the \textit{quotient space}:
+If $H$ is a proper subgroup, there exist more than one left coset.
+
+\textbf{Def.} The set of all left cosets is called the \textit{quotient space}:
 $$G/H = \left\{gH,\,\forall g\in G\right\}$$
 \textbf{Note} This terminology is akin to that of equivalence relations, because
 the equivalence relation "$g$ is in relation to $g'$ if, for some $h\in H$,
@@ -31,8 +32,8 @@ which are disjoint and cover all of $G$.
 with those of $H$, thus $|H|=|gH|$}.\\
 \textbf{Proof} Consider $g\in G$ and the function
 \begin{align*}
-    f_g:&H\to gH\\
-        &h\to g\cdot h:
+    f_g:H&\to gH\\
+        h&\to g\cdot h:
 \end{align*}
 $f_g$ is injective, since
 $$f_g(h_1)=f_g(h_2) \implies g\cdot h_1 = g\cdot h_2 \iff h_1 = h_2$$
@@ -44,4 +45,144 @@ $H\subset G$ must be a divisor of $|G|$}.\\
 \textbf{Proof} Since $gH$ are equivalence classes of $G$, they are disjoint, so
 $$|G| = \sum_{g}^{}|gH|:$$
 for the previous proposition, $\forall g,g'\in G,\,|gH|=|H|=|g'H|$ and so
-$$|G|=n|gH| = n|H|,\;\text{with }n\in\mathbb{N}_0 \qed$$
+\[
+    |G|=n|gH| = n|H|,\;\text{with }n\in\mathbb{N}_0 \qed
+\]
+\textbf{Corollary} \textit{If $p$ is prime, then $\mathbb{Z}_p$ is the only
+group with order $p$ (up to isomorphisms)}.\\
+
+\textbf{Proof} Assume $G$ is a group of prime order $p>1$ and consider
+$g\neq e\in G$:
+the unique positive powers of $g$ must be finite, i.e. $\exists m\in\mathbb{N}^+$
+so that
+\[
+    g\neq g^2 \neq...g^{m-1}\neq g^m=e.
+\]
+This is possible because the group is finite\footnote{For example,
+this is not true for $(\mathbb{Z},+)$, since $1^m = \underbrace{1+1+1+...+1}_
+{m\text{ times}}$ doesn't reach $0=e$.}.
+
+Denoting
+\[
+    H = \left\{e,g,g^2...,g^{m-1}\right\}
+\]
+by construction $H\subseteq G$. Moreover,
+\[
+    \forall h_1,h_2\in H,\;h_1\cdot h_2\in H
+\]
+since $g^m=e$ and one can define the inverse of any element of $H$ as
+$g^{k-m}$, for some $k\in\mathbb{N}$: this means that $H$ is a subgroup of
+$G$.
+
+$H$ is a group constructed exactly as $\mathbb{Z}_m$, so they are isomorphic and
+$|H|=m$.
+
+Since $H$ is a subgroup of $G$, $|H|=m$ must be a divisor of $|G|=p$,
+but $p$ is prime and $m>1$, so $m=p$ and $G = H$: since $H$ is isomorphic to
+$\mathbb{Z}_{m=p}$, so is $G$. \qed\\
+
+\textbf{Theorem}: \textit{Let $G$ be a group acting transitively on a set $X$,
+then $\exists H\subseteq G$ so that $G/H$ is in one-to-one correspondence with
+$X$.}\\
+
+Consider $x\in X$, its orbit
+\[
+    O_x= \left\{y\in X\text{ s.t. }\exists g\in G\text{ s.t. }y=L_g(x)\right\}
+\]
+and its isotropy group
+\[
+    I_x = \left\{g\in G\text{ s.t. }L_g(x)=x\right\}:
+\]
+$G/I_x$ can be put in one-to-one correspondence with $O_x$.
+
+Two interesting results hold
+\begin{itemize}
+    \item The \textit{orbit stabilizer theorem}:
+        \[
+            |G| = |O_x|\cdot|G_x|;
+        \]
+    \item \textit{Burnside's Lemma}: the number of orbits of a set with
+        respect to a transitive action of a group $G$ is
+        \[
+            |X/G| = \frac{1}{|G|}\sum_{g\in G} |X^g|,\;\text{with}\;
+            X^g:=\left\{x\in X\text{ s.t. }L_g(x)=x\right\}.
+        \]
+\end{itemize}
+
+
+If $G$ is a group and $H\subset G$ is a proper subgroup, $gH$ is a group, but
+is this true for $G/H$? Not in general, but it is a group if $H$ is a normal
+subgroup.
+
+Define the multiplication in $G/H$ as follows:
+\[
+    (g_1H)\cdot (g_2H) = (g_1\cdot g_2)H
+\]
+this operation is clearly internal. A left coset is defined not by a single
+element $g$ of the group, because since
+\[
+    gH = \left\{g\cdot e,g\cdot h_1...\right\}
+\]
+then $(g\cdot h_1)H = gH$: this ambiguity is a problem only if $H$ is
+\textit{not a normal subgroup}; consider
+\[
+    ((g_1\cdot h_1)H)\cdot (g_2H) = (g_1\cdot h_1\cdot g_2)H
+\]
+if $H$ is a proper subgroup, $\exists h'\in H$ so that
+\[
+    g_1\cdot h_1\cdot g_2 = g_1\cdot g_2\cdot h'
+\]
+so
+\[
+    (g_1\cdot h_1\cdot g_2)H = (g_1\cdot g_2\cdot h')H = (g_1\cdot g_2)H
+\]
+resolving the ambiguity.
+
+From this fact follows that
+\[
+    |G/H| = \frac{|G|}{|H|}.
+\]
+
+\textbf{Examples} Consider
+\[
+    \mathbb{Z}_{2N}=\left\{e,a,a^2...a^{2N-1}\right\}    
+\]
+and its subgroup
+\[
+    H = \left\{e,a^2,a^4...a^{2N-2}\right\}:
+\]
+since they are both abelian, $H$ is a normal subgroup and its left
+cosets are
+\[
+    eH = a^2H = a^4H=...=H=\left\{e,a^2...a^{2N-2}\right\}
+\]
+and
+\[
+    aH = a^3H =... = \left\{a,a^3...a^{2N-1}\right\}.
+\]
+The quotient space is
+\[
+    \mathbb{Z}_{2N}/H = \left\{eH,aH\right\}
+\]
+which is \textit{isomorphic} to $\mathbb{Z}_2$.\\
+
+Another interesting example is $G=SU(2)$, with $G\supset H = \left\{-\mathbbm{1},
+\mathbbm{1}\right\}$:
+\[
+    \forall A\in G,\; A\cdot (\pm\mathbbm{1}) = \pm A = \pm \mathbbm{1}\cdot A
+\]
+which means
+\[
+    \forall A\in G,\; A\cdot h\cdot A^{-1} = h\in H
+\]
+i.e. $H$ is a normal subgroup of $G$, so the quotient is a group and, since
+$H$ is isomorphic to $\mathbb{Z}_2$, it can be shown that
+\[
+    SU(2)/\mathbb{Z}_2 \cong SO(3)
+\]
+
+\textbf{Def.} An abelian subgroup $Z(G)$ that contains all elements that commute
+with all the elements of the group is called the \textit{centre of the group}:
+\[
+    \left\{g'\in G\text{ s.t. }\forall g\in G,\; g\cdot g' = g'\cdot g\right\}
+\]

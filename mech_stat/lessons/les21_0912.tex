@@ -1,0 +1,231 @@
+
+\lesson{09/12}
+[calculation of critical temperature]
+
+There are then two regimes:
+\begin{enumerate}
+    \item ``Usual'' regime: $\eta < \zeta(3/2)$, which means low density/high T,
+        $z<1$: at fixed $T,V$, $N<\hat N$ (critical $N$), or at fixed $N,V$,
+        $T>\hat T$:
+        \[
+            N\sim N_e \sim \frac{V}{V_T}g_{3/2}(z)
+        \]
+        while
+        \[
+            N_0 = \frac{z}{1-z}\sim 1\text{, in the TD regime}
+        \]
+        To write this within the canonical ensemble, the relation $\eta(z)$ must
+        be inverted:
+        \[
+            \eta = g_{3/2}(z) \to z = g_{3/2}^{-1}(\eta)
+        \]
+        the process is similar to the fermion gas, inversion by series
+        \[
+            z = g^{-1}_{3/2}(\eta) = \eta - \frac{1}{2^{3/2}}\eta^2 + O(\eta^3)
+        \]
+        From this the equation of state can be derived
+        \[
+            pV = kTN \frac{1}{\eta}g_{5/2}(z) = kTN\frac{1}{\eta}g_{5/2}(
+            g^{-1}_{3/2}(\eta)) = kTN\sum_{l=1}^{\infty} a_l\eta^{l-1}
+        \]
+        the coefficients can be found to be all negative except $a_1$
+        \[
+            pV = kTN\left(1 - \frac{1}{2^{5/2}}\eta-O(\eta^2)\right).
+        \]
+        Similarly to the fermions, the virial expansion for the heat capacity can
+        be derived
+        \[
+            c_V = \frac{3}{2}NK\sum_{l=1}^{\infty} \frac{5-3l}{2}a_l\eta^{l-1}=
+            \frac{3}{2}NK\left(1+0.00844\eta+0.0066\eta^2+O(\eta^3)\right)
+        \]
+        so $c_V$ grows as $T$ decreases, but as $T\to0$ it should go to zero, by
+        Nerst Theorem: a phase transition of some kind needs to happen; this
+        happens at $\hat T$ or $\hat N$.
+    \item Condensation regime: $\eta > \zeta(3/2)$, which means $N>\hat N$ at
+        fixed $T,V$ or $T<\hat T$ at fixed $N,V$.
+
+        In the excited levels the number of particles is
+        \[
+            N_e = \hat N = ... = N\frac{\zeta(3/2)}{\eta}:= N\frac{\hat\eta}{\eta}
+        \]
+        and those in the ground state are
+        \[
+            \frac{N_0}{N}    = 1- \frac{\hat\eta}{\eta}:
+        \]
+        in the usual regime, $N_e/N\sim 1$, then at $\eta=\hat\eta$ it starts
+        to decrease as more particles go into the ground state; two phases
+        coexist at this stage, the usual phase in which particles are distributed
+        among the various energy levels according to the B-E statistic and a 
+        condensed phase, all particles of which are in the ground state.
+
+        [little hole]
+
+        So in the condensation regime $z=1$ the pressure is
+        \[
+            p = \frac{kT}{V_T}g_{5/2}(z) = \frac{kT}{V_T}\zeta(5/2)
+        \]
+        so
+        \[
+            pV = kTN\frac{1}{\eta}\zeta(5/2)
+        \]
+        this decreases as $\eta\to0$, since only excited particles contribute!
+
+        At the critical value
+        \[
+            \eval{pV}_{\hat\eta} = kTN \frac{\zeta(5/2)}{\zeta(3/2)}\approx
+            0.513kTN
+        \]
+        so the plot of $pV/NkT$ versus $\eta$ is a sigmoid.
+
+        [è tutto un po' fumoso, sono stanco]
+
+        \[
+            E = \frac{3}{2}pV = \frac{3}{2}kTN\frac{1}{\eta}\zeta(5/2)
+        \]
+        so
+        \[
+            c_V = \eval{\pdv{E}{T}}_{V,N} = \frac{5}{2}\frac{1}{T}E \sim
+            \frac{15}{4} \frac{\zeta(5/2)}{\eta}
+        \]
+        at the critical point
+        \[
+            c_V = \frac{3}{2}kTN\frac{5}{2}\frac{\zeta(5/2)}{\zeta(3/2)}:
+        \]
+        this limit is the same if taken from the usual regime, so
+        $c_V$ is continuous, which is good, and the function
+        $(2/3c_V/kN)(\eta)$ increases to the critical value and then goes to $0$.
+
+        [plots, including $c_V/NkT$ vs $T/\hat T$ and $c_V$ vs $T$]
+
+\end{enumerate}
+
+\subsection{Photon gas and black body radiation}
+Consider a closed box (kept at temperature $T$) filled with ELM radiation in
+equilibrium: QED shows that this is equivalent to a gas of massless,
+non-interacting ELM quanta (photons). Formally this means $\mu=0$ and
+$N$ not constant.
+
+A photon of energy $\varepsilon = \hbar \omega$ corresponds to a ELM wave with
+$k=|\mathbf{k}|$, with $\omega=ck$; there are two helicity states, corresponding
+to the two possible polarizations of light: this means the degeneracy is (from
+the same calculations of Debye's model)
+\[
+    g(\omega) = 2\frac{V}{2\pi^2c^3}\omega^2.
+\]
+Moreover ELM waves propagate in a vacuum, so there is no upper bound
+for $\omega$ (nor lower for $\lambda$).
+
+The grand-canonical potential is then
+\[
+    \bar\omega_\gamma = kT\int_{0}^{\infty} \dd \omega g(\omega)\ln(1-
+    e^{-\beta\hbar\omega}) = \frac{kTV}{\pi^2c^3}\int_{0}^{\infty} \dd \omega
+    \omega^2\ln(1-e^{-\beta\hbar\omega})
+\]
+from this, the pressure of radiation is
+\[
+    p = -\frac{\bar\omega_\gamma}{V} = \frac{kT}{\pi^2c^3}\frac{1}{3}\int_{0}^{
+    \infty} \dd \omega \omega^3 \frac{\beta\hbar e^{-\beta\hbar\omega}}{1-e^{
+    -\beta\hbar\omega}}
+\]
+letting $x=\beta\hbar\omega$ this is
+\[
+    p = \frac{k^4T^4}{3\pi^2c^3\hbar^3}\int_{0}^{\infty} \dd x x^3\frac{e^{-x}}
+    {1-e^{-x}}
+\]
+the integral is exactly Debye's constant and its value was found to be
+\[
+    D = \Gamma(4)\zeta(4) = \frac{\pi^4}{15}
+\]
+so
+\[
+    p = \frac{\pi^2k^4}{45c^3\hbar^3}T^4 := \frac{4}{3c}\sigma T^4
+\]
+where $\sigma = \frac{\pi^2k^4}{60\hbar^3c^2}$ is called the Stefan-Boltzmann
+constant.
+
+Another integral that will be encountered is
+\[
+    J = \int_{0}^{\infty} \dd x \frac{x^2}{e^x-1} = \Gamma(3)\zeta(3)
+\]
+this result can be found similarly to the computation of Debye's constant.
+
+The internal energy is
+\[
+    E = \eval{\pdv[]{}{\beta} \left(\beta\bar\omega_\gamma\right)}_{V,\mu=0}=
+    \frac{V}{\pi^2c^3}\int_{0}^{\infty} \dd \omega \pdv[]{}{\beta} \ln(1-e^{
+    -\beta\hbar\omega})=...=\frac{V}{\pi^2c^3}\int_{0}^{\infty} \dd \omega
+    \omega^2 \frac{\hbar\omega e^{-\beta\hbar\omega}}{1-e^{-\beta\hbar\omega}}
+    = 3pV
+\]
+this is different because photons are massless and obey a different dispersion
+relation, the relativistic one.
+
+The energy density in the cavity is
+\[
+    \frac{E}{V} = 3p = \frac{4}{c}\sigma T^4
+\]
+but also
+\[
+    \frac{E}{V} = \int_{0}^{\infty} \dd \omega \rho(\omega) \iff 
+    \boxed{\rho(\omega) = \frac{\omega^2}{\pi^2c^3} \frac{\hbar \omega}{
+           e^{\beta\hbar\omega}-1}}
+\]
+which is the \textit{energy density per unit of frequency} and the relation is
+the famous \textbf{Plank law of radiation}.
+
+The emissivity, i.e. the flux per unit of area and of frequency of a
+small hole in the black body, turns out to be
+\[
+    I(\omega)  = \frac{c}{4}\rho(\omega)
+\]
+so the total emitted energy per unit of area is
+\[
+    \mathcal{E} = \int_{0}^{\infty} \dd \omega I(\omega) = \frac{c}{4}
+    \int_{0}^{\infty} \dd \omega\rho(\omega) = \sigma T^4
+\]
+this is the \textbf{Stefan-Boltzmann law}.
+
+The average number of photons is
+\[
+    \left\langle N\right\rangle = \sum_{\varepsilon} g(\varepsilon)\frac{1}{
+    e^{\beta\varepsilon}-1}=\frac{V}{\pi^2c^3}\int_{0}^{\infty} \dd \omega
+    \omega^2 \frac{1}{e^{\beta\hbar\omega}-1} = V\int_{0}^{\infty} \dd\omega
+    u(\omega)
+\]
+where $u(\omega)$ is the density of photons per unit of frequency and it turns
+out to be
+\[
+    \rho(\omega) = \hbar\omega u(\omega)
+\]
+so
+\[
+    \frac{1}{v} = \frac{\left\langle N\right\rangle }{V} = ... =
+    \frac{k^3T^3}{\pi^2c^3\hbar^3} \underbrace{\int_{0}^{\infty} \dd \omega
+    \frac{x^2}{e^x-1}}_{=J} =\frac{k^3T^3}{\pi^2c^3\hbar^3}\Gamma(3)\zeta(3).
+\]
+And
+\[
+    pV = kT\frac{\Gamma(4)\zeta(4)}{3}\frac{1}{\Gamma(3)\zeta(4)}
+    \left\langle N\right\rangle = \frac{\zeta(4)}{\zeta(3)}
+    \left\langle N\right\rangle kT
+\]
+
+\section{Interacting systems}
+As is common in physics, the interactions in these kinds of problem need to
+be treated \textit{perturbatively}: in form and in practice this is similar
+to the perturbative approach in QFT, but it pre-dates it.
+
+\subsection{Classical interacting gas}
+Consider $N$ identical particles with Hamiltonian
+\[
+    H = \sum_{i=1}^{N} \frac{|p_i|^2}{2m} + \sum_{i<j}^{} U_{ij}(r_{ij})
+\]
+where $ \mathbf{r_{ij} = q_i-q_j}$: the partition function has $q,p$ dependencies
+that can be factorized 
+\[
+    Z = \frac{1}{N!}\int_{}^{}\frac{\dd^{3N}p\dd^{3N}q}{h^{3N}} e^{-\beta H} = 
+    \underbrace{\frac{1}{N!} \int_{}^{} \dd^{3N}p e^{-\beta H_0}}_{
+    = \left(\frac{1}{V_T}\right)^{N}}
+    \underbrace{\int_{}^{} \frac{\dd^{3N}q}{h^{3N}} 
+    \exp\left[ -\beta\sum_{i<j} U_{ij} \right]}_{:=C_N}
+\]

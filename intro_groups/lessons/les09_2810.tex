@@ -1,6 +1,5 @@
 
 \lesson{28/10}
-\section{in medias res}
 Last theorem stated that a reducible unitary representation of a group
 is completely reducible.
 
@@ -17,8 +16,8 @@ $$\bra{\bra{v}}\ket{\ket{w}}:= \frac{1}{|G|}\sum_{g'\in G}
 consider now
 $$\bra{\bra{D(g)v}}\ket{\ket{D(g)w}} = 
 \bra{\bra{v}}\ket{\ket{D^\dagger(g)D(g)w}}$$
-by the properties of the scalar product. Using the definition of the second
-scalar product yields
+by the definition of adjoint map. Using the definition of the 
+new scalar product the left hand side is
 $$
 \bra{\bra{D(g)v}}\ket{\ket{D(g)w}}=\frac{1}{|G|}\sum_{g'\in G} =
 \bra{D(g')D(g)v}\ket{D(g')D(g)w}=
@@ -59,7 +58,7 @@ as before, there are only two cases:
 \begin{itemize}
     \item $\Im(A)=V_2$, which means that A is surjective \textbf{and} injective;
     \item $\Im(A)=\left\{0\right\}$, which means that $A$ is the 0-map
-        $\mathbb{O}$.\qed
+        $\mathbb{O}$.
 \end{itemize}
 So $A$ must either be the $0$-map or an isomorphism between $V_1$ and $V_2$.\qed
 
@@ -68,15 +67,15 @@ only operators that commute with $D(g),\,\forall g\in G$ are proportional
 to the identity.}\\
 \textbf{Proof (sketch)}\\
 It is clear that $\forall\mu\in\mathbb{C}$
-$$\mu\mathbb{I}D(g) = D(g)\mu\mathbb{I};$$
+$$\mu\mathbbm{1}D(g) = D(g)\mu\mathbbm{1};$$
 if $AD(g)=D(g)A$, then it is also true that
-$$(A-\mu\mathbb{I})D(g) = D(g)(A-\mu\mathbb{I})$$
-so by the Lemma either $A=\mu\mathbb{I}$ or $(A-\mu\mathbb{I})$ is an isomorphism:
+$$(A-\mu\mathbbm{1})D(g) = D(g)(A-\mu\mathbbm{1})$$
+so by the Lemma either $A=\mu\mathbbm{1}$ or $(A-\mu\mathbbm{1})$ is an isomorphism:
 the latter condition is not guaranteed to be satisfied $\forall\mu$, since
-$\det(A-\mu\mathbb{I})=0$ is a polynomial equation in $\mu$ of degree
+$\det(A-\mu\mathbbm{1})=0$ is a polynomial equation in $\mu$ of degree
 $\dim(A)$, that must admit at least one solution for the fundamental theorem of
 Algebra.\\
-So $A=\mu\mathbb{I}$ for some $\mu\in\mathbb{C}$.\qed
+So $A=\mu\mathbbm{1}$ for some $\mu\in\mathbb{C}$.\qed
 
 \textbf{Fundamental orthogonality theorem} \textit{Consider a group $G$ and two
 irreps $U_\alpha,U_\beta$ that are not isomorphic\footnote{Which means that

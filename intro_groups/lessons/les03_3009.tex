@@ -1,6 +1,5 @@
 
 \lesson{30/09}
-\section{Other examples}
 \textbf{Dihedral groups}: The set is
 $$D_n = \left\{\text{Rotations and reflections that preserve the shape of a regular
 n-sided polygon}\right\}$$
@@ -53,9 +52,9 @@ $$M=\begin{pmatrix}
 \end{pmatrix}\text{, with }|\alpha|^2+|\beta|^2=\det(M)=1.
 $$
 It is easy to show that matrices of this form are unitary:
-$$MM^\dagger = M^\dagger M = \mathbb{I}.$$
+$$MM^\dagger = M^\dagger M = \mathbbm{1}.$$
 It was shown before that
-$$M = a_0\mathbb{I} + ia_i\sigma^i+ O(\mathbf{a}^2):$$
+$$M = a_0\mathbbm{1} + ia_i\sigma^i+ O(\mathbf{a}^2):$$
 this is equivalent to
 $$M = \exp\left[i\varphi\hat v_i\sigma^i\right]$$
 where $0\leq\varphi\leq\pi$ is an angle, $\mathbf{\hat v}$ is a unit vector in
@@ -66,8 +65,8 @@ doing so is, in this case, quite easy using the properties of Pauli
 matrices
 \begin{align*}
 &\left[\sigma^i,\sigma^j\right] = 2i\varepsilon\indices{^i^j_k}\sigma^k\\
-&\left\{\sigma^i,\sigma^j\right\} = 2\delta^{ij}\mathbb{I}\rightarrow
-(\sigma^i)^2 = \mathbb{I}
+&\left\{\sigma^i,\sigma^j\right\} = 2\delta^{ij}\mathbbm{1}\rightarrow
+(\sigma^i)^2 = \mathbbm{1}
 \end{align*}
 from the second property follows that
 $$\sigma^i\sigma^j = \frac{1}{2}\left(
@@ -75,17 +74,17 @@ $$\sigma^i\sigma^j = \frac{1}{2}\left(
 \frac{1}{2}\left(\left[\sigma^i,\sigma^j\right]+\left\{\sigma^i,\sigma^j\right\}
 \right)$$
 From this and some calculations follows that
-$$\exp\left[i\varphi\hat v_i\sigma^i\right] = \cos\varphi\mathbb{I}+
+$$\exp\left[i\varphi\hat v_i\sigma^i\right] = \cos\varphi\mathbbm{1}+
 i\sin\varphi\hat v_i\sigma^i.
 $$
 Doing so explicitly for $\hat v = \begin{pmatrix}1&0&0\end{pmatrix}$ yields
 $$M = \sum_{n=0}^{\infty}\frac{(i\varphi\sigma^i)^n}{n!} = 
 \sum_{k=0}^{\infty}\frac{(i\varphi\sigma^i)^{2k}}{(2k)!}+
 \sum_{k=0}^{\infty}\frac{(i\varphi\sigma^i)^{2k+1}}{(2k+1)!}$$
-since $(\sigma^1)^{2k}=\mathbb{I}$ and $(\sigma^1)^{2k+1}=\sigma^1$, this becomes
-$$M = \mathbb{I}\sum_{k=0}^{\infty}\frac{(-1)^{k}\varphi^{2k}}{(2k)!} +
+since $(\sigma^1)^{2k}=\mathbbm{1}$ and $(\sigma^1)^{2k+1}=\sigma^1$, this becomes
+$$M = \mathbbm{1}\sum_{k=0}^{\infty}\frac{(-1)^{k}\varphi^{2k}}{(2k)!} +
 i\sigma^i\sum_{k=0}^{\infty}\frac{(-1)^k\varphi^{2k+1}}{(2k+1)!} =
-\cos\varphi\mathbb{I}+i\sigma^i\sin\varphi$$
+\cos\varphi\mathbbm{1}+i\sigma^i\sin\varphi$$
 
 \section{Subgroups}
 \textbf{Def.} Given a group $(G,\cdot)$, a subset $H\subseteq G$ is a
@@ -165,7 +164,6 @@ an isomorphism of a group in itself;
     is an isomorphism, since the composition of group homomorphisms is an homomorphism
     and the composition of bijective functions is bijective. \qed
 \end{itemize}
-\section{Definitions}
 \textbf{Def.} The order of a group $G$, denoted as $|G|$ is the number of elements
 in the set of $G$.
 
@@ -187,7 +185,7 @@ its Cayley table is trivial
 
 The second smallest group is the group of order 2
 $$\mathbb{Z}_2 = \left\{e,a\right\}$$
-and its Cayley table must be
+and its Cayley table must be\\
 \begin{table}[ht!]
     \centering
     \begin{tabular}{c|cc}
@@ -195,7 +193,7 @@ and its Cayley table must be
 	$e$	&$e$&$a$\\
 	$a$	&$a$&$e$\\
     \end{tabular} 
-\end{table}
+\end{table}\\
 The group of order 3 is
 $$\mathbb{Z}_3 = \left\{e,a,b\right\}$$
 and its Cayley table is

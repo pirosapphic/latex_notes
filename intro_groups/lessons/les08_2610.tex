@@ -1,3 +1,137 @@
 
 \lesson{26/10}
+\textbf{Def.} A vector subspace $W\subset V$ so that
+\[
+    \forall w\in W,\,\forall g\in G,\; D(g)w\in W
+\]
+is called \textit{a submodule for the representation $D$}.
+Intuitively, the representation could be restricted to these subspaces of $V$ and
+still be a representation of $G$.
 
+\textbf{Note} $V$ and $\left\{\mathbf{0}\right\}$ are trivial submodules
+$\forall D$ and $\forall V$.
+
+\textbf{Def.} A representation is called \textit{\textbf{irreducible}} if and
+only if it has only trivial submodules.
+
+\textbf{Example} Consider the representation $D$ given by the block matrix
+\[
+    D(g)=\begin{pmatrix}
+        M(g)&S(g)\\
+        \mathbb{O}&T(g)
+    \end{pmatrix}
+\]
+where $M,T$ are, respectively, $n_1\times n_1$ and $n_2\times n_2$ matrices with
+$n_1+n_2=\dim V$. Consider the subset
+\[
+    W = \left\{w = \sum_{i=1}^{n_1} w^ie_i\right\}
+\]
+this is a proper subset of $V$ and applying $D$ to any of its elements yields
+\[
+    D(g)w = \begin{pmatrix}
+        M(g)&S(g)\\
+        \mathbb{O}&T(g)
+    \end{pmatrix}\begin{pmatrix}
+    w\\0
+    \end{pmatrix}=\begin{pmatrix}
+    M(g)w\\0
+    \end{pmatrix}
+\]
+so $W$ is a non-trivial submodule of $D$, therefore $D$ is reducible.
+
+The problem with reducible representation is that with a change of basis the
+form of its matrices varies a lot: the block form from the example could get
+scrambled up and its reducibility hidden.
+
+To consider an even more interesting class of representations, some more linear
+algebra review is needed.
+
+\textbf{Def.} Given two vector spaces $V_1,V_2$, their \textit{direct sum} is
+\[
+    V_1\oplus V_2 = \left\{(v_1\in V_1,v_2\in V_2)\right\}:
+\footnote{I don't see any difference with a Cartesian product...}
+\]
+this set can become a vector space by defining sum and scalar multiplication
+from the two initial vector spaces, $(v,w)+(z,x) = (v+z,w+x)$ etc.
+
+Even the scalar product can be defined from the products of $V_1,V_2$:
+\[
+    \bra{(v,w)}\ket{(z,x)} = \bra{v}\ket{z} + \bra{w}\ket{x}
+\]
+
+Unsurprisingly, $\dim(V_1\oplus V_2) = \dim V_1 + \dim V_2$.
+
+From this definition of direct sum of spaces, the \textit{direct sum of
+representations} can be defined.\\
+\textbf{Def.} Given two representations
+\begin{align*}
+    D_1: G &\to \text{Aut}(V_1)\\
+    D_2: G&\to \text{Aut}(V_2)
+\end{align*}
+the \textit{direct sum representation} of $D_1$ and $D_2$ is the representation
+\begin{align*}
+    D_1\oplus D_2: G&\to \text{Aut}(V_1\oplus V_2)\\
+    g&\to (D_1\oplus D_2)(g)
+\end{align*}
+such that
+\begin{align*}
+    (D_1\oplus D_2)(g): V_1\oplus V_2 &\to V_1\oplus V_2\\
+                             (v_1,v_2)&\to (D_1(g)v_1,D_2(g)v_2).
+\end{align*}
+
+These representations can be expressed as \textit{block diagonal} matrices.
+
+\textbf{Def.} A reducible representation $D$ is said to be \textit{completely
+reducible} if the complementary of all non-trivial submodules $W\subset V$ is
+a submodule itself, i.e.
+\[
+    \forall W\text{ submodule, }\exists W'\text{ submodule s.t. }W\oplus W' = V
+    \land W'\cap W = \left\{\mathbf{0}\right\}.
+\]
+This is a formal definition that includes the trivial case of block diagonal
+matrices, but also representations linked to block diagonal ones with similarity
+transformations, i.e. for any completely reducible representation $D$, there
+exist a matrix $A$ independent of $g$ so that
+\[
+    D'(g) = AD(g)A^{-1}
+\]
+is block diagonal.
+
+Given a completely reducible representation $D$, its \textit{reduction} is its
+decomposition as the \textit{direct sum of irreducible representations}:
+\[
+    D = D_1\oplus D_2 \oplus D_3 \oplus...
+\]
+
+\textbf{Theorem} \textit{Any reducible unitary representation is completely
+reducible}.\\
+\textbf{Proof} Denoting these representations with $U$, consider a non-trivial
+submodule of $U$ $W\subset V$ and its basis $\left\{f_i\right\}$:
+$\forall v\in V$, consider the coefficients
+\[
+    \alpha_i = \bra{f_i}\ket{v},
+\]
+and consider the vector
+\[
+    u = v-\sum_{i=1}^{n} \alpha_i f_i
+\]
+it is clear that $u\in W'$, the complementary of $W$, since it is orthogonal
+to all $f_i$; so $\forall v\in V$, $\exists u\in W'$ so that
+\[
+    v = u + \sum_{i=1}^{n} \alpha_i f_i
+\]
+and so $V=W\oplus W'$. For this representation to be completely reducible, $W'$
+must also be a submodule: consider two generic $w\in W$ and $u\in W'$,
+then $\forall g\in G$
+\[
+    \bra{U(g)u}\ket{w} = \bra{u}\ket{U^\dagger(g)w} = \bra{u}\ket{U^{-1}(g)w}=
+    \bra{u}\ket{U(g^{-1})w}
+\]
+from the properties of unitary matrices and of representations. Since $W$ is
+a submodule, $U(g^{-1})w\in W$, so the last scalar product is null, then
+\[
+    \bra{U(g)v}\ket{w} = 0,\; \forall w\in W
+\]
+this is true if and only if $U(g)v\in W'$, i.e. $W'$ is also a submodule.
+Since this holds for all submodules $W$, the representation is completely
+reducible. \qed

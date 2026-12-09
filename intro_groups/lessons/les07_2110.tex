@@ -1,2 +1,214 @@
 
 \lesson{21/10}
+\textbf{Def.} Given a group homomorphism $\mu: G_1\to G_2$, the \textit{kernel}
+and \textit{image} of $\mu$ are the sets
+\begin{align*}
+    &\ker(\mu):= \left\{g_1\in G_1\text{ s.t. }\mu(g_1)=e_2\in G_2\right\}
+    \subseteq G_1\\
+    &\Im(\mu):=\left\{g_2\in G_2 \text{ s.t. } \exists g_1\in G_1\text{ s.t. }
+    \mu(g_1)=g_2\right\}\subseteq G_2
+\end{align*}
+It can be easily proven that these subsets are subgroups.
+
+\textbf{Theorem} \textit{$G_1/\ker(\mu)$ is isomorphic to $\Im(\mu)$}
+
+\textbf{Proof} Consider the function
+\begin{align*}
+    i:G_1/\ker(\mu)&\to\Im(\mu)\\
+    g_1K&\to i(g_1K)=\mu(g_1)
+\end{align*}
+where $gK$ is the left coset of $\ker(\mu)$.
+
+This definition can seem ambiguous, since
+\[
+    \forall k\in \ker(\mu),\; (g_1\cdot k) K = g_1K
+\]
+but it is not: if $g_1 K = h_1 K$, for some $k_1\in \ker(\mu)$
+\[
+    h_1 = g_1\cdot k_1
+\]
+but then
+\[
+    \mu(h_1) = \mu(g_1\cdot k_1) = \mu(g_1)\cdot \mu(k_1) = \mu(g_1)
+\]
+because by definition $\mu(k_1)=e_2$, so the result is independent of the
+representative of $g_1K$ (i.e. the definition of $i$ is well-posed).
+
+This reasoning also proves $i$ is invertible: since it is constructed with
+the homomorphism $\mu$ it is a group isomorphism. \qed\\
+
+This result can be used to prove $SU(2)/\mathbb{Z}_2 \cong SO(3)$:
+consider the homomorphism
+\begin{align*}
+    \mu: SU(2)&\to SO(3)\\
+    A&\to (\mu(A))_{ab} = \frac{1}{2}\tr(\sigma^aA\sigma^bA^{-1})
+\end{align*}
+it can be proven by brute force that the group product is conserved.
+
+This homomorphism is not injective,
+since $\mu(A)=\mu(-A)$: its kernel is $\ker(\mu)=\left\{\mathbbm{1},-\mathbbm{1}
+\right\}$, because
+\[
+    (\mu(\mathbbm{1}))_{ab} = \frac{1}{2}\tr(\sigma^a\sigma^b)=
+    \frac{1}{4}\tr\left\{\sigma^a,\sigma^b\right\} = \frac{1}{4}\tr(2\mathbbm{1}
+    \delta_{ab})=\delta_{ab} = \mathbbm{1}_3\in SO(3)
+\]
+It can be proven that $\mu$ is surjective, so $\Im(\mu)=SO(3)$: by the previous
+theorem
+\[
+    SU(2)/\mathbb{Z}_2 \cong \Im(\mu) = SO(3)
+\]
+\newpage
+\thispagestyle{empty}
+\chapter{Representation theory}
+\thispagestyle{empty}
+\section{Review: complex vector spaces}
+\textbf{Def.} A \textit{vector space over the complex field} $\mathbb{C}$
+is a set $V$ equipped with an internal sum operation
+\[
+    + : V\times V\to V,
+\]
+its identity element ($\mathbf{0}$) and another operation called \textit{scalar
+multiplication}
+\[
+    \cdot : \mathbb{C}\times V \to V
+\]
+which satisfy the following properties $\forall\mu_i\in\mathbb{C},v_i\in V$:
+\begin{enumerate}
+    \item $\mu\cdot (v_1+v_2) = \mu\cdot v_1 + \mu\cdot  v_2$;
+    \item $(\mu_1+\mu_2)\cdot v = \mu_1\cdot v+\mu_2\cdot v$;
+    \item $\mu_1\cdot (\mu_2\cdot v)=(\mu_1\mu_2) \cdot v $;
+    \item $1\cdot v = v$, $0\cdot v = \mathbf{0}$. 
+\end{enumerate}
+
+A set of vectors $\left\{v_1...v_k\right\}$ is \textit{linearly independent}
+if
+\[
+    \sum_{i=1}^{k} \mu_iv_i = \mathbf{0} \iff \mu_i = 0,\forall i
+\]
+The \textit{dimension} of $V$ is the largest number of independent vectors that
+can be taken in $V$, denoted as $\dim V=n$; a \textit{basis} of $V$ is a set of
+$\dim V=n$ independent vectors: given a basis $\left\{\mathbf{e_i}\right\}$,
+every vector can be written as
+\[
+    \mathbf{v} = \sum_{i=1}^{n} v^i\mathbf{e_i}
+\]
+and elements of the set $\left\{v^i\right\}\subset\mathbb{C}$ are called
+\textit{components of }$\mathbf{v}$.
+
+\textbf{Def.} A map
+\[
+    L:V_1\to V_2
+\]
+is called a \textit{linear map} if and only if
+\[
+    L(\mu_1v_1 + \mu_2v_2) = \mu_1L(v_1)+\mu_2L(v_2),\;\forall\mu_i\in\mathbb{C},
+    v_1,v_2\in V_1.
+\]
+\textbf{Def.} A map between to vector spaces is called an \textit{isomorphism}
+if it is linear and invertible.
+
+\textbf{Def.} An isomorphism of $V$ to itself is called an \textit{automorphism}.
+
+The set of all automorphisms of a vector space $V$, denoted as $\text{Aut}(V)$,
+is \textit{a group with respect to function composition}.
+
+The kernel and image of a linear map are defined similarly to those of a group
+homomorphism. They are vector spaces and it can be proven that
+\[
+    \dim(\ker L) + \dim (\Im L) = \dim V_1.
+\]
+This proves that a map $L$ is an isomorphism if and only if
+\[
+    \ker L = \left\{\mathbf{0}\right\} \iff \dim(\Im L) = \dim V_1
+\]
+\textbf{Proposition} \textit{Every linear map $L:V_1\to V_2$ can be
+fully determined by $\dim V_1 \cdot  \dim V_2 = n_1\cdot n_2$ complex numbers:
+the components of the vectors obtained by applying $L$ to a basis of $V_1$.}\\
+\textbf{Proof} Consider the bases
+\[
+    \left\{e_1...e_{n_1}\right\}\subset V_1,\qquad\left\{f_1...f_{n_n}\right\}
+    \subset V_2
+\]
+then
+\[
+    L(e_i) = \sum_{j=1}^{n_2} L_{ij} f_j,\; L_{ij}\in\mathbb{C}.
+\]
+Since $L$ is linear, for an arbitrary $v\in V_1$
+\[
+    L(v) = \sum_{i=1}^{n_1}v^i L(e_i) = \sum_{i=1}^{n_1}\sum_{j=1}^{n_2}
+    v^i L_{ij} f_j
+\]
+and so the result can be obtained $\forall v\in V_1$ just from the knowledge of
+the $n_1\cdot n_2$ numbers $L_{ij}$.\qed
+
+\textbf{Note} All automorphisms can be determined by $n^2$ complex numbers, that
+can be organized in invertible square matrices, thus
+\[
+    \text{Aut}(V)\cong GL(n,\mathbb{C})
+\]
+
+\textbf{Def} A \textit{scalar product} is an operation
+\[
+    \bra{\cdot }\ket{\cdot }: V\times V \to \mathbb{C}
+\]
+which satisfies $\forall\mu_i\in\mathbb{C},v_i,w_i\in V$
+\begin{enumerate}
+    \item $\bra{v_1}\ket{\mu_1w_1+\mu_2w_2} = \mu_1\bra{v_1}\ket{w_2}+\mu_2
+        \bra{v_1}\ket{w_2}$;
+    \item $\bra{v}\ket{w} = (\bra{w}\ket{v})^*$;
+    \item $\bra{v}\ket{v}=0 \iff v=\mathbf{0}$.
+\end{enumerate}
+From this operation arises the concept of orthonormal basis.
+
+\textbf{Def.} Given a linear function $A:V\to V$, its \textit{adjoint map} is
+the map
+\[
+    A^\dagger :V\to V\text{ s.t. }\bra{v}\ket{A^\dagger w} = \bra{Av}\ket{w},\;
+    \forall v,w\in V.
+\]
+\textbf{Def.} A linear map $U:V\to V$ is called \textit{unitary} if and only
+if
+\[
+    \bra{Uv}\ket{Uw} = \bra{v}\ket{w},\; \forall v,w\in V.
+\]
+\textbf{Note} A map is unitary if and only if its adjoint is equal to its inverse.
+
+
+\section{Representations}
+The idea behind representation theory is to give ``examples'' of abstract groups
+by using matrices: for historical reasons, many groups are known from their
+matrix representation ($U(N),SU(N)$ etc.), but they exist in a more abstract way,
+as was presented before.
+
+\textbf{Def.} given a group $G$ and a vector space $V$, a \textit{linear
+representation $D$ of $G$} is the \textit{group homomorphism}
+\[
+    D:G\to\text{Aut}(V).
+\]
+The \textit{dimension of the representation} is $\dim V$.
+
+\textbf{Def.} a representation $D$ is said to be \textit{faithful} if
+it is injective, i.e.
+\[
+    D(g_1) = D(g_2) \implies g_1 = g_2
+\]
+this is true if $\ker D = \left\{e\right\}$.
+
+\textbf{Def.} Given two representations
+\begin{gather*}
+    D_1:G\to\text{Aut}(V_1)\\
+    D_2:G\to\text{Aut}(V_2)
+\end{gather*}
+an \textit{intertwining operator} $A$ is a linear map $A:V_1\to V_2$ so that
+\[
+    AD_1(g) = D_2(g)A,\;\forall g\in G.
+\]
+
+\textbf{Def.} A \textit{unitary representation} of a group $G$ is a map
+\[
+    D:G\to\text{Unit}(V)\text{, with }\text{Unit}(V);=\left\{L\in\text{Aut}(V)
+    \text{ s.t. L is unitary}\right\}.
+\]
+Unitary representation of groups are fundamental for Quantum Mechanics,
+QFT and elementary particle physics.

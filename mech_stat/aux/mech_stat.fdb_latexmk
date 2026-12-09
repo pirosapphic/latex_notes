@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1795599266.72783 "mech_stat.tex" "mech_stat.pdf" "mech_stat" 1795599269.28298 0
+["lualatex"] 1796808796.30175 "mech_stat.tex" "mech_stat.pdf" "mech_stat" 1796808800.79124 0
   "/etc/texmf/tex/generic/config/language.dat" 1788356983.60566 2850 b86a6c5c7bf423c3902454d7e037ed0f ""
   "/home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1785064381.88596 128397 dc8cded2bbafe8195c86cdaea92e40b2 ""
   "/home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-italic.luc" 1785084000.01982 136299 81dfec24bbf14622db1629e3fd551117 ""
@@ -81,6 +81,7 @@
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1775415801 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb" 1775415801 32587 1788b0c1c5b39540c96f5e42ccd6dae8 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1775415801 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
+  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb" 1775415801 30457 bc0868ebece724ed7c3d37e3d9bff7bd ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb" 1775415801 30273 87a352d78b6810ae5cfdc68d2fb827b2 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1775415801 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb" 1775415801 35309 940e81a5b9e04201a07e8b33a3ae6e64 ""
@@ -221,9 +222,9 @@
   "/usr/share/texmf-dist/tex/luatex/luaotfload/luaotfload.lua" 1775415801 13566 16df94dd2de231b2bca0aaa0190941fe ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792593924 5385490 8673be925240dc2054d816ce847ba982 ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1792593917 5660320 6eb139e4aa32812856570795124dba69 ""
-  "aux/mech_stat.aux" 1795599268.95809 10144 9a71513103b027e4d074cca4366c7668 "lualatex"
-  "aux/mech_stat.out" 1795599268.96065 12055 75981c74bfa07c44b674e848baea5ee1 "lualatex"
-  "aux/mech_stat.toc" 1795599268.96065 6620 bd4bd29b4ede07f44d572f6b54b521b3 "lualatex"
+  "aux/mech_stat.aux" 1796808800.25969 11443 6696ebb258ef3c225a2923759736301c "lualatex"
+  "aux/mech_stat.out" 1796808800.26269 13521 82fedcdd78c07e44c7d834bd3d26ef71 "lualatex"
+  "aux/mech_stat.toc" 1796808800.26369 7503 3b24d78f2440e1628455bf7c4df5c303 "lualatex"
   "lessons/les01_2309.tex" 1791632583.88145 70 6784d805a6ee967d6079accaa48c453e ""
   "lessons/les02_2909.tex" 1791815379.16472 6697 8be5cab640a8f3d86b53a025691fc7da ""
   "lessons/les03_3009.tex" 1792166188.15105 7654 20f0f2f529e6c083eeb18b6f5e35f3c2 ""
@@ -242,7 +243,10 @@
   "lessons/les16_1811.tex" 1795506054.12502 9260 a06f4c1d489e607f68520c3074d687fe ""
   "lessons/les17_2411.tex" 1795512833.988 7130 2b567dc385ed8322911a6d626fd7dd60 ""
   "lessons/les18_2511.tex" 1795599266.29009 8853 3c6c8be004ed3b7aa6f6b72e0e0570eb ""
-  "mech_stat.tex" 1795592703.89682 4184 7b0fd1e4248cdbf20afbf2306416f51b ""
+  "lessons/les19_0112.tex" 1796117567.07408 10136 93e95740dcf6572ac4e290084e8f4736 ""
+  "lessons/les20_0212.tex" 1796204026.43705 7776 9df049bc9bbe32951a6ad040a70c3b26 ""
+  "lessons/les21_0912.tex" 1796808795.44469 8416 88f80a961b806bf601fed7d9aca0b973 ""
+  "mech_stat.tex" 1796802629.11755 4283 17ee7e3c9585ab7c7a8521b90d8140a1 ""
   "triple_water.png" 1791355612.19126 118992 05e3c3855db553697565b41900c2f52c ""
   (generated)
   "aux/mech_stat.aux"

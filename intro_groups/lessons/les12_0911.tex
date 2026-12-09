@@ -118,12 +118,12 @@ commutator}. The dimension of this algebra is the same as the manifold's.
 Consider the relation
 $$\ln(\det M) = \tr(\ln M )$$
 then
-$$\det (\mathbb{I}+A) = \exp\left[\tr(\ln(\mathbb{I}+A))\right]$$
+$$\det (\mathbbm{1}+A) = \exp\left[\tr(\ln(\mathbbm{1}+A))\right]$$
 expanding the logarithm in series
-$$\det(\mathbb{I}+A) = \exp\left[\tr \left(A-\frac{A^2}{2}+O(A^3)\right)\right]$$
+$$\det(\mathbbm{1}+A) = \exp\left[\tr \left(A-\frac{A^2}{2}+O(A^3)\right)\right]$$
 and neglecting higher order terms yields
-$$\det(\mathbb{I}+A)\sim \exp(\tr(A))\sim 1+\tr(A)$$
-Consider now $GL(n,\mathbb{R})$: $\det(\mathbb{I})\neq 0$, but the ``neighbours"
+$$\det(\mathbbm{1}+A)\sim \exp(\tr(A))\sim 1+\tr(A)$$
+Consider now $GL(n,\mathbb{R})$: $\det(\mathbbm{1})\neq 0$, but the ``neighbours"
 of the identity may have a null determinant, but this is not the case, since
 the group set must be a manifold and, since the determinant is a smooth function,
 there exist a neighbourhood of a nonnull-determinant matrix in which there are no
@@ -133,22 +133,22 @@ $$gl(n,\mathbb{R}) = \text{mat}(n\times n)$$\\
 
 Consider then $SL(n,\mathbb{R})$, its algebra can be determined by using the curve
 $$c:(a,b)\to SL(n,\mathbb{R})$$
-with $c(0)=\mathbb{I}=e$: given a small matrix $A\in SL(n,\mathbb{R})$
+with $c(0)=\mathbbm{1}=e$: given a small matrix $A\in SL(n,\mathbb{R})$
 $$c(t) = c(0)+tA+O(t^2)$$
 so
 $$\eval{\dv{c}{t}}_{t=0}=A$$
 Since $\det(c(t))=1,\;\forall t\in(a,b)$,
-$$1=\det(c(t)) = \det\left(c(0)+tA +O(t^2)\right)\sim \det(\mathbb{I}+tA)\sim
+$$1=\det(c(t)) = \det\left(c(0)+tA +O(t^2)\right)\sim \det(\mathbbm{1}+tA)\sim
 1+\tr(A)\iff \tr(A)=0$$
 so the algebra is
 $$sl(n,\mathbb{R})=\left\{\text{traceless }n\times n\text{ matrix}\right\}$$\\
 
 Now $SO(n)$:
-$$c(t) = c(0)+tA+O(t^2),\;\text{with }c(0)=\mathbb{I}$$
+$$c(t) = c(0)+tA+O(t^2),\;\text{with }c(0)=\mathbbm{1}$$
 since $SO(n)\subset SL(n,\mathbb{R})$\footnote{verifica}, $\tr(A)=0$ and moreover
-$$c(t)c(t)^T = \mathbb{I}$$
+$$c(t)c(t)^T = \mathbbm{1}$$
 which implies
-$$(\mathbb{I}+tA)(\mathbb{I}+tA)^T=\mathbb{I}\implies[...]A=-A^T$$
+$$(\mathbbm{1}+tA)(\mathbbm{1}+tA)^T=\mathbbm{1}\implies[...]A=-A^T$$
 so the algebra is
 $$so(n) = \left\{A\in\text{mat}(n\times n,\mathbb{R})\text{ s.t. }A=-A^T
 \right\}$$\\
@@ -157,15 +157,15 @@ For $U(n)$ the argument is similar, with $T\to\dagger$, so
 $$u(n)=\left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }A=-A^\dagger
 \right\}$$
 in physics, it is more common to write
-$$c(t) = \mathbb{I}+itA$$
+$$c(t) = \mathbbm{1}+itA$$
 which implies that the generators are \textbf{hermitian} as opposed to 
 anti-hermitian.
 $$u(n)=\left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }A=A^\dagger
 \right\}$$\\
 
 For $SU(n)$ physicists write
-$$c(t) = \mathbb{I} +itA +O(t^2)$$
-then $c(t)c(t)^\dagger = \mathbb{I}$ implies hermiticity and $\det(c(t))=1$
+$$c(t) = \mathbbm{1} +itA +O(t^2)$$
+then $c(t)c(t)^\dagger = \mathbbm{1}$ implies hermiticity and $\det(c(t))=1$
 implies $\tr(A)=0$, so
 $$su(n) = \left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }\tr(A)=0\land
 A=A^\dagger\right\}$$

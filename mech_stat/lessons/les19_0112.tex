@@ -1,0 +1,290 @@
+
+\lesson{01/12}
+For a fermion gas it was found that
+\[
+    \bar\omega_F = -\frac{1}{\beta}\sum_{\varepsilon}^{} g(\varepsilon) \ln
+    \left(1+ze^{-\beta\varepsilon}\right)
+\]
+and
+\[
+    \left\langle N\right\rangle_F = -\beta z \eval{\pdv[]{\bar\omega_F}{z}}_{T,V}
+\]
+So the \textbf{Fermi Dirac statistic} can be derived to be
+\[
+    \left\langle n(\varepsilon)\right\rangle = \frac{g(\varepsilon)z}
+    {e^{\beta\varepsilon}+z} = \frac{g(\varepsilon)}{\frac{e^{\beta\varepsilon}}
+    {z}+1}=\frac{g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}-1},
+\]
+from the fact that
+\[
+    N = \sum_{\varepsilon}^{} n(\varepsilon).
+\]
+
+\textbf{Observation 1:}
+For simplicity, consider no degeneracy, i.e. $g(\varepsilon)=1$: the expected
+value should be $\left\langle n(\varepsilon)\right\rangle \in\left[0,1\right]$,
+which is the case.
+
+\textbf{Observation 2:} For $T\to0$, $\beta\to\infty$ and the expected value is
+\[
+    \left\langle n(\varepsilon)\right\rangle\sim e^{\beta(\varepsilon-\mu)}
+\]
+calling the chemical potential $\eval{\mu}_{T=0}:=\varepsilon_F$
+the \textit{Fermi energy}, the expected value is
+\[
+    \left\langle n(\varepsilon)\right\rangle_F\underset{T\to0}\to
+    \begin{dcases}
+        0&\text{if }\varepsilon>\varepsilon_F\\
+        1&\text{if }\varepsilon<\varepsilon_F
+    \end{dcases} 
+\]
+so the distribution is a \textit{Heaviside theta} $\vartheta(\varepsilon-
+\varepsilon_F)$.
+
+A characteristic \textit{Fermi} temperature $T_F$ can be defined so that
+\[
+    kT_F = \varepsilon_F
+\]\\
+
+If the particles are bosons, the occupation numbers can have any value and
+the microstate is characterized by them
+\[
+    \nu \iff \left\{n(\varepsilon)=0,1...\right\}.
+\]
+The bosonic partition function is
+\[
+    Q_B=\sum_{\left\{n(\varepsilon)\right\}} e^{-\beta(E(\nu)-\mu N(\nu))}=
+    \sum_{\left\{n(\varepsilon)\right\}} \exp\left[ -\beta\sum_{\varepsilon}^{}
+    n(\varepsilon)(\varepsilon-\mu)\right]
+\]
+Considering the levels $\varepsilon_a$, the first sum is
+\[
+    \sum_{n_0}\sum_{n_1}... \exp\left[ -\beta\sum_{a} n_a(\varepsilon_a-\mu)
+    \right]
+\]
+since the sums are independent and the sum at exponent can be written as a
+product, the partition function is again factorized:
+\[
+    Q_B = \sum_{n_0}e^{-\beta n_0(\varepsilon_0-\mu)}\sum_{n_1}
+    e^{-\beta n_1(\varepsilon_1-\mu)}...
+\]
+Each term is a geometric sum, $\forall a = 0,1...$
+\[
+    \sum_{n_a=0}^{\infty} \left[e^{-\beta(\varepsilon_a-\mu)}\right]^{n_a}
+\]
+this converges if and only if $\varepsilon_a-\mu>0\;\forall a = 0,1...$: this
+imposes \textit{a constraint on the chemical potential}, that is in particular
+satisfied if
+\[
+    \mu<\varepsilon_0=0
+\]
+If this is the case, the partition function is
+\[
+    Q_B = \prod_{a}\frac{1}{1-e^{-\beta(\varepsilon_a-\mu)}}
+\]
+and the grand canonical potential, also considering degeneracy $g(\varepsilon)$,
+is
+\[
+    \bar\omega_B = -\frac{1}{\beta}\ln Q_B = \frac{1}{\beta}\sum_{\varepsilon}
+    g(\varepsilon)\ln\left(1-ze^{-\beta\varepsilon}\right)=
+    \frac{1}{\beta}\sum_{\varepsilon}
+    g(\varepsilon)\ln\left(1-e^{-\beta(\varepsilon-\mu)}\right)
+\]
+The bosonic statistic can be derived from
+\[
+    \left\langle N\right\rangle_B=-\beta z\pdv[]{\bar\omega_B}{z}=[...]=
+    \sum_{\varepsilon} g(\varepsilon)\frac{z}{e^{\beta\varepsilon}-z}=
+    \sum_{\varepsilon} g(\varepsilon)\frac{1}{e^{\beta(\varepsilon-\mu)}-1},
+\]
+since
+\[
+    \left\langle N\right\rangle_B = \sum_{\varepsilon} \left\langle n(\varepsilon)
+    \right\rangle,
+\]
+the \textbf{Bose-Einstein statistic} is
+\[
+    \left\langle n(\varepsilon)\right\rangle_B = \frac{g(\varepsilon)}{e^{\beta(
+    \varepsilon-\mu)}-1}.
+\]
+The condition $\mu<\varepsilon\;\forall\varepsilon$ ensures that the
+average occupation number is positive (as it should be).
+
+\textbf{Observation} For $\mu\to\varepsilon_0^-$, the limit is
+\[
+    \lim\limits_{\mu\to\varepsilon_0^-}\left\langle n(\varepsilon_0)\right\rangle
+    :=N_0\to\infty
+\]
+so there is a \textit{macroscopic number of particles in the ground state},
+i.e. a \textbf{condensation of particles}.
+\subsection{Comparison of the 3 statistics}
+For simplicity, $g(\varepsilon)=1$.
+
+The three statistics yield
+\begin{align*}
+    &\left\langle n(\varepsilon)\right\rangle_\text{cl} = \frac{1}{e^{\beta(
+    \varepsilon-\mu)}} = \frac{z}{e^{\beta\varepsilon}}=\frac{1}
+    {\frac{e^{\beta\varepsilon}}{z}}\\
+    &\left\langle n(\varepsilon)\right\rangle_B = 
+    \frac{1}{e^{\beta(\varepsilon-\mu)}-1} = \frac{z}{e^{\beta\varepsilon}-z}=
+    \frac{1}{\frac{e^{\beta\varepsilon}}{z}-1}\\
+    &\left\langle n(\varepsilon)\right\rangle_F = 
+    \frac{1}{e^{\beta(\varepsilon-\mu)}+1} = \frac{z}{e^{\beta\varepsilon}+z}=
+    \frac{1}{\frac{e^{\beta\varepsilon}}{z}+1}\\
+\end{align*}
+The classical regime is clearly $z\to0$. [METTI GRAFICO ANDAMENTO $\left\langle 
+n(\varepsilon)\right\rangle vs \beta(\varepsilon-\mu)$]
+\subsection{Fermionic Gas}
+Consider free fermionic particles in a volume $V=L^3$ with periodic boundary
+conditions. The energy eigenfunctions can be determined by $3$ quantum
+numbers
+\[
+    n\in\mathbb{Z}^3
+\]
+and are
+\[
+    \varepsilon(n)=\frac{\hbar^2}{2m}\left(\frac{2\pi}{L}\right)^2|n|^2\to
+    \beta\varepsilon(n) = \pi\left(\frac{\lambda_T}{L}\right)^2n^2
+\]
+The degeneracy depends on the \textit{spin} $s$ of the particles, which,
+for the spin-statistics theorem, is a semi-integer:
+\[
+    g(\varepsilon)=g_s = 2s+1
+\]
+So
+\[
+    \bar\omega_F = -\frac{g_s}{\beta}\sum_{n\in\mathbb{Z}^3} \ln\left(1+z
+    e^{-\beta\varepsilon(n)}\right) = 
+    -\frac{g_s}{\beta}\sum_{n} \ln\left(1+z\exp\left[ -\pi\left(\frac{\lambda_T}
+    {L}\right)^2n^2 \right]\right).
+\]
+In the TD limit, the sum can be substituted with an integral, so
+\[
+    \bar\omega_F\to-\frac{g_s}{\beta}\int_{}^{} \dd^3n\ln(...)
+\]
+since the argument depends only on $|n|$, spherical coordinates can be used
+\[
+    \bar\omega_F\to -g_s\frac{4\pi}{\beta}\int_{0}^{\infty} \dd n n^2\ln\left(
+    1+z\exp\left[ \pi\left(\frac{\lambda_T}{L}\right)^2n^2\right]\right)
+\]
+Consider the adimensional variable
+\[
+    x = \pi\left(\frac{\lambda_T}{L}\right)^2n^2 \to n = \frac{L}{\lambda_T}
+    \frac{1}{\sqrt{\pi}}\sqrt{x}:
+\]
+the integral becomes
+\[
+    \bar\omega_F\to-\frac{g_s}{\beta}\frac{4\pi}{\pi^{3/2}}
+    \left(\frac{L}{\lambda_T}\right)^3\frac{1}{2}
+    \int_{0}^{\infty} \dd x x^{1/2}\ln(1+ze^{-x})=
+    -\frac{g_s}{\beta}\frac{V}{V_T}\underbrace{\frac{2}{\sqrt{\pi}}
+    \int_{0}^{\infty} \dd x x^{1/2}\ln(1+ze^{-x})}_{=I}
+\]
+the integral $I$ can be integrated by parts
+\[
+    I = \frac{2}{\sqrt{\pi}}\int_{0}^{\infty} \frac{2}{3} \dd \left(x^{3/2}\right)
+    \ln(...)=...
+\]
+So
+\[
+    \bar\omega_F= -\frac{g_s}{\beta}\frac{V_T}{V}\underbrace{\frac{4}{3\sqrt{\pi}}}
+    _{=\frac{1}{\Gamma\left(\frac{5}{2}\right)}}
+    \int_{0}^{\infty} \dd x x^{3/2}\frac{ze^{-x}}{1+ze^{-x}}=
+    -\frac{g_s}{\beta}\frac{V_T}{V} \underbrace{
+    \frac{1}{\Gamma(5/2)}\int_{0}^{\infty} \dd x \frac{x^{3/2}}{\frac{e^x}{z}+1}
+    }_{:=f_{5/2}(z)}
+\]
+Where 
+\[
+    f_{\nu}(z) = \frac{1}{\Gamma(\nu)}\int_{0}^{\infty} \dd x \frac{x^{\nu-1}}{
+    \frac{e^x}{z}+1}
+\]
+are called \textit{fermionic functions}.
+\[
+    \bar\omega_F = -\frac{g_s}{\beta}\frac{V}{V_T}f_{5/2}(z)
+\]
+\subsubsection{Fermionic functions}
+Since all the TD can be derived from $\bar\omega$, which is written in terms of
+the fermionic functions, some of their properties are presented:
+\begin{enumerate}
+    \item Recurrence relation
+        \[
+            z\pdv[]{f_\nu}{z}=f_{\nu-1}
+        \]
+        this can be directly proven from the fact that $\forall F$
+        \[
+            z\pdv[]{}{z}F\left(\frac{e^x}{z}\right) = -\pdv[]{}{x}F\left(\frac{e^x}{z}
+            \right)
+        \]
+        so
+        \[
+            z\pdv[]{f_\nu}{z}=\frac{1}{\Gamma(\nu)}\int_{0}^{\infty} \dd x x^{\nu-1}
+            (-)\pdv[]{}{x}\frac{1}{\frac{e^x}{z}+1}
+        \]
+        can be integrated by parts.
+    \item Plot (insert image from Mathematica/internet)
+
+        $f_\nu(0)=0$ and $f_\nu$ are regular and monotonically increasing for
+        $z\in\left[0,\infty\right)$
+
+    \item Series expansion: in the classical regime ($z\to0$), their expansion
+        is
+        \[
+            f_\nu(z)=\sum_{l=1}^{\infty} (-1)^{l-1}\frac{z^l}{l^\nu}
+        \]
+        and it can be derived from the expansion of the integrand in $z\to0$.
+    \item Asymptotic series: in the quantum regime ($z>>1$), the integral can be
+        expanded in an asymptotic series
+        \[
+            f_\nu(z) = \frac{1}{\Gamma(\nu)}\int_{0}^{\infty} \dd x
+            \frac{x^{\nu-1}}{e^{x-\ln(z)}+1}
+        \]
+        letting $\xi = \ln(z)=\beta\mu$, $z\to\infty \implies \xi\to\infty$,
+        there are $3$ regimes
+        \[
+            \frac{1}{e^{x-\xi}+1}\to
+            \begin{dcases}
+                0&\text{exponentially, if }x>\xi\\
+                \frac{1}{2}&\text{if }x=\xi\\
+                1&\text{exponentially, if }x<\xi
+            \end{dcases}
+        \]
+        so the function goes like [maybe show more calculations]
+        \[
+            f_\nu(z=e^\xi) \underset{\xi\to\infty}\sim \frac{\xi^\nu}
+            {\Gamma(\nu+1)}\left[1+\nu(\nu+1)\frac{\pi^2}{6}\xi^{-2}+...\right]
+        \]
+        where the higher order terms can be derived from the \textit{Sommerfield
+        Lemma}
+\end{enumerate}
+
+So going back to physics, the Grand-canonical potential is
+\[
+    \bar\omega_F = -\frac{g_s}{\beta}\frac{V}{V_T}f_{5/2}(z)
+\]
+so the pressure is
+\[
+    P = -\frac{\bar\omega_F}{V} = g_s\frac{kT}{V_T}f_{5/2}(z).
+\]
+The particle density is
+\[
+    \frac{\left\langle N\right\rangle }{V} = \frac{1}{v} = ...=
+    \frac{g_s}{V_T}z\pdv[]{}{z}f_{5/2}(z) = \frac{g_s}{V_T}f_{3/2}(z)
+\]
+where $v$ is the volume per particle.
+
+A useful parameter is the \textit{average number of particles in a thermal
+volume}, normalized by $g_s$,
+\[
+    \eta = \frac{1}{g_s}\frac{V_T}{v} = f_{3/2}(z).
+\]
+The internal energy is
+\[
+    \left\langle E\right\rangle = E = \eval{\pdv[]{}{\beta}\left(\beta
+    \bar\omega_F\right)}_{V,z} = -g_s Vf_{5/2}(z)\pdv[]{}{\beta}\frac{1}{V_T}=
+    \frac{3}{2}kT g_s\frac{V}{V_T}f_{5/2}(z)
+\]
+So the classical relation
+\[
+    E = \frac{3}{2}PV
+\]
+is still true!

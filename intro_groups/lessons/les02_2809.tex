@@ -22,10 +22,10 @@ which is the same as before, but with a bunch of zeros.
 \section{Generators}
 The generators are defined as the "directions" in which matrices can "move away"
 from the identity matrix: it is clear that
-$$g = x_0\mathbb{I} + i x_i\sigma^i$$
+$$g = x_0\mathbbm{1} + i x_i\sigma^i$$
 where $\sigma^i$ are the Pauli matrices; since this is a continuous group, the
 infinitesimal movement in the direction $\sigma^1$ can be written as
-$$g=\mathbb{I} + i\varepsilon\sigma^1 + O(\varepsilon^2).$$
+$$g=\mathbbm{1} + i\varepsilon\sigma^1 + O(\varepsilon^2).$$
 
 Consider the set of generators of a continuous (Lie) group $\left\{T^a\right\}$: the
 commutator between them is
@@ -83,7 +83,7 @@ $$\begin{dcases*}
 $$
 where $\eta$ is called rapidity.
 
-$$B_1(\eta) = \mathbb{I} + i\eta\begin{pmatrix}
+$$B_1(\eta) = \mathbbm{1} + i\eta\begin{pmatrix}
 0&i&0&0\\
 i&0&0&0\\
 0&0&0&0\\
@@ -134,10 +134,24 @@ come out of the equations (what?).
 In the standard model, these internal degrees of freedom are
 $$\underbrace{SU(3)}_\text{QCD} \times \underbrace{SU(2) \times U(1)}_
 \text{Electroweak}$$
+\newpage 
+\thispagestyle{empty}
+\chapter{Group Theory}
+\thispagestyle{empty}
+\section{Definitions}
 
-\section{Other definitions on groups}
-\textbf{Def.} A group $(AG4,\cdot)$ is Abelian if and only if
-$$\forall g_1,g_2\in AG4,\;g_1\cdot g_2 = g_2\cdot g_1$$
+\textbf{Def.} A set $G$ equipped with an \textit{internal binary operation}
+(group operation)
+\[
+    \cdot : G\times G \to G
+\]
+is called a \textit{group} if and only if
+\begin{itemize}
+    \item $\forall g,f\in G,\,g\cdot f \in G$;
+    \item $\exists e\in G \text{ s.t. }\forall g\in G,\, e\cdot g = g\cdot e = g$;
+    \item $\forall g\in G,\,\exists g^{-1}\in G\text{ s.t. }g\cdot g^{-1} =
+        g^{-1}\cdot g = e$.
+\end{itemize}
 \textbf{Observation 1} The definition of group implies the uniqueness of the
 identity element.\\
 \textbf{Proof (by contradiction)} Consider 2 identity elements
@@ -147,11 +161,15 @@ $$\begin{dcases*}
   e\cdot f = f\\
   e\cdot f = e
   \end{dcases*}.$$
-This contradicts the assumption $e\neq f \qed$ %not working :(
+This contradicts the assumption $e\neq f$ \qed %not working :(
 
 \textbf{Observation 2} The inverse of every element is unique. The proof is similar
 to the previous one
 
+
+
+\textbf{Def.} A group $(AG4,\cdot)$ is Abelian if and only if
+$$\forall g_1,g_2\in AG4,\;g_1\cdot g_2 = g_2\cdot g_1$$
 \textbf{Def.} A magma is a set with an internal binary operation.\\
 \textbf{Def.} A magma $(M,\cdot)$ is called a semi-group if and only if the binary 
 operation is associative\\
@@ -168,7 +186,7 @@ The set of a group can be
 The smallest non-trivial group is called $\mathbb{Z}_2$:
 $$\mathbb{Z}_2 = \{e,a\}$$
 and is called cyclic group of order $2$; in order to specify the algebraic structure,
-all the possible products must be determined: a useful tool is a Caylem table
+all the possible products must be determined: a useful tool is a Caylem table\\
 \begin{table}[ht!]
     \centering
     \begin{tabular}{c|cc}
@@ -177,6 +195,7 @@ e	&$e \cdot e$&$e\cdot a$\\
 	a	&$a\cdot e$&$a\cdot a$\\
     \end{tabular} 
 \end{table}
+
 In this case, the only element that has to be explicitly specified is $a\cdot a$.
 This must be $a\cdot a=e$, because supposing $a\cdot a =a$ implies
 \begin{gather*}

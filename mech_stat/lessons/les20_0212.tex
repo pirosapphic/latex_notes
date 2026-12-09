@@ -1,0 +1,220 @@
+
+\lesson{02/12}
+[change of variable $z=f^{-1}_{3/2}(\eta)$]
+
+How does this change of variable look in the classical/deep quantum regimes?
+The $f_\nu$ has series expansions, so there will be analytical expressions.
+
+The classical regime is $z\to0 \iff \eta\to0$: in this regime, as seen before,
+\[
+    f_{\nu}(z)\sim z -\frac{z^2}{2^\nu} + O(z^3)
+\]
+a function like this can be inverted \textit{by series} (there also is a 
+Mathematica function for that), since $\eta=f_{3/2}(z)$, the unknown function is
+\[
+    z(\eta) = f^{-1}_{3/2}(\eta)
+\]
+which has a series expansion around $\eta=0$ (since $f$ is monotonically
+increasing, this is the same as $z\to0$):
+\[
+    z(\eta)=\alpha_1\eta+\alpha_2\eta^2+\alpha_3\eta^3+O(\eta^4)
+\]
+to find the coefficients, this expression needs to be plugged into the $\eta(z)$
+expression:
+\[
+    \eta = (\alpha_1\eta+\alpha_2\eta^2+...) - (\alpha_1\eta+\alpha_2\eta^2+...)^2
+    \frac{1}{2^{3/2}}+...
+\]
+Equating the coefficients yields
+\[
+    \alpha_1 = 1,\; \alpha_2 = \frac{1}{2^3/2},\; \alpha_3 = \left(\frac{1}{4}
+    -\frac{1}{3^{3/2}}\right)...
+\]
+and so
+\[
+    z=z(\eta) = f^{-1}_{3/2}(\eta) = \eta + \frac{\eta^2}{2^{3/2}} +
+    \left(\frac{1}{4}-\frac{1}{3^{3/2}}\right)\eta^3+O(\eta^4).
+\]
+From this
+\[
+    PV = NkT\frac{1}{\eta}f_{5/2}(z(\eta)) = NkT\frac{1}{\eta}\sum_{l=1}^{\infty} 
+    (-1)^{l-1}\frac{(z(\eta))^l}{l^{5/2}}=NkT\frac{1}{\eta}\left(z(\eta)-
+    \frac{1}{2^{5/2}}z^2(\eta)+...\right)
+\]
+The final form of this is
+\[
+    \boxed{PV = NkT\left(1 + \frac{1}{2^{5/2}}\eta + \left(\frac{1}{8}-
+    \frac{1}{9\sqrt{3}}\right)\eta^2+...\right)}
+\]
+Notice that the first term is $1$, since for $z=0$ this should be the ideal
+classical gas.
+
+This is called the \textit{Virial expansion}, which is also used for weakly
+interacting gases, since in this case the interaction is statistical.
+
+The quantum regime is more complicated, since $\eta$ is given by the asymptotic
+expansion
+\[
+    \eta=f_{3/2}(z=e^{\beta\mu})\sim \frac{(\beta\mu)^{3/2}}{\Gamma(5/2)}
+    \left[1+ \frac{\pi^2}{8}(\beta\mu)^{-2}+...\right]
+\]
+The leading order is the result at exactly $T=0$:
+\[
+    \Gamma(5/2)\eta = \left(\eval{\beta\mu}_{T=0}\right)^{3/2} =
+    (\beta\varepsilon_F)^{3/2}
+\]
+Since $\Gamma(5/2)=\frac{3}{4}\sqrt{\pi}$, this implies
+\[
+    \beta\varepsilon_F = \left(\frac{3}{4}\frac{\sqrt{\pi}}{g_s}\frac{\lambda_T^3}
+    {v}\right)^{2/3}
+\]
+which means
+\[
+    \varepsilon_F = \frac{h^2}{2m}\left(\frac{3}{4\pi g_s}\frac{1}{v}\right)^{2/3}
+\]
+At the next order
+\[
+    (\beta\varepsilon_F)^{3/2}\sim (\beta\mu)^{3/2}\left(1+\frac{\pi^2}{8}
+    (\beta\mu)^{-2}+...\right)
+\]
+the goal is to express $\beta\mu$ in terms of $\beta\varepsilon_F$: since
+both these quantities are small, this relation can be inverted by series using
+the \textit{ansatz}
+\[
+    \beta\mu = \beta\varepsilon_F(1+\alpha_1(\beta\varepsilon_F)^{-2}+...)
+\]
+after substituting and some trivial algebra, the result is
+\[
+    \alpha_1 = -\frac{\pi^2}{12}.
+\]
+So in the quantum regime ($z,\eta>>1$)
+\[
+    \ln(z)=\beta\mu = \beta\varepsilon_F\left(1-\frac{\pi^2}{12}
+    (\beta\varepsilon_F)^{-2}+...\right)\;\text{with}\;
+    \varepsilon_F = \frac{h^2}{2m}\left(\frac{3}{4\pi g_s}\frac{1}{v}\right)^{2/3}
+\]
+and the equation of state is
+\[
+    PV = NkT\frac{\Gamma(5/2)}{(\beta\varepsilon_F)^{3/2}}
+    \frac{(\beta\varepsilon_F)^{5/2}}{\Gamma(7/2)}\left(1-\frac{\pi^2}{12}
+    (\beta\varepsilon_F)^{-2}\right)\left[1+\frac{5}{8}\pi^2
+    \left((\beta\varepsilon_F)^{-2}+...\right)+...\right]
+\]
+This simplifies to
+\[
+    PV=\frac{2}{5}N\varepsilon_F\left(1+\frac{5}{12}\pi^2(\beta\varepsilon_F)^{-2}
+    +...\right)
+\]
+Recalling $\varepsilon_F=kT_F$, this is also
+\[
+    \boxed{PV = \frac{2}{5}NkT_F\left(1+\frac{5\pi^2}{12}\left(\frac{T}{T_F}
+    \right)^2+...\right)}
+\]
+which is manifestly a series of corrections for small $T$.
+\[
+    E = \frac{3}{2}PV = \frac{3}{5}NkT_F\left(1+\frac{5\pi^2}{12}\left(\frac{T}
+    {T_F}\right)^2+...\right)
+\]
+\textbf{Note} Even as $T\to0$, the pressure is \textit{nonzero}, since the
+fermions ``repel'' each other statistically.
+
+\textbf{Example:} Free electrons in metals
+
+Since metals have a high mobility, the conduction electrons are basically
+free and have spin $s=1/2$, so $g_s=2$ and
+\[
+    \varepsilon_F = \frac{h^2}{2m_e}\left(\frac{3}{8\pi}\frac{1}{v}\right)^{2/3}
+\]
+The quantity $\frac{1}{v}$ can be estimated from
+\[
+    \frac{1}{v}=\frac{f_e f_a}{a^3}
+\]
+where $f_e$ is the number of conduction electrons per atom,
+$f_a$ is the number of atoms per cell of the lattice and $a$ is the spacing
+of the lattice.
+
+For sodium, $f_e=1,f_a=1$ and $a=4.29\times 10^{-10}$m, so
+\[
+    \frac{1}{v} = 2.53\times10^{28}\text{m}^{-3}
+\]
+and the Fermi energy is
+\[
+    \varepsilon_F = 5.03\times10^{-13}\text{J}\to T_F=\frac{\varepsilon_F}{k}=
+    3.6\times10^4\text{K}
+\]
+so at room temperature the sodium metal is in its \textit{quantum
+regime}!\footnote{as the man MB said, ``our poor sodium is freezing!''}
+\subsection{Free Boson gas}
+For the spin-statistics theorem, $s=0\to g_s=1$.
+
+The grand-canonical potential can be found similarly to the fermionic one:
+\[
+    \bar\omega_B=\frac{1}{\beta}\sum_{n\in\mathbb{Z}^3}\ln\left(1-ze^{
+    -\beta\varepsilon(n)}\right)\;\text{with}\; \mu<0\to z<1.
+\]
+For the fermionic case, the transition from the sum to an integral was easy,
+since there was no problem assigning to each energy level the same point-like
+measure, \textbf{but} for bosons, as seen before, the $\varepsilon=0$ state
+is special, since the number of particles in there \textit{diverges} as $\mu\to0$.
+
+The sum needs to be split beforehand and the non-ground part has the same
+calculations as the fermionic case, save a sign:
+\[
+    \bar\omega_B = \underbrace{\frac{1}{\beta}\ln(1-z)}_\text{ground state}+
+    \frac{V}{V_T}\frac{2}{\sqrt{\pi}}\int_{0}^{\infty} \dd x x^{1/2}\ln\left(1-z
+    e^{-x}\right)
+\]
+the integral can be done by parts and, as before, yields
+\[
+    \bar\omega_B = \frac{1}{\beta}\ln(1-z)-\frac{V}{V_T}\frac{1}{\Gamma(5/2)}
+    \int_{0}^{\infty} \dd x \frac{x^{3/2}}{\frac{e^x}{z}-1} :=\frac{1}{\beta}
+    \ln(1-z) + \frac{V}{V_T}g_{5/2}(z)
+\]
+where
+\[
+    g_\nu(z) = \frac{1}{\Gamma(\nu)}\int_{0}^{\infty} \dd x \frac{x^{\nu-1}}
+    {\frac{e^x}{z}-1}
+\]
+are called (with a lot of fantasy) \textit{bosonic} functions, which satisfy
+the following properties
+\begin{enumerate}
+    \item Recursion relation of derivatives
+        \[
+            z\pdv{g_\nu}{z} = g_{\nu-1}(z)
+        \]
+    \item They are regular, monotonically increasing functions for
+        $z\in\left[0,1\right)$ (this is the physical range).
+    \item In this physical range their series expansion is
+        \[
+            g_\nu(z)=\sum_{l=1}^{\infty}\frac{z^l}{l^\nu}
+        \]
+    \item Their limit for $z\to1$ is a famous function:
+        \[
+            \lim\limits_{z\to1}g_\nu(z)=\sum_{l=1}^{\infty} \frac{1}{l^\nu}=
+            \zeta(\nu)
+        \]
+        so, for example, $g_{1/2}(z)$ diverges for $z\to1$.
+\end{enumerate}
+
+As usual, the TD follows from the grand-canonical potential
+\[
+    P = -\frac{\bar\omega_B}{V} = kT\left[-\frac{1}{V}\ln(1-z)+\frac{1}{V_T}
+    g_{5/2}(z)\right]
+\]
+and
+\[
+    \frac{1}{v} = \frac{-\beta}{V}z\pdv{\bar\omega_B}{z}[? check]=
+    \frac{1}{V}\left[\frac{z}{1-z}+\frac{V}{V_T}g_{3/2}(z)\right]
+\]
+The average number of particles in the ground state, denoted as $N_0$,
+is the first addend
+\[
+    N_0 = \frac{z}{1-z}\to z = \frac{N_0}{1+N_0},\;1-z=\frac{1}{1+N_0}
+\]
+so for $z\to1$, $N_0$ diverges, as seen before, but \textit{at most} like
+$N$. Moreover the first term of the pressure goes like
+\[
+    kT\ln(1-z)\sim -\frac{kT}{V}\ln(1+N_0)\leq kT\frac{\ln N}{V}
+\]
+so the ground state contribution of the pressure goes like
+$\ln N / N$ and so is sub-leading in the TD limit.

@@ -1,0 +1,267 @@
+
+\lesson{03/12}
+The Dirac Lagrangian can be generalized to $N$ fermions with the same mass
+\[
+    \mathcal{L} = \sum_{i=1}^{N}\bar\psi^i(i\spd-m)\psi^i
+\]
+which can be written as
+\[
+    \mathcal{L} = \bar\psi(i\spd-m)\psi,\;\text{with}\;\psi=\begin{pmatrix}
+    \psi_1\\\psi_2\\.\\.\\\psi_N
+    \end{pmatrix}
+\]
+\section{Yang-Mills theories}
+
+The local $U(1)$ symmetry can be generalized: consider a $N\times N$ matrix $U$ 
+and the transformation
+\[
+    \psi\to U\psi
+\]
+this is a symmetry for the Dirac Lagrangian if and only if
+\[
+    U^\dagger U=\mathbbm{1} \iff U\in U(N)
+\]
+
+The generators of $U(N)$ are the same generators of $SU(N)$ with the
+addition of the identity $\mathbbm{1}_N$, so
+\[
+U\in U(N) \implies U = \exp\left[ i\omega_a T^a \right] e^{i\alpha\mathbbm{1}}:
+\]
+a $U(N)$ transformation can always be written as the combination of a $U(1)$
+and a $SU(N)$ transformation and their generators commute; it will become
+apparent that all the theory resulting from $U(N)$ symmetries (global and local)
+is factorizable in a $U(1)$ theory and a $SU(N)$ theory: for this reason only
+the case $U\in SU(N)$ will be considered.
+
+Since $U\in SU(N)$, it can be written in terms of hermitian generators,
+i.e. matrices $T^a\in\mathfrak{su}(N)$:
+\[
+    U=e^{i T^a\omega^a}
+\]
+where the algebra is defined by the Lie bracket and its structure constants:
+\[
+    \left[T^a,T^b\right]= f^{ab}_c T^c
+\]
+which must satisfy the usual properties of an anticommutator.
+
+By using this form of $U$, the variation of the field under these transformations
+is
+\[
+    \delta\psi = i \omega^a T^a \psi := i\omega\psi
+\] 
+
+The Noether current associated with this symmetry is
+\[
+    \fdv[]{\mathcal{L}}{\pd_\mu\psi}\delta\psi = -\underbrace{\bar\psi\gamma^\mu
+    T^a\psi}_{:=j^{a,\mu}}\omega^a \iff \pd_\mu j^{a,\mu} = 0
+\]
+
+All of this is global $SU(N)$ symmetry: what about \textit{local} symmetries?
+\begin{gather*}
+    \psi\to U(x)\psi\\
+    \bar\psi \to \bar\psi U^\dagger(x)
+\end{gather*}
+The Dirac Lagrangian transforms like
+\[
+    \mathcal{L}\to \bar\psi U^\dagger (x)(i\spd-m)U(x)\psi = [...]
+    =\mathcal{L} + i\bar\psi\gamma^\mu(U^\dagger(x)\pd_\mu U(x))\psi
+\]
+and is not invariant. As before with $U(1)$, adding some terms to the Lagrangian
+salvages invariance, namely \textit{gauge potentials}, as many as the dimension of
+the $SU(N)$ group, $A^a_\mu$: denoting
+\[
+    A_\mu := A_\mu^a T^a
+\]
+the new Lagrangian is
+\[
+    \mathcal{L} = \bar\psi(i\spd-m)\psi - \underbrace{\bar\psi\gamma^\mu A_\mu\psi
+}_{:=\sum_{a} j_\mu^a A^{a,\mu}}
+\]
+which has $N$ new gauge fields $A_\mu^a$ and is transforms under $SU(N)$
+\textit{non infinitesimal} transformations
+like
+\[
+    \mathcal{L}\to \mathcal{L}' = \bar\psi(i\spd-m)\psi + i\bar\psi\gamma^\mu
+    (U^\dagger\pd_\mu U)\psi - \bar\psi\gamma^\mu U^\dagger A_\mu'
+    U \psi
+\]
+so this is invariant if and only if
+\[
+    0=\mathcal{L}'-\mathcal{L} =
+    \bar\psi\gamma^\mu(iU^\dagger \pd_\mu U - U^\dagger A_\mu'U
+    + A_\mu)\psi
+\]
+since this must be null regardless of the fields $\psi,\bar\psi$, this is
+equivalent to
+\[
+    \boxed{A'_\mu = UA_\mu U^\dagger + i (\pd_\mu U)U^\dagger}
+\]
+\textbf{Note} $A^\mu$ transforms under the adjoint representation of the group
+$SU(N)$\footnote{cfr with group theory}.
+
+Consider now an infinitesimal transformation $U = \mathbbm{1}+i\omega$: this last
+condition becomes
+\[
+    A_\mu' = A_\mu + i(\omega A_\mu - A_\mu \omega)-\pd_\mu \omega
+    \iff \boxed{\delta A = \pd_\mu\omega + i\left[\omega,A^\mu\right]}
+\]
+which has an extra term with respect to the $U(1)$ case.
+
+It can also be written using the structure constants by using the definitions
+in terms of the $T$'s
+\[
+    \delta A^a_\mu = -\pd_\mu\omega^a - f^{abc}\omega^bA_\mu^c
+\]
+
+Defining, as before, a covariant derivative
+\[
+    \PD_\mu = \pd_\mu+iA_\mu,
+\]
+which now is a matrix, the Lagrangian becomes
+\[
+    \mathcal{L} = \bar\psi(i\sPD - m)\psi
+\]
+As for $U(1)$, a gauge-invariant kinetic term for $A_\mu$ can be introduced and,
+as before, the field strength can be defined from the commutator of the covariant
+derivatives:
+\[
+    \left[\PD_\mu,\PD_\nu\right]\phi = [\text{similar to Maxwell}] =
+    i\left(\pd_\mu A_\nu - \pd_\nu A_\mu + i \left[A_\mu,A_\nu\right]\right)\phi
+\]
+Which is different because the group is non-Abelian, so the field strength is
+\[
+    F_{\mu\nu}=\pd_\mu A_\nu - \pd_\nu A_\mu + i\left[A_\mu,A_\nu\right]
+\]
+In a $U(1)$ theory, $F_{\mu\nu}$ was gauge invariant: is this still the case?
+
+By considering the Lagrangian, built invariant under gauge transformations, from
+before, it is clear that the covariant derivative transforms like
+\[
+    \PD_\mu \to \PD'_\mu=U\PD_\mu U^\dagger 
+\]
+so $F'_{\mu\nu}$ turns out to be
+\[
+    F_{\mu\nu}=\left[\PD_\mu,\PD_\nu\right]\to F'_{\mu\nu} = 
+    \left[\PD'_\mu,\PD'_\nu\right]=[...]=U\left[\PD_\mu,\PD_\nu\right]U^\dagger.
+\]
+and it is \textit{not} gauge-invariant. This can be done by taking the
+\textbf{trace} of the product $F_{\mu\nu}F^{\mu\nu}$!
+\[
+    \mathcal{L} = \bar\psi(i\sPD-m)\psi - \frac{1}{2g^2}\tr(F_{\mu\nu}F^{\mu\nu})
+\]
+where the $g^2$ can always be reabsorbed by defining
+\[
+    \hat F_{\mu\nu} := \pd_\mu A_\nu - \pd_\nu A_\mu + ig\left[A_\mu,A_\nu\right]
+\]
+which implies
+\[
+    \frac{1}{2g^2}F_{\mu\nu}F^{\mu\nu} = \frac{1}{2}\hat F_{\mu\nu}\hat F^{\mu\nu}
+\]
+From now on the $ \hat{\phantom{x}} $ form will always be implied.
+
+The kinetic term can be expressed like
+\[
+    \tr(F_{\mu\nu}F^{\mu\nu}) = \tr\left(
+    F^{a\mu\nu}T^aF_{\mu\nu}^b T^b\right)=
+    F^{a\mu\nu}F_{\mu\nu}^b \underbrace{\tr(T^aT^b)}_{:=\frac{1}{2}\delta^{ab}}=
+    \frac{1}{2}F^{a\mu\nu}F^a_{\mu\nu}
+\]
+similarly, these objects can be expressed like
+\[
+    F^a_{\mu\nu} = \pd_\mu A_\nu^a -\pd_\nu A_\mu^a - g A_\mu^b A_\nu^c f^{abc}
+\]
+and the final Lagrangian of these gauge theories is
+\[
+\boxed{\mathcal{L} = \bar\psi(i\sPD-m)\psi - \frac{1}{4} F^{a\mu\nu}F^a_{\mu\nu}}
+\]
+\textbf{Note} In the Maxwell theory there is no term quadratic in $A$, which
+means that photons \textit{do not interact with one another}, while in this
+kind of theories there are both $(\pd A)^2$ terms, $g(\pd A)A^2$ terms and also
+$g^2A^4$ terms, which implies \textbf{these particles self-interact}.
+
+These theories are called \textbf{Yang-Mills theories}, and reduce to
+the Maxwell theory if the structure constants $f^{abc}\equiv0$.
+\section{Quantizing pure Yang-Mills theories}
+Consider a pure Y-M Lagrangian
+\[
+    \mathcal{L}_\text{YM} = -\frac{1}{4}F^{a\mu\nu}F^a_{\mu\nu}
+\]
+Since the action associated with this Lagrangian is gauge invariant, the path
+integral
+\[
+    \int \mathcal{D}A_\mu e^{iS_\text{YM}} = \infty.
+\]
+The space of all possible gauge fields has orbits, each connected by a
+transformations $U$: the path integral from before diverges because
+it sums over all these orbits, so a way to ``regularize'' this result
+is to consider a ``curve'' in this space that intersects each orbit only
+\textbf{once}. This curve is parametrized by $G^a[A]=0$.
+
+Consider the scalar functional
+\[
+    \Delta^{-1}[A] = \int \dd U \delta(G^a[A_\mu^U])
+\]
+where $\delta$ is the Dirac delta, $U\in SU(N)$ and
+\[
+    A^U_\mu = i\pd_\mu U U^\dagger +UA_\mu U^\dagger 
+\]
+this functional has a cool property:
+\[
+    \Delta^{-1}[A_\mu^V] = \int_{}^{} \dd U \delta(G[(A_\mu^V)^U])
+\]
+since the $U$ form a group and the integral is over all possible transformations, 
+this is
+\[
+    \Delta^{-1}[A_\mu^V] = \int_{}^{} \dd (VU) \delta(G^a[A_\mu^{VU}]) = \Delta^{-1}
+    [A_\mu]
+\]
+so it is gauge invariant.
+
+In general
+\[
+    \int_{}^{} \dd x \delta(y(x)) = \int_{}^{} \dd y \left|\pdv[]{x}{y}\right|
+    \delta(y)
+\]
+where $\left|\pdv{x}{y}\right|$ is the determinant of the Jacobian;
+so $\Delta^{-1}$ becomes
+\[
+    \Delta^{-1}[A_\mu] = \int_{}^{} \dd G \delta(G^a[A_\mu])
+    \left|\pdv[]{U}{G}\right| = \left|\pdv[]{U}{G}\right|_{G=0}
+\]
+and its multiplicative inverse is
+\[
+    \Delta[A_\mu] = \left|\pdv[]{G}{U}\right|_{U=0}.
+\]
+
+So the path integral can be multiplied by $1 = \Delta^{-1}\Delta$:
+\[
+    \int \mathcal{D}A_\mu e^{iS_\text{YM}[A]} \underbrace{
+    \left|\fdv[]{G}{U}\right|_{U=0}}_{=\Delta} \underbrace{
+    \int_{}^{} \dd U \delta(G^a[A_\mu^U])
+}_{=\Delta^{-1}}
+\]
+since $A^U_\mu$ is a gauge-transformed field, 
+sending $A_\mu$ and $A^U_\mu \to A'_\mu$ yields
+\[
+    \int_{}^{} \dd U \int \mathcal{D}A'_\mu e^{iS_\text{YM}[A']}\left|
+    \fdv[]{G^a[A_\mu']}{U}\right|_{G=0}\delta(G^a[A_\mu']).
+\]
+Since everything is independent of $U$, the integral over $SU(N)$ can be
+factorized into the normalization and ignored;
+moreover, the definition of the curve $G^a[A_\mu]=0$ (i.e. the gauge fixing)
+is arbitrary and could be chosen to be equal to any constant $\xi^a$:
+for this reason, a Gaussian integration around $\xi^a=0$ is performed, with weight
+$\lambda$ (the $a$ index is omitted for $\xi$)\footnote{magari mettili tutti...}
+\[
+    \int \dd\xi \int \mathcal{D}A_\mu e^{iS_\text{YM}}\left|\fdv[]{G}{U}\right|_{
+    G=0} e^{i\frac{\lambda}{2}\xi^2}\delta(G^a[A_\mu]-\xi)=
+    \int \mathcal{D}A_\mu \exp\left[ iS_\text{YM}[A_\mu] + i\frac{\lambda}{2}
+    (G^a[A_\mu])^2\right]\left|\fdv[]{G}{U}\right|_{G=\xi}.
+\]
+For the Abelian theory, $G^a[A] = \pd\cdot A^a$, so the Jacobian is just
+$\pd_\mu\pd^\mu$ and can be taken out\footnote{unclear why}, while the factor
+in the exponential is the exact addition to the Lagrangian used in the
+Gupta-Bleuler quantization of the $U(1)$ gauge field.
+
+In the case of non-Abelian YM theories, the determinant can be expressed with
+a \textit{Grassman}-valued Gaussian integral!

@@ -270,6 +270,9 @@ INPUT ./lessons/les15_1711.tex
 INPUT ./lessons/les16_1811.tex
 INPUT ./lessons/les17_2411.tex
 INPUT ./lessons/les18_2511.tex
+INPUT ./lessons/les19_0112.tex
+INPUT ./lessons/les20_0212.tex
+INPUT ./lessons/les21_0912.tex
 INPUT ./aux/mech_stat.aux
 INPUT ./aux/mech_stat.out
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb
@@ -277,6 +280,7 @@ INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx6.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb

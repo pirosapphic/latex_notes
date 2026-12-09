@@ -123,8 +123,8 @@ reason all these groups are sets of invertible $n\times n$ matrices.
         $\Omega$ is the symplectic form that should be familiar from Hamiltonian
         mechanics
         $$\Omega = \begin{pmatrix}
-            \mathbb{O}_n&\mathbb{I}_n\\
-            -\mathbb{I}_n&\mathbb{O}_n
+            \mathbb{O}_n&\mathbbm{1}_n\\
+            -\mathbbm{1}_n&\mathbb{O}_n
         \end{pmatrix}
         $$
         \textbf{Note} For $n=1$, $Sp(2,\mathbb{R})=SL(2,\mathbb{R})$
@@ -134,7 +134,7 @@ There are "exceptional" Lie groups that were discovered after classifying all th
 Algebras of continuous groups: $G_2,F_4,E_6,E_7,E_8$; they have some applications in
 String Theory.
 
-\subsection{Action of Groups}
+\section{Action of Groups}
 \textbf{Def. }Given a group $G$ and a non-empty set $X$, a \textit{left action} $L$
 of $G$ on $X$ is the group homomorphism
 \begin{align*}
@@ -156,9 +156,9 @@ $$
 If $R$ exists, $X$ is called a right $G$-space.
 
 \textbf{Note} It can be shown that, if both $L,R$ exist, they are
-isomorphic\footnote{?? How can there be an isomorphism between functions ??}.
+isomorphic\footnote{Abuse of notation, see section (2.9) of the book.}. 
 
-\textbf{Def.} Given a left $G$-group $X$, an \textit{orbit} of an element $x\in X$ is
+\textbf{Def.} Given a left $G$-space $X$, an \textit{orbit} of an element $x\in X$ is
 the set
 $$O_x:=\left\{x'\in X\text{ s.t. }\exists g\in G \text{ s.t. }x' = L_g(x)\right\}.$$
 \textbf{Example} Given $x\in X=\mathbb{R}^2$ and $G=SO(2)$, its orbit is the set
@@ -207,7 +207,7 @@ $$L_{g}(x)=L_{g'}(x)=x$$
 but this also means that
 $$L_{g\cdot g'} = L_g(L_{g'}(x)) = L_g(x)=x \implies g\cdot g'\in I_x$$
 Furthermore it follows from the definition of left action that
-$$L_e(x)=E(x)=x\implies e\in I_x$$
+$$L_e(x)=\text{Id}(x)=x\implies e\in I_x$$
 and finally
 $$E(x) = (L_g)^{-1}(L_g(x)) = L_{g^-1}(x) = x\implies g^{-1}\in I_x$$
 \textbf{Def.} If $x$ is so that

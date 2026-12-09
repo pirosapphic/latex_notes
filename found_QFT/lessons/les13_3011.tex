@@ -1,0 +1,133 @@
+
+\lesson{30/11}
+[some things]
+\section{Cross section}\footnote{questa sezione è un po' crazy, probabilmente
+da rifare tutta...}
+The cross section of a process is the probability of the process per unit of time
+$T$:
+\[
+    \sigma = \frac{\mathcal{P}}{T} = \frac{1}{T}\frac{|\bra{out}\ket{in}|^2}{
+    \bra{out}\ket{out}\bra{in}\ket{in}}
+\]
+for a 2-in and n-out process, because of the normalization of $\bra{p}\ket{p'}$,
+this is
+\[
+    \sigma = \frac{|\mathcal{M}|^2(2\pi)^4\delta^{(4)}(p-p')}{4E_{p_1}E_{p_2}v}
+    \prod_{j=1}^{n} \tilde{\dd p'_j}
+\]
+[??? chiedi a Remi, forse questo è $\dd\sigma$]
+
+This also needs to be divided by the flux of incoming particles
+\[
+    \dd\sigma=\frac{\mathcal{P}/T}{\text{flux}_\text{in}}
+\]
+where
+\[
+    \text{flux}_\text{in} = \frac{|v_i|}{V} = \frac{|p_1|_\text{lab}}{E_1V}
+\]
+as in the lab frame of reference particle 2 is at rest:
+\[
+    \dd\sigma=\frac{E_{p_1}V}{|p_1|_\text{lab}} \frac{|\mathcal{M}^2|(2\pi)^4
+    \delta^{(4)}(p-p')}{4E_{p_1}E_{p_2}V}\prod_{j=1}^{n} \tilde{\dd p_j'}=
+    \frac{1}{|p_1|_\text{lab}} \frac{|\mathcal{M}^2|(2\pi)^4
+    \delta^{(4)}(p-p')}{4E_{p_2}}\prod_{j=1}^{n} \tilde{\dd p_j'}
+\]
+where $E_{p_2}=m_2$ in the lab frame of reference.
+
+The case $n=2$ is clearly simpler, since, from the definition of the Lorentz
+invariant measure $\dd p$ (in IQFT it was called $\dd^4p$), it follows that
+\[
+    \prod_{j=1}^{n} \tilde{\dd p'_j} = \frac{\dd^3 p'_1\dd^3p'_2}{(2\pi)^6
+    E'_{p_1}E'_{p_2}}
+\]
+Considering now the centre of mass reference frame, $\mathbf{p_1+p_2} = 0$, so
+the Mandelstam variable
+\[
+    s = (p_1+p_2)^2 = (E_{p_1}+E_{p_2})^2
+\]
+so the $\delta^4$ becomes
+\[
+    \delta^{(4)}(p-p') = \delta(\sqrt{s}-E'_{p_1}-E'_{p_2})\delta^3(\mathbf{p'_1
+    +p'_2})
+\]
+So for a $2\to2$ process
+\[
+    \dd\sigma_{2\to2} = \frac{|\mathcal{M}|^2}{4|\mathbf{p_1}|_\text{CM}E_{p_2}}
+    \frac{\dd^3p_1'}{(2\pi)^24E'_{p_1}E'_{p_2}}\delta(\sqrt{s}-E'_{p_1}-
+    E'_{p_2})
+\]
+this depends only on $|\mathbf{p_1'}|:=p_1'$, so one can use spherical coordinates
+\[ 
+    \dd\sigma_{2\to2} = \frac{|\mathcal{M}|^2}{4|\mathbf{p_1}|_\text{CM}E_{p_2}}
+    \frac{p_1'^2\dd p_1'\dd\Omega}{(2\pi)^24E'_{p_1}E'_{p_2}}\delta(\sqrt{s}-
+    E'_{p_1}-E'_{p_2})
+\]
+now recalling
+\[
+    \delta(f(x))=\frac{\delta(x-x_0)}{|f'(x_0)|}
+\]
+where $x_0$ is a zero of $f$, the $\delta$ can be rewritten using
+\[
+    f(p_1')=\sqrt{s} - E'_{p_1}-E'_{p_2},\; E'_{p_i}=\sqrt{p_i'^2+m_i^2}
+\]
+and computing the derivative
+\[
+    f'(p_1')= -\frac{E'_{p_1}+E'_{p_2}}{E'_{p_1}E'_{p_2}}p_1'.
+\]
+So the cross section becomes
+\[
+    \dd\sigma = \frac{|\mathcal{M}|^2}{64\pi^2E_{p_2}}\frac{|p_1'|}{|p_1|}\frac{1}
+    {E'_{p_1}E'_{p_2}}\dd\Omega
+\]
+evaluated in the zero of $f$. Letting $p_1'=p$, this zero satisfies
+\begin{gather*}
+    \sqrt{s} = \sqrt{p^2 +m_1^2}+\sqrt{p^2+m_2^2}\\
+    s = p^2+m_1^2 +p^2+m_2^2 + \sqrt{(p^2+m_1^2)(p^2+m_2^2)}\\
+    (s-2p^2-(m_1^2+m^2))^2 = 4(p^2+m_1^2)(p^2+m_2^2)
+\end{gather*}
+which is a quadratic equation in $p^2$; the solution is
+\[
+    |\mathbf{p}|_\text{CM} = \frac{1}{2\sqrt{s}}\sqrt{s^2-2s(m_1^2+m_2^2)
+    +(m_1^2-m_2^2)^2}
+\]
+In the CM, $E_1+E_2 = E'_1+E'_2=\sqrt{s}$.
+
+Plugging this into the cross section yields
+\[
+    \dd\sigma_{2\to2} = 
+    \frac{1}{64\pi^2s}\eval{\frac{|\mathbf{p_1'}|}{|\mathbf{p_1}|}}_\text{CM}
+    |\mathcal{M}|^2\dd\Omega
+\]
+In the lab frame of reference, $\mathbf{p_2}=0$ and $E_{p_2}=m_2$, so
+\begin{gather*}
+    s = (p_1+p_2)^2 = (E_{p_1}+m_2)^2- |\mathbf{p_1}|^2\\
+    s = E_{p_1}^2 - |\mathbf{p_1}|^2+m_2^2 + 2m_2E_{p_1}\\
+    s = m_1^2+m^2_2 + 2m_2E_{p_1}\to s-m_1^2-m_2^2 = 2m_2E_{p_1}\\
+    (s-m_1^2-m_2^2)^2 = 4m_2^2(p_1^2+m_1^2)\\
+    |\mathbf{p_1}|_\text{lab} =
+    \frac{1}{2m_2}\sqrt{s^2-2s(m_1^2+m_2^2)+(m_1^2-m_2^2)}
+\end{gather*}
+This means that
+\[
+    m_2|\mathbf{p_1}|_\text{lab} = \sqrt{s}|\mathbf{p_1}|_\text{CM}
+\]
+[see also photo on phone and redo everything cause this is a mess!]
+
+For a $2\to2$ process, the scattering happens on a plane, so the
+$\dd\varphi$ in the solid angle can be integrated upon, while
+the $\vartheta$ dependency must remain.
+
+The Mandelstam variable $t$ is
+\[
+    t = (p_1-p_1')^2 = p_1^2+p_1'^2 - 2 p_1p'_1 = 
+    m_1^2+m^2_{1'}-2E_1E'_{1}+2|p_1||p'_1|\cos\vartheta
+\]
+In terms of this,
+\[
+    \dd\sigma = \frac{-1}{64\pi s}\frac{1}{|\mathbf{p_1}|^2_\text{CM}}
+    |\mathcal{M}|^2\dd t
+\]
+
+Note: if the masses $1,1'$ and $2,2'$ are the same, the fraction $p_1/p_1'$
+simplifies in the CM reference frame; this also happens in the high energy limit,
+since the masses are irrelevant.

@@ -1,0 +1,197 @@
+
+\lesson{09/12}
+The path integral is (this time with the correct $a$ indices)
+\[
+    Z = \int \mathcal{D}A_\mu \exp\left[ iS_\text{YM}[A_\mu]
+    +i\frac{\lambda}{2}G^aG^a\right]\left|\fdv{G^a[A_\mu]}{U}\right|=
+\]
+so using the Lorentz gauge
+\[
+    G^a[A_\mu] = \pd^\mu A^a_\mu
+\]
+this is
+\[
+    Z = \int \mathcal{D}A_\mu^a \exp\left[ i\int\dd^4x\left(
+    -\frac{1}{4}F_{\mu\nu}^aF^{a\mu\nu} + \frac{\lambda}{2}(\pd\cdot A)^2\right)
+\right]\left|\fdv[]{G_a}{U}\right|
+\]
+
+The important piece is the determinant, consider the $U(1)$ theory:
+\[
+    \delta A_\mu = \pd_\mu\alpha,\; G=\pd^\mu A_\mu \implies
+    \fdv[]{G}{U} =\footnote{maybe
+    $\propto$} \fdv{G}{\alpha} = \fdv{\pd_\mu\pd^\mu\alpha}{\alpha} = \Box 
+\]
+since this determinant is independent of $A_\mu$, it can be factorized and the
+problem becomes exactly the Gupta-Bleuler one.
+
+For non-abelian gauge theories, this is more complicated: the gauge
+condition is
+\[
+    \delta A_\mu = \PD_\mu\alpha = \pd_\mu \alpha +i\left[\alpha,A_\mu\right]
+\]
+in components this is
+\[
+    \delta A^a_\mu = \pd_\mu \alpha^a - f^{bca}\alpha^b A_\mu^c
+\]
+so
+\[
+    \delta G^a = \pd_\mu\delta A^{a\mu} = \pd_\mu\pd^\mu \alpha^a - 
+    f^{bca}\pd_\mu(\alpha^bA_\mu^c) = 
+    \left(\pd_\mu\pd^\mu \delta^{ab} - f^{bca} \pd_\mu(A^{c\mu}\cdot\;)\right)
+    \alpha^b
+\]
+and
+\[
+    \fdv{G^a}{\alpha^d} = \left(\pd_\mu\pd^\mu\delta^{ad} -
+    f^{dca}\pd_\mu(A^{c\mu})\right)
+\]
+this depends on $A^a_\mu$, so its determinant will too and has to be computed.
+\[
+    Z = \int \mathcal{D}A_\mu^a \exp\left[ i\int\dd^4x\left(
+    -\frac{1}{4}F_{\mu\nu}^aF^{a\mu\nu} + \frac{\lambda}{2}(\pd\cdot A)^2\right)
+\right]\det\left(\pd_\mu\pd^\mu \delta^{ad} - f^{dca}A^{c\mu}\right).
+\]
+Recall that for $d$-dimensional Grassman variables $\eta,\bar\eta$
+and an operator $A$, the Gaussian
+integral
+\[
+    I = \int_{}^{} \dd^d\eta\dd^d\bar\eta e^{-\bar\eta A\eta} = \det A
+\]
+gives the determinant of $A$. This can be implemented with path integrals
+of two Grassman fields $c^a,\bar{c^a}$:
+\[
+    Z = \int \mathcal{D}A_\mu\mathcal{D}c_a\mathcal{D}\bar{c_a}
+    \exp\left[
+    i\int\dd^4x\left\{
+    -\frac{1}{4}F_{\mu\nu}^aF^{a\mu\nu} + \frac{\lambda}{2}(\pd_\mu A^{a\mu})
+    (\pd_\mu A^{a\mu})+\bar {c^a} \left(\pd_\mu\pd^\mu\delta^{ad}-f^{dca}
+\pd_\mu A^{c\mu}\right)c^d\right\}
+\right]
+\]
+focusing on the new part of the exponential, the structure constant is a constant
+\[
+    \bar c^a (\pd_\mu\pd^\mu \delta^{ad} - \pd^\mu(f^{dca}A^{c\mu}))c^d
+\]
+this product can be integrated by parts
+\[
+    -\pd_\mu \bar c^a \left(\pd^\mu \delta^{ad} - f^{dca}A^{c\mu}\right)c^d
+\]
+so the $c$-dependent argument of the integral becomes
+\[
+    -\pd_\mu \bar c^a \pd^\mu c^a + \pd^\mu \bar c^a c^d f^{dca} A^{c\mu}
+\]
+From the Poincaré group point of view, the $c$ are scalar, but they are
+Grassman-valued, so they anticommute: they have the wrong statistics! For this
+reason they are called \textbf{Faddeev-Popov ghost fields} and are not physical,
+they cannot appear as asymptotic states in scattering processes, but they
+appear in loops \textit{to cancel out the unphysical polarizations of the
+fields}.
+
+To see this, consider a Yukawa theory and a $n-$vertices fermionic loop
+(i.e. $N$ scalars exiting from the loop of a single fermion): from Gell-Man-Low 
+the propagator is
+\[
+    \prod_{i=1}^{n} \int_{}^{} \dd^4y_i\bra{0}T\left(\phi_1...\phi_n
+    \phi_1\bar\psi_1\psi_1...\phi_{n}\bar\psi_n\psi_n\right)\ket{0}
+\]
+the propagators that form the loop are in the form $\psi_i\bar\psi_{i+1}$ (in
+the corrected order), except for $\psi_n\bar\psi_1$ that yields a single $-$ sign.
+If the loop was bosonic or scalar, this final $-$ would not be there.
+
+In Yang-Mills theories, there are vertices composed by three gauge fields
+(read: gluons), which come from the quadratic $F^a_{\mu\nu}$ term, but also
+$\bar c A c$ vertices: in loops, the second kind yield $-$ signs that cancel only
+the unwanted polarizations.
+
+The full $Z$ is
+\[
+    Z = \int \mathcal{D}A_\mu\mathcal{D}c_a\mathcal{D}\bar{c_a}
+    \exp
+\left[
+    i\int\dd^4x\left\{
+    -\frac{1}{4}F_{\mu\nu}^aF^{a\mu\nu} + \frac{\lambda}{2}(\pd_\mu A^{a\mu})
+    (\pd_\mu A^{a\mu})
+    -\pd_\mu \bar c^a \pd^\mu c^a + \pd^\mu \bar c^a c^d f^{dca} A^{c\mu}
+    \right\}
+\right]
+\]
+
+\section{Quantum Electrodynamics}
+Consider now the abelian gauge field coupled with Fermionic fields
+\[
+    \mathcal{L}_\text{QED} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}-\frac{\lambda}{2}
+    \left(\pd\cdot A\right)^2 + \bar\psi (i\sPD - m)\psi
+\]
+with $\PD_\mu = (\pd_\mu-iA_\mu)$.
+
+The fermionic part can be split into a free and an interacting part
+\[
+    \mathcal{L}_\text{QED} = \underbrace{-\frac{1}{4}F_{\mu\nu}F^{\mu\nu} -
+        \frac{\lambda}{2}(\pd\cdot A)^2}_\text{free Maxwell}+
+        \underbrace{\bar\psi(i\spd - m)\psi}_\text{free Dirac} +
+        \underbrace{A_\mu\bar\psi\gamma^\mu\psi}_\text{QED}
+\]
+As seen before, the propagator for a free Dirac field is
+\[
+    S_{\alpha\beta}(p) = i(\slashed{p}-m)^{-1}
+\]
+For the free Maxwell propagator consider
+\[
+    Z[J_\mu]=\int \mathcal{D}A_\mu \exp\left[ 
+    i\int \dd^4x
+        \left(-\frac{1}{2}F_{\mu\nu}\pd^\mu A^\nu
+        -\frac{\lambda}{2}(\pd\cdot A)^2 + J_\mu A^\mu
+        \right)
+    \right] 
+\]
+As always, the process is to go to momentum space and complete the square
+\[
+    \tilde A_\mu = \int_{}^{} \frac{\dd^4k}{(2\pi)^2}e^{ikx}A_\mu
+\]
+plugging this into the integral, translating the derivatives into momentum
+space and reconstructing a Dirac delta yields
+\begin{gather*}
+    \int_{}^{} \frac{\dd^4x}{(2\pi)^4}\dd^4k\dd^4k' e^{-ix(k+k')} \left(
+    -\frac{1}{2}(-ik_\mu'\tilde A_\nu(k') + ik'_\nu \tilde A_\mu(k'))
+    (-ik^\mu \tilde A^\nu (k)) - \frac{\lambda}{2}(i-k'_\mu \tilde A^\mu(k'))
+    (-i k_\nu \tilde A^\nu(k)) +\right.\\+\left.
+    \frac{1}{2}\left(\tilde J_\mu(k')\tilde A^\mu(k)+
+    \tilde A^\mu(k')\tilde J_\mu(k)\right)
+    \right) = \\
+    = -\frac{1}{2}\int\dd^4k \left[
+        \tilde A_\mu(-k)\left( k
+        \underbrace{^2\eta^{\mu\nu} - (1+\lambda)k^\mu k^\nu}_{
+    := K^{\mu\nu}} \right)
+        \tilde A_\nu(k) - \tilde J_\mu(-k)\tilde A^\mu(k) - \tilde A_\mu(-k)\tilde
+        J^\mu(k)
+    \right]
+\end{gather*}
+Supposing an inverse to $K^{\mu\nu}$ exists, completing the square yields
+\[
+    -\frac{1}{2}\int_{}^{} \dd^4k \left(\tilde A_\mu(-k) - \tilde J_\rho(-k)
+    (K^{-1})\indices{^\rho_\mu}\right)K^{\mu\nu}\left(\tilde A_\nu(k)
+-\left(K^{-1}\right)\indices{_\nu^\sigma} \tilde J_\sigma (k)\right)
+-\tilde J_\rho(-k) (K^{-1})^{\rho\sigma} \tilde J_\sigma(k)
+\]
+As always, $K^{-1}$ should be the propagator\footnote{
+    This can be shown with the usual functional derivative of $Z[J_\mu]$}:
+ it can be computed by noting that it should be in the form
+\[
+    (K^{-1})^{\rho\sigma} = A(k^2)\eta^{\rho\sigma} + B(k^2)k^\rho k^\sigma
+\]
+and imposing the defining condition
+\[
+    K_{\mu\nu} (K^{-1})^{\nu\sigma} = \delta_\mu^\sigma.
+\]
+This simple calculation\footnote{something similar was done in the part before
+the Gupta-Bleuler quantization} yields
+\[
+    A(k^2) = \frac{1}{k^2},\; B(k^2) = \frac{-(1+\lambda^{-1})}{k^4}
+\]
+and so the free Maxwell propagator is
+\[
+    \Delta_{\mu\nu}(k) = -i \frac{1}{k^2} \left(\eta_{\mu\nu} - (1+\lambda^{-1})
+    \frac{k^\mu k^\nu}{k^2}
+    \right)
+\]

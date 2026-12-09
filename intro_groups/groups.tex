@@ -1,4 +1,4 @@
-\documentclass[a4paper,11pt]{article}
+\documentclass[a4paper,11pt]{book}
 % Package to make citations superscrit with brackets
 \usepackage[super,square]{natbib}
 % Package to change margin size
@@ -22,6 +22,7 @@
 \usepackage{mathtools}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{bbm}
 \usepackage{amsthm}
 \usepackage{enumitem}
 \usepackage{setspace} %to set line spacing, see TOC for an example
@@ -51,30 +52,20 @@
 
 
 %Defining Chapter, a section bigger than \section
-\newcounter{Chapcounter}
-\newcommand\showmycounter{\addtocounter{Chapcounter}{1}\themycounter}
-\newcommand{\chapter}[1] 
-{ {\centering          
-    \addtocounter{Chapcounter}{1} \huge \underline{\textbf{#1}} } 
-    %\addcontentsline{toc}{section}{\underline{#1}}    
-    \addcontentsline{toc}{section}{\large \underline{#1}}    
-}
-
 \newcounter{Lessoncounter}
 \newcommand\showmycounterL{\addtocounter{Lessoncounter}{1}\themycounter}
 \newcommand{\lesson}[1] 
 { {          
     \addtocounter{Lessoncounter}{1}
     \Large \underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}\newline
-
 } 
-    %\addcontentsline{toc}{section}{\underline{#1}}    
 \addcontentsline{toc}{section}{\underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}}    
 }
 \newcommand\pd{\partial}
 \newcommand{\COMMENT}[1]{} %comment block
  
 \begin{document}
+\pagestyle{empty}
 \begin{center}
 \Large{\textbf{Introduction to Group theory,\\Lecture notes}}
 \vspace{0.4cm}

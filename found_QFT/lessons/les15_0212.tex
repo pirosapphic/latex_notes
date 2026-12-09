@@ -1,0 +1,262 @@
+
+\lesson{02/12}
+\textbf{Note} The gauge potential condition
+\[
+    \delta A_\mu = \pd_\mu\alpha
+\]
+is equivalent to a ELM gauge transformation when $A_\mu$ is the ELM 4-potential.
+
+\textbf{Note} The $-1/4$ factor in the Lagrangian has this value because from it
+the Hamiltonian is good in this case: consider the EM Lagrangian
+\[
+    \mathcal{L}_{EM}=-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}
+\]
+with
+\[
+    F^{0i} = -E^i,\; F^{ij}=\varepsilon^{ijk}B^k.
+\]
+The Lagrangian becomes
+\[
+    \mathcal{L}_{EM}= \frac{1}{2}\mathbf{E\cdot E} - \frac{1}{4}F_{ij}F^{ij}=
+\]
+The space-index contraction of the EM tensor is
+\[
+    F^{ij}F_{ij}=\varepsilon_{ijk}\varepsilon^{ijl} B_kB_l
+\]
+How can the $\varepsilon$ product be expressed?
+
+Consider
+\[
+    \varepsilon_{ijk}\varepsilon^{ilm},
+\]
+since in the Minkowski space
+there always exist $\delta$ and $\varepsilon$ (as structures on the manifold), so
+the product can be expressed with respect to them: since this product has $2$ free
+indices, this can be expressed only in terms of $\delta$'s.
+
+It needs to be antisymmetric under $j\leftrightarrow k$ and $l\leftrightarrow m$
+and symmetric under $jk\leftrightarrow lm$: a combination of $\delta$'s that works
+is
+\[
+    \alpha\left(\delta_{jk}\delta^{lm}-\delta\indices{_j^l}\delta\indices{_j^l}
+    \right)
+\]
+to fix $\alpha$, one can trace with respect to the first couple of indices and
+then the second:
+\begin{gather*}
+    \varepsilon_{ijk}\varepsilon^{ijm} = [...]=-2\alpha\delta\indices{_k^m}\\
+    \varepsilon_{ijk}\varepsilon^{ijk}= -6\alpha
+\end{gather*}
+but the total trace of $\varepsilon_{ijk}$ is equal to the number of nonzero
+$ijk$ permutations, which is $3!=6$, so $\alpha=-1$ and
+\[
+    F^{ij}F_{ij} = 2\delta\indices{_k^l}B_k B_l = 2\mathbf{B\cdot B}
+\]
+so
+\[
+    \mathcal{L}_{EM}= \frac{1}{2}\left(E^2-B^2\right)
+\]
+and, as seen before
+\[
+    \pi^\mu = \fdv[]{\mathcal{L}}{\dot A_\mu}=-F^{0\mu}
+\]
+
+\[
+    \mathcal{H}_{EM} = \pi^\mu \dot A_\mu - \mathcal{L}_{EM} = [...]=
+    \frac{1}{2}\left(E^2+B^2\right) + \mathbf{E}\cdot \gradient A_0.
+\]
+The $-$ sign is essential to get a definite positive Hamiltonian, while the
+$1/4$ is essential to get the full Hamiltonian $H=\int\dd^3x \mathcal{H}
+$. See Special Relativity course for more understanding.\\
+
+Going back to the quantization, the encountered problems were the fact that the
+first component of the conjugate field to $A_\mu$ was identically null and so
+the Green function is not defined.
+
+\textbf{Note} Gauge symmetries are just redundant constraints that emerge from a
+covariant formulation and are \textbf{not} on the same level as global symmetries,
+that determine how the system behaves.
+
+To quantize this theory, a trick is needed: modify the free Lagrangian as follows
+\[
+    \mathcal{L}_M = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\left(
+    \pd\cdot A \right)^2
+\]
+in this case, the conjugated momentum is well defined and is found to be
+\[
+    \pi^\mu = -F^{0\mu}+\lambda(\pd\cdot A)\eta^{0\mu},\; \pi^0 =
+    \lambda(\pd\cdot A).
+\]
+This solves the null component: does it solve the Green function's problem?
+Yes it does: consider the E-L equations
+\begin{gather*}
+    \pd_\mu\left(\fdv[]{\mathcal{L}}{(\pd_\mu A_\nu)}\right)-
+    \fdv[]{\mathcal{L}}{A_\nu}=0\\
+    -\pd_\mu F^{\mu\nu} + \lambda\pd^\nu(\pd\cdot A)=0
+\end{gather*}
+this can be rewritten in terms of $A_\mu$:
+\[
+    -\Box A_\nu +\pd_\mu\pd^\nu A^\mu + \lambda\pd^\nu(\pd\cdot A)=
+    \underbrace{\left[-\Box \eta_{\mu\nu} - (1+\lambda)\pd_\nu\pd_\mu\right]}_{:=
+    K_{\mu\nu}}A^\mu = 0
+\]
+The needed Green function is $C$ so that
+\[
+    K^{\nu\rho}C_{\mu\nu} = \delta_\mu^\rho.
+\]
+Notice that $K^{\mu\nu}$ is a twice-contravariant symmetric tensor, so $C$ must
+also be symmetric. Transforming in momentum space yields
+\[
+    \tilde K^{\mu\nu} = - k^2\eta^{\mu\nu} + (\lambda+1)k^\mu k^\nu
+\]
+The only kind of symmetric tensors in momentum space are in the form
+\[
+    \tilde C_{\mu\nu} = A(k^2)\eta_{\mu\nu} + B(k^2)k_\mu k_\nu:
+\]
+imposing the definition of the Green function
+\begin{gather*}
+    \delta^\mu_\rho = \tilde K^{\mu\nu}\tilde C_{\nu\rho}=
+    (-k^2\eta^{\mu\nu} + (\lambda+1)k^\mu k^\nu)(A\eta_{\nu\rho}+B k_\nu k_\rho)=
+    \\=
+    -k^2 A \delta^\mu_\rho - k^2 B k^\mu k_\rho + (\lambda+1)A k^\mu k_\rho +
+    (\lambda+1)B k^2 k^\mu k_\rho
+\end{gather*}
+The only way this is true, without changing the tensorial structure, is if the
+coefficient of the $\delta$ is $1$ and the coefficient of $k^\mu k_\rho$ is null:
+\begin{gather*}
+    -k^2 A =1 \to A = -\frac{1}{k^2}\\
+    \lambda k^2 B = -(\lambda+1)A \to B = \frac{-(\lambda+1)A}{\lambda k^2}=
+    \frac{\lambda+1}{\lambda}\frac{1}{k^4}
+\end{gather*}
+So the propagator is
+[he deleted the blackboard...]
+
+For reasons that will be clearer in a bit, the choice of $\lambda$ does not
+yield physical differences, so it is set $\lambda=-1$: for this choice, the
+E-L equations are
+\[
+    \Box A_\mu(x)=0
+\]
+The Fourier transform of the field is
+\[
+    A_\mu(x) =\sum_{\lambda=0}^{3}\int \frac{\dd^3 k }{(2\pi)^3} \frac{1}{2k^0}
+    \left(
+    \varepsilon^{(\lambda)}_\mu(k) a_{(\lambda)}(k)e^{-ikx} +
+    \varepsilon^{(\lambda)}_\mu(k) a_{(\lambda)}^\dagger (k)e^{ikx}
+    \right)
+\]
+where the $\varepsilon$ are polarization vectors.
+
+Imposing this in the E-L equation yields the mass-shell condition 
+\[
+    k^2 =0
+\]
+Choosing another linear independent vector $n_\mu$, so that
+$n_\mu n^\mu=1$ (time-like), one can choose two space-like polarization 4-vectors
+$\varepsilon^{(1,2)}_\mu$
+so that
+\begin{gather*}
+    \varepsilon^{(i)}_\mu \varepsilon^{(j)\mu} = -\delta^{ij}\\
+    \varepsilon^{(1)}_\mu k^\mu = 0,\;\varepsilon^{(1)}_\mu n^\mu = 0 \\
+    \varepsilon^{(2)}_\mu k^\mu = 0,\;\varepsilon^{(2)}_\mu n^\mu = 0.
+\end{gather*}
+And complete the basis with a time-like vector $\varepsilon^{(0)}_\mu$ and
+a space-like vector $\varepsilon^{(3)}_\mu$ so that
+\begin{gather*}
+    \varepsilon^{(0)}_\mu = n_\mu\implies\varepsilon^{(0)}_\mu
+    \varepsilon^{(0)\mu}=1\\
+    \varepsilon^{(3)}_\mu\varepsilon^{(3)\mu}=-1\\
+    \varepsilon^{(3)}_\mu\varepsilon^{(0)\mu}=0
+\end{gather*}
+So there is a basis $\varepsilon^{(\mu)} = e^\mu$ of the Minkowski space, called
+the \textit{polarization basis}: the expected result is that $\varepsilon^{(0)}$
+and $\varepsilon^{(3)}$ polarizations are unphysical (since in classic EM the
+polarization of the EM fields is perpendicular to the propagation direction $k$).
+
+By boringly imposing the canonical quantization relation
+\[
+    \left[A_\mu(t,x),\pi_\nu(t,y)\right] = -i\eta_{\mu\nu} \delta^3(x-y)
+\]
+one gets
+\[
+    \left[a_{(\lambda)}(k),a^\dagger_{(\lambda')}(k')\right]=
+    -\eta^{\lambda\lambda'}2k_0\delta^3(k-k')
+\]
+and all other commutators are null: this is the usual creation and annihilation
+operators algebra that constructs the Fock space.
+
+What is the normalization in this case? Consider
+\[
+    \bra{0}a_{(\lambda')}(k') a^\dagger_{(\lambda)}(k)\ket{0} = 
+    -\eta^{\lambda\lambda'}2k_0\delta(k-k')
+\]
+So
+\[
+    \left|\left| a^\dagger_{(\lambda)}(k)\ket{0} \right|\right|^2 = -
+    \eta^{\lambda\lambda}(2k^0)^2\delta^3(0)
+\]
+in the mostly $-$ convention, this clearly excludes $\lambda=0$.
+
+To recover the quantization of a gauge $U(1)$ theory, the $\pd\cdot A$ must
+vanish from the Lagrangian without disrupting the quantization; the other
+problem is that there are negative-normed states, which are problematic.
+
+To solve \textit{both} these problems at once, \textbf{define} the set of all
+physical\footnote{$\phi$sical, lol}
+states $\left\{\ket{\phi}\right\}$ as the ones that satisfy the
+\textit{weak} condition on the divergence of $A$
+\[
+    \boxed{\bra{\phi}\pd\cdot A\ket{\phi} = 0}
+\]
+This condition turns out to be equivalent to
+\[
+    \pd\cdot A^{(+)}\ket{\phi} = 0
+\]
+where $A^{(+)}$ is the $\propto a(k)$ part of $A$: this is
+\begin{gather*}
+    -i\sum_{\lambda} k_\mu \varepsilon^\mu_{(\lambda)}(k)a_{(\lambda)}(k)
+    \ket{\phi}=0
+\end{gather*}
+Since this expression is Lorentz-invariant, one can choose $k^\mu = (k,0,0,0)$, so
+this becomes
+\[
+    \left(a_{(0)}-a_{(3)}\right)\ket{\phi}=0.
+\]
+The state $\ket{\phi}$ can be factorized in a part created by the transverse
+$a^\dagger $ operators ($\lambda=2,3$) and another created by the other two:
+\[
+    \ket{\phi}=\ket{\psi}_T\otimes\ket{\varphi}.
+\]
+Define now the number operator
+\[
+    N = -\int \frac{\dd^3k}{(2\pi)^3}\frac{1}{2k^0}(a^{0\dagger}a^0-a^{3\dagger}
+    a^3)
+\]
+and its eigenvalues
+\[
+    N\ket{\varphi_n} = n\ket{\varphi_n} \to \bra{\varphi_n}N\ket{\varphi_n}
+\]
+that form a basis for the non-transverse components
+\[
+    \ket{\varphi} = \sum_{n}c_n\ket{\varphi_n}
+\]
+From the definition of $N$ this is
+\[
+    -\int \frac{\dd^3k}{(2\pi)^3}\frac{1}{2k^0}\bra{\varphi_n}
+    (a^{0\dagger}a^0-a^{3\dagger}a^3)\ket{\varphi_n} =
+    n\bra{\varphi_n}\ket{\varphi_n}
+\]
+But the condition
+\[
+    \bra{\phi}\pd\cdot A\ket{\phi} = 0 \implies (a^{(0)}-a^{(3)})\ket{\phi}=0
+\]
+so
+\[
+    n\bra{\varphi_n}\ket{\varphi_n}=0
+\]
+for $n\neq0$, the norm of $\ket{\varphi_n}$ must be null, while for $n=0$ it
+can be normalized.
+
+[pezzo sulla Hamiltoniana, vedi foto]
+
+This QED quantization process is called \textit{Gupta-Bleluer quantization}.

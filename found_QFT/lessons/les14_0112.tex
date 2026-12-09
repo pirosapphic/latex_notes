@@ -1,0 +1,229 @@
+
+\lesson{01/12}
+\chapter{Spin 1 and higher fields}
+In nature, almost all matter is described by $s=\frac{1}{2}$ fields, while
+all forces are described by $s\geq 1$ fields.
+
+\section{Gauge Symmetries}
+
+Consider the Dirac Lagrangian
+\[
+    \mathcal{L} = \bar\psi(i\spd - m)\psi
+\]
+this is invariant under Lorentz transformations and under \textit{global} phase
+transformations
+\begin{gather*}
+    \psi\to e^{i\alpha}\psi \to \delta\psi = i\alpha\psi\\
+    \psi^\dagger \to e^{-i\alpha}\psi^\dagger\to \delta\psi^\dagger =
+    -i\alpha\psi^\dagger 
+\end{gather*}
+Note that this is an Abelian transformation.
+
+As this is a global symmetry, there is a conserved $4-$current associated with it
+by Noether's theorem
+\[
+    -\alpha j^\mu = \fdv[]{\mathcal{L}}{\pd_\mu\psi}\delta\psi=
+    i\bar\psi\gamma^\mu i\alpha\psi = -\alpha\bar\psi\gamma^\mu\psi\implies 
+    j^\mu = \bar\psi\gamma^\mu\psi
+\]
+Since the equations of motion (the Dirac equations) are satisfied by
+$\psi,\bar\psi$, this quantity satisfies
+\[
+    \pd_\mu j^\mu=0
+\]
+
+What happens if the phase is \textit{not} local, i.e. $\alpha=\alpha(x^\mu)$?
+
+The variation of the Lagrangian is
+\[
+    \delta\mathcal{L} = \delta\bar\psi(i\spd-m)\psi +\bar\psi(i\spd-m)\delta\psi=
+    -i\alpha(x)\bar\psi(i\spd-m)\psi + \bar\psi(i\spd-m)i\alpha(x)\psi
+\]
+the mass-proportional terms and the derivative acting on $\psi$ cancel out,
+yielding
+\[
+    \delta\mathcal{L} = -\bar\psi\gamma^\mu\psi\pd_\mu\alpha(x^\mu)=-j^\mu\pd_\mu
+    \alpha(x^\mu)
+\]
+so the Lagrangian is \textbf{not invariant under local $U(1)$ transformations}.
+
+The Lagrangian can be modified to make it invariant under these transformations,
+namely by adding a $j^\mu-$dependent term 
+\[
+    \mathcal{L} = \bar\psi(i\spd-m)\psi + A_\mu j^\mu
+\]
+this gauge field has a profound geometrical meaning (maybe explained in the
+GR:GGA course).
+
+The variation of this Lagrangian is
+\[
+    \delta\mathcal{L} = \delta(\text{Dirac}) + \delta A_\mu j^\mu + A_\mu
+    \underbrace{\delta j^\mu}_{=0}= -j^\mu\pd_\mu\alpha(x) + \delta A_\mu j^\mu
+\]
+this Lagrangian is invariant if and only if
+\[
+    \boxed{\delta A_\mu = \pd_\mu\alpha(x^\mu)}.
+\]
+By imposing this condition, the 4-vector $A_\mu$ is $x$-dependent, since
+\[
+    A'_\mu-A_\mu = \delta A_\mu = \pd_\mu\alpha(x)
+\]
+or at least the transformed $A'_\mu$ is.
+
+The Lagrangian can be rewritten as
+\[
+    \mathcal{L} = \bar\psi(i\gamma^\mu\underbrace{(\pd_\mu-iA_\mu)}_{
+    :=\mathcal{D}_\mu}-m)\psi
+\]
+where $\PD_\mu$ is a \textbf{covariant derivative}.
+
+Can the field $A_\mu$ have a corresponding kinetic term? Yes, but care is needed
+as to \textit{preserve} the local phase symmetry for $\mathcal{L}$ and Lorentz
+invariance for $A_\mu$.
+
+To introduce these kind of terms, the \textbf{field strength} (or curvature)
+needs to be defined: consider a commutator of covariant derivatives acting on
+a test field $\phi$
+\[
+    \left[\PD_\mu,\PD_\nu\right]\phi =
+    \left[(\pd_\mu-iA_\mu)(\pd_\nu-iA_\nu) - (\pd_\nu-iA_\nu)(\pd_\mu-iA_\mu)
+    \right]\phi = ...
+\]
+recalling that derivatives commute and $A_\mu A_\nu  =A_\nu A_\mu$, since it is
+a function, this is
+\[
+    ...= (-iA_\mu\pd_\nu - i\pd_\mu A_\nu - iA_\nu\pd_\mu + iA_\nu\pd_\mu+i\pd_\nu
+    A_\mu + iA_\mu\pd_\nu)\phi = -i\underbrace{\left(\pd_\mu A_\nu - \pd_\nu
+    A_\mu\right)}_{:=F_{\mu\nu}}\phi
+\]
+the field strength is 
+\[
+    F_{\mu\nu} = \pd_\mu A_\nu - \pd_\nu A_\mu
+\]
+which is the generalization to gauge theories of the \textit{Maxwell
+electromagnetic tensor}.
+
+This is a Lorentz twice-covariant \textbf{antisymmetric} tensor
+\[
+    F_{\mu\nu}=-F_{\nu\mu}
+\]
+and it is \textit{gauge invariant}, since
+\[
+    \delta F_{\mu\nu} = \pd_\mu(\pd_\nu\alpha) - \pd_\nu(\pd_\mu\alpha)=0.
+\]
+So adding a $F_{\mu\nu}$-quadratic term to the Lagrangian preserves everything
+\[
+    \boxed{\mathcal{L}= \bar\psi\left(i\sPD - m\right)\psi - \frac{1}{4}F_{\mu\nu}
+           F^{\mu\nu}}
+\]
+and this Lagrangian is of second order in the field derivatives, as it should be.
+
+What are then the equations of motion for this new Lagrangian?
+
+For $\psi$
+\[
+    \pd_\mu\left(\fdv{\mathcal{L}}{\pd_\mu\bar\psi}\right)-\fdv{\mathcal{L}}
+    {\bar\psi} = -(i\sPD - m)\psi = 0.
+\]
+For $A_\mu$
+\[
+    \pd_\mu\left(\fdv{\mathcal{L}}{\pd_\mu A_\nu}\right)-\fdv{\mathcal{L}}{A_\nu}
+    =0
+\]
+The only contribution for the second term is inside $\sPD$, so
+\[
+    \fdv{L}{A_\nu} = j^\nu,
+\]
+Considering the identity
+\[
+    F^{\mu\nu}F_{\mu\nu} = F^{\mu\nu}(\pd_\mu A_\nu-\pd_\nu A_\mu) =
+    2F^{\mu\nu}(\pd_\mu A_\nu)
+\]
+The first term is
+\[
+    \fdv{\mathcal{L}}{\pd_\mu A_\nu} = \fdv{}{\pd_\mu A_\nu}
+    \left(-\frac{1}{2}F^{\rho\sigma}(\pd_\rho A_\sigma)\right)=
+    -F^{\rho\sigma}\frac{\delta (\pd_\rho A_\sigma)}{\delta (\pd_\mu A_\nu)}=
+    -F^{\mu\nu}
+\]
+So the equation of motion for $A_\mu$ is
+\[
+    \boxed{-\pd_\mu F^{\mu\nu} = j^\nu}
+\]
+which are half of Maxwell's equations, namely, the first ($\nu=0$)
+and the fourth ($\mu=0$): the dynamic equations!
+
+In electromagnetism the other two are trivial once the $E,B$ fields
+are defined in terms of the gauge potentials: in QFT it is similar,
+consider the Jacobi identity for the commutators of covariant derivatives
+\[
+    \left[\PD_\mu,\left[\PD_\nu,\PD_\rho\right]\right]+...=0\propto
+    \left[\PD_\mu, F_{\nu\rho}\right]+\left[\PD_\rho,F_{\mu\nu}\right]+
+    \left[\PD_\nu, F_{\rho\mu}\right]=0
+\]
+By explicitely computing the commutators this is equivalent to
+\[
+    \pd_\mu F_{\nu\rho} + \pd_\rho F_{\mu\nu} + \pd_\nu F_{\rho\mu}=0
+\]
+which is called the \textit{Bianchi identity} and can be written as
+\[
+    \varepsilon^{\mu\nu\rho\sigma}\pd_\nu F_{\rho\sigma} = 0
+\]
+This is identically zero by construction, since
+\[
+    \varepsilon^{\mu\nu\rho\sigma}\pd_\nu(\pd_\rho A_\sigma - \pd_\sigma A_\rho)=
+    \varepsilon^{\mu\nu\rho\sigma}\pd_\nu\pd_\rho A_\sigma - 
+    \varepsilon^{\mu\nu\rho\sigma}\pd_\nu\pd_\sigma A_\rho =0
+\]
+is the sum of the contraction of a totally antisymmetric object with a symmetric
+one: much like classical EM, once the physical object ($F^{\mu\nu}$) is written
+in terms of its gauge potential ($A_\mu$), the other two Maxwell equations come
+for free from the underlying mathematical structure.
+
+\section{Quantizing the field $A_\mu$}
+In the Lagrangian
+\[
+    \mathcal{L}= \bar\psi\left(i\sPD - m\right)\psi - \frac{1}{4}F_{\mu\nu}
+           F^{\mu\nu}
+\]
+the first term is clearly an interaction term, while the second is free:
+to quantize the new $A_\mu$ field consider the free term and compute the conjugate
+momentum field
+\[
+    \pi_\nu = \fdv{\mathcal{L}}{\dot A_\nu} = 
+    -\frac{1}{2}F^{\mu\rho}\fdv{F_{\mu\rho}}{\pd_0 A_\nu} = - F^{0\nu}.
+\]
+There is a big problem: the momentum conjugate to $A^0$ is $\pi_0=-F^{00}\equiv0$.
+
+Another problem arises by trying to find Green's functions for the free
+equation of motion
+\[
+    -\pd_\mu F^{\mu\nu}=0
+\]
+[expliciting this expression as $\hat O A_\mu = 0$, the G is clearer.]
+
+The Green function is defined as
+\[
+    \left(\pd_\mu\pd^\mu - \pd^\rho\pd^\sigma\right) G_{\rho\lambda}(x,y)=
+    -i\delta\indices{^\sigma_\lambda}\delta^4(x-y)
+\]
+In momentum space this is
+\[
+    \left(k^2\eta^{\rho\sigma}-k^\rho k^\sigma\right)\tilde G_{\rho\lambda}=
+    i\delta\indices{^\sigma_\lambda}
+\]
+to invert this relation, the inverse of the tensor multiplying $\tilde G$ must
+be computed: consider its square divided by $k^4$
+\[
+    \left(\eta^{\rho\sigma}-\frac{k^\rho k^\sigma}{k^2}\right)
+    \left(\eta^{\sigma\lambda}-\frac{k^\sigma k^\lambda}{k^2}\right)=
+    [...]=\eta^{\rho\lambda} - \frac{k^\rho k^\lambda}{k^2}.
+\]
+So the square of this operator is itself: it is \textit{a projector}, which
+has eigenvalues $0,1$. Its trace is
+\[
+    \eta_{\sigma\rho}\left(\eta^{\rho\sigma}-\frac{k^\rho k^\sigma}{k^2}
+    \right) = 4 - 1 = 3
+\]
+so the kernel of the operator is non-trivial and the operator \textbf{is not
+invertible!} The Green function is \textbf{not defined}.
