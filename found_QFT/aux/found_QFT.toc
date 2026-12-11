@@ -44,3 +44,8 @@
 \contentsline {section}{\numberline {4.4}Quantizing pure Yang-Mills theories}{46}{section.4.4}%
 \contentsline {section}{\underline {\textbf {Lesson 17, 09/12}}}{48}{section.4.4}%
 \contentsline {section}{\numberline {4.5}Quantum Electrodynamics}{49}{section.4.5}%
+\contentsline {section}{\underline {\textbf {Lesson 18, 10/12}}}{50}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Feynman rules}{50}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Bhabha Scattering}{51}{subsection.4.5.2}%
+\contentsline {section}{\underline {\textbf {Lesson 19, 11/12}}}{53}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Compton scattering}{54}{subsection.4.5.3}%

@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1796831594.19209 "found_QFT.tex" "found_QFT.pdf" "found_QFT" 1796831597.6934 0
+["lualatex"] 1796981085.70659 "found_QFT.tex" "found_QFT.pdf" "found_QFT" 1796981091.3598 0
   "/etc/texmf/tex/generic/config/language.dat" 1788356983.60566 2850 b86a6c5c7bf423c3902454d7e037ed0f ""
   "/home/paolo/.texlive/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.657pk" 1796831490.34067 7808 745b118f553bb6d5587d6ac89c2a08fd ""
   "/home/paolo/.texlive/texmf-var/fonts/pk/ljfour/public/bbm/bbm8.600pk" 1796831579.61799 5580 4ff99a016ae96a8b58f3307d99888da8 ""
@@ -424,10 +424,10 @@
   "/usr/share/texmf-dist/tex/luatex/luaotfload/luaotfload.lua" 1775415801 13566 16df94dd2de231b2bca0aaa0190941fe ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792593924 5385490 8673be925240dc2054d816ce847ba982 ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1792593917 5660320 6eb139e4aa32812856570795124dba69 ""
-  "aux/found_QFT.aux" 1796831597.32999 6255 cc296be4344a28b0647ab0631c884e50 "lualatex"
-  "aux/found_QFT.out" 1796831597.33099 7105 1d018ca7420544af2e49ed4b96097d08 "lualatex"
-  "aux/found_QFT.toc" 1796831597.33199 3821 877ef45c3960166d9a1966169d0996e8 "lualatex"
-  "found_QFT.tex" 1796831543.41399 3816 e1e6be6aea2c27af6cad71d9052d81bc ""
+  "aux/found_QFT.aux" 1796981090.79056 6896 535a79cc2ea9f710635a4dad7833b307 "lualatex"
+  "aux/found_QFT.out" 1796981090.79256 7832 929152c3ea4fdb86ca583ff44da4658b "lualatex"
+  "aux/found_QFT.toc" 1796981090.79356 4253 bd2dd50e9d6d53a76a82d2b06530cabc "lualatex"
+  "found_QFT.tex" 1796975546.37343 3882 a989ba96eb2ae7502ddc76d417940133 ""
   "lessons/les01_0911.tex" 1796831573.99599 6251 e5692c284b5e879626291afc878af024 ""
   "lessons/les02_1011.tex" 1795011212.18787 8563 b45d15f80989f7225beb3b5d571892e8 ""
   "lessons/les03_1111.tex" 1795023666.19225 7398 6526385052977ac582e54382a60bdca0 ""
@@ -445,6 +445,8 @@
   "lessons/les15_0212.tex" 1796211105.72006 9173 18fd2f3d70fc2e91d19d576c0337b403 ""
   "lessons/les16_0312.tex" 1796831593.70999 9527 25734ef393da2f30537528c26e888a79 ""
   "lessons/les17_0912.tex" 1796815676.63736 7264 6f03fcfd6991308b1f3e0682b239acc3 ""
+  "lessons/les18_1012.tex" 1796894995.64698 6878 d7457776eb28ed303c281c9a7d309c20 ""
+  "lessons/les19_1112.tex" 1796981083.93556 7673 16966fdbf39f92589f69a38462cb2531 ""
   (generated)
   "aux/found_QFT.aux"
   "aux/found_QFT.log"

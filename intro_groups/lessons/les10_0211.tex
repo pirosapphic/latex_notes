@@ -4,8 +4,8 @@
 \textbf{Def.} The \textit{character} of a representation $U_\alpha$ of a finite
 group $G$ is the map
 \begin{align*}
-    \chi_\alpha:&G\to\mathbb{C}\\
-                &g\to\chi_\alpha(g):=\tr(U_\alpha(g))
+    \chi_\alpha:G&\to\mathbb{C}\\
+                g&\to\chi_\alpha(g):=\tr(U_\alpha(g))
 \end{align*}
 \textbf{Observation 1} If two representations are linked by a similarity
 transfomation
@@ -24,8 +24,7 @@ evaluated at the identity yields
 $$\chi_\alpha(e)=\dim(D_\alpha),\,\forall G,\,\forall D_\alpha$$
 \textbf{Observation 4} From the orthogonality theorem follows that
 $$\sum_{g\in G}^{} \chi_\alpha^*(g)\chi_\beta(g) = |G|\delta_{\alpha\beta}$$
-\textbf{Observation 5} For a completely reducible representation, i.e.\footnote{
-unclear, maybe it is explained in lessons 6,7,8}
+\textbf{Observation 5} For a completely reducible representation, i.e.
 $$U=\bigoplus_\alpha n_\alpha U_\alpha$$
 the linearity of the trace implies
 $$\tr U(g)=\sum_{\beta}^{}n_\beta\tr(U_\beta(g))\implies\chi(g)=
@@ -182,25 +181,30 @@ n_{1'}= \frac{1}{6}\vec{\chi}_{1'}^\dagger\cdot\vec{\chi}_U = [...]=0\\
 n_2 = \frac{1}{6}\vec{\chi}_2^\dagger\cdot\vec{\chi}_U = [...] = 1
 \end{gather*}
 So this means that the representation is reducible to
-$$U = 1\oplus2$$\\
-
+$$U = 1\oplus2$$
+\subsection{Regular representation}
 \textbf{Def.} A \textit{left-regular representation} of a finite group
 $G$ is a representation which acts on $G$ as a left translation. More
 precisely, consider the vector space $V=\mathbb{C}^{|G|}$ with base
 $\left\{e_g\right\}_{g\in G}$: the left translation is defined as
 \begin{align*}
-    L:&G\to\text{Perm}(G)\\
-      &g\to L_g\text{ s.t. }L_g(h)=g\cdot h
+    L:G&\to\text{Perm}(G)\\
+      g&\to L_g\text{ s.t. }L_g(h)=g\cdot h
 \end{align*}
 and the regular representation is
-\begin{align*}
-&D(g):V\to V\\
-&e_h\to D(g)e_h=e_{g\cdot h}\\
-&D\left(g\right)v = D(g)\left(\sum_{h\in G}^{}v^he_h\right):=\sum_{h\in G}
-v^hD(g)e_h = \sum_{h\in G}^{}v^h e_{g\cdot h}
-\end{align*}
+\[
+    \begin{split}
+        D(g):V&\to V\\
+        e_h&\to D(g)e_h=e_{g\cdot h}
+    \end{split}
+\]
+so for a generic $v\in V$
+\[
+    D\left(g\right)v = D(g)\left(\sum_{h\in G}^{}v^he_h\right)=\sum_{h\in G}
+    v^hD(g)e_h := \sum_{h\in G}^{}v^h e_{g\cdot h}
+\]
 In matrix form the element corresponding to $e_h,e_{h'}$ is
-$$D(g)_{h,h'}=\begin{cases}
+$$\left(D(g)\right)_{h,h'}=\begin{cases}
     1&\text{if }h=g\cdot h'\\
     0&\text{otherwise}
 \end{cases}
@@ -208,14 +212,13 @@ $$
 this means that for $g=e$, the matrix is the identity of $V$; on the other hand,
 if $g\neq e$, the diagonal is always $0$, which means all $D(g\neq e)$ are 
 \textit{traceless}:
-$$\forall g\in G,\, \chi(g)=|G|\delta_{ge}.$$\\
-
+$$\forall g\in G,\, \chi(g)=|G|\delta_{ge}.$$
 \textbf{Def.} A \textit{right-regular representation} of a finite group $G$ is a
 representation which acts on $G$ as a right translation:
-\begin{align}
-&R:G\to\text{Perm}(G)\\
-& g\to R_g\text{ s.t. } R_g(h)=h\cdot g^{-1}
-\end{align}
+\begin{align*}
+    R:G&\to\text{Perm}(G)\\
+      g&\to R_g\text{ s.t. } R_g(h)=h\cdot g^{-1}
+\end{align*}
 and the representation is similarly defined.
 
 \section{Tensors}

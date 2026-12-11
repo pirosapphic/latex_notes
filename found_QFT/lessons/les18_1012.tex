@@ -1,0 +1,190 @@
+
+\lesson{10/12}
+[something about $\lambda=-1$]
+
+\subsection{Feynman rules}
+The Fermionic field rules are the exact same as those derived from the LSZ
+reduction for the Yukawa theory.
+
+It was seen\footnote{When? Cannot find it} that
+\begin{itemize}
+    \item For any incoming photon a term $\varepsilon_\mu^{(\lambda)}(p)$;
+    \item For any incoming photon a term $\varepsilon_\mu^{*(\lambda)}(p)$;
+\end{itemize}
+Consider now the interacting term, given by the time ordered product
+\[
+    I=\bra{\Omega}T(A_\mu(x_1)\psi_\alpha(x_2)\bar\psi_\beta(x_3))\ket{\Omega}
+\]
+the Gell-Man-Low formula tells that
+\[
+    I = \bra{0} T\left(
+    A_\mu(x_1)\psi_\alpha(x_2)\bar\psi_\beta(x_3)(-i)\int_{}^{} \dd^4y
+    A_\rho(y)\bar\psi_\gamma(y)(\gamma^\mu)_{\gamma\delta}\psi_\delta(y)
+    \right)\ket{0}
+\]
+from Wick's theorem, $A_\mu(x_1)$ is contracted with $A_\rho$ (yielding a 
+Maxwell propagator), the first $\psi$ with the second $\bar\psi$ and the last
+contraction:
+\[
+    I = \int_{}^{} \dd^4y (-i)\Delta_{\mu\rho}(x_1-y)(-)S_{\alpha\gamma}(y-x_2)
+    (-)S_{\delta\beta}(x_3-y) (\gamma^\rho)_{\gamma\delta}
+\]
+this represents a vertex with an incoming photon: it is weighted with
+$-i(\gamma^\rho)_{\gamma\delta}$.
+
+With the path integral the process is similar, using $J_\mu$ as the source
+term of $A_\mu$:
+\[
+    Z[J_\mu,\eta,\bar\eta]=\frac{1}{\mathcal{N}}
+    \int\mathcal{D}A_\mu\mathcal{D}\psi\mathcal{D}\bar\psi 
+    \exp\left[ iS_\text{QED} +i \left\langle J_\mu A^\mu\right\rangle -i
+    \left\langle \bar\eta\psi\right\rangle + i \left\langle \bar\psi\eta
+    \right\rangle \right]
+\]  
+as always, this $Z$ is the generator of all Green functions, the free energy
+$W=-\ln Z$ generates only the connected ones. 
+
+To find the time ordered product from before the correct derivative is
+\[
+    \frac{\delta^3Z}{\delta J^\mu(x_1)\delta\eta_\beta(x_3)
+    \delta\bar\eta_\alpha(x_2)} \underbrace{\frac{1}{ii(-i)}}_{=-i}
+\]
+where the $i$'s come from the exponent.
+
+To find this interacting $Z$, as always, the strategy is
+\[
+    Z[J^\mu,\eta,\bar\eta] = \exp\left[ -i\int_{}^{} \dd^4x
+    \fdv{}{J^\mu}\fdv{}{\eta_\alpha}\left(\gamma^\mu\right)_{\alpha\beta}
+    \fdv{}{\bar\eta_\beta}\right]Z_0[J^\mu,\eta,\bar\eta]
+\]
+where the free partition function is
+\[
+    Z_0[J_\mu,\eta,\bar\eta] = \underbrace{\exp\left[-\int\dd^4x\dd^4y\bar\eta(x)
+    S(x-y)\eta(y)\right]}_\text{Fermions, from before}\underbrace{\exp\left[ 
+    -\frac{1}{2}\int \dd^4x\dd^4y J^\mu(x)\Delta_{\mu\nu}(x-y)J^\nu(y) 
+    \right]}_\text{Last lecture brought back into configuration space}
+\]
+the first order is
+\begin{gather*}
+    Z = -i(\gamma^\mu)_{\alpha\beta}\int_{}^{} \dd^4x
+    \fdv{}{J_\mu(x)}\fdv{}{\eta_\alpha(x)}\fdv{}{\bar\eta_\beta}(x) Z_0=\\=
+     -i(\gamma^\mu)_{\alpha\beta}(-)\left\langle 
+   \Delta_{\mu\nu}(x-u)J^\nu(u)(-1)S_{\beta\gamma}
+    (x-y)\eta_\gamma(y)\bar\eta_\delta(v)S_{\delta\alpha}(v-x)
+    \right\rangle_{xyuv} +\\
+    -i(\gamma^\mu)_{\alpha\beta}(-)
+    \left\langle \Delta_{\mu\nu}(x-u)J^\nu(u)(-)S_{\beta\alpha}(x-x)\right\rangle_
+    {xu}
+\end{gather*}
+So the one-point function
+\[
+    G^1(x) = \bra{\Omega}T(A_\mu)\ket{\Omega} = \eval{\frac{\delta}{i\delta J_\mu(x)}
+    Z[J^\mu,\eta,\bar\eta]}_{\eta,...0}
+\]
+\subsection{Bhabha Scattering}
+The two-to-two processes' diagrams are the same as the Yukawa theory ones,
+with the scalar substituted by a gauge field (photon)
+
+This is the process $e^+e^-\to e^+e^-$: (also see paper for diagrams and labels)
+consider the first diagram (S-channel), its amplitude is
+\[
+    \mathcal{M}_1 = (-i)^2\bar v(p_2)\gamma^\mu u(p_1) \Delta_{\mu\rho}(p_1+p_2)
+    \bar u(p_3)\gamma^\rho v(p_4)
+\]
+The propagator has a $\lambda$ dependent term: it is
+\[
+    \bar v(p_2) \gamma^\mu u(p_1) p_\mu p_\nu \bar u(p_3)\gamma^\rho v(p_4)
+\]
+note that $p_\mu = p_1+p_2$, so
+\[
+    \bar v(p_2) (\slashed{p}_2+\slashed{p}_1)u(p_1) \bar u(p_3)(\slashed{p}_3+
+    \slashed{p}_4)v(p_4)
+\]
+since $u,v$ satisfy their Dirac equation
+\begin{gather*}
+    (\slashed{p}-m)u(p)=0\\
+    (\slashed{p}+m)v(p)=0
+\end{gather*}
+this term is null! This observable \textbf{does not depend on} $\lambda$: this is
+a general result, so $\lambda$ can be taken to be anything ($\lambda=-1$ is a 
+useful choice).
+
+So
+\[
+    \mathcal{M}_1 = \frac{-i(-i)^2}{s}\bar v(p_2)\gamma^\mu u(p_1)\bar u(p_3)
+    \gamma_\mu v(p_4)
+\]
+
+Similarly, the second diagram (t-channel) yields the amplitude
+\[
+    \mathcal{M}_2 = (-i)^2 \bar u(p_3)\gamma^\mu u(p_1)\Delta_{\mu\nu}(p_1-p_3)
+    \bar v(p_2)\gamma^\mu v(p_4)
+\]
+from a similar reasoning this can be rewritten (recalling $t = (p_1-p_3)^2$)
+\[
+    \mathcal{M}_2 = \frac{-i(-i)^2}{t}\bar u(p_3)\gamma^\mu u(p_1)\bar v(p_2)
+    \gamma_\mu v(p_4)
+\]
+their relative sign can be found from the Wick contractions (see paper):
+\[
+    \mathcal{M} = \mathcal{M}_1 - \mathcal{M}_2
+\]
+again, the possible polarizations need to be summed upon and normalized
+with a factor of $4$:
+\[
+    \frac{1}{4}\sum_{s} \left|\mathcal{M}\right|^2 = \frac{1}{4}\sum_{s}
+    |\mathcal{M}_1|^2 + |\mathcal{M}_2|^2 - 2 \Re(\mathcal{M}_1^*\mathcal{M}_2)
+\]
+So the first term is
+\[
+    \frac{1}{4}\sum_{s}|\mathcal{M}_1|^2 = 
+    \frac{1}{4}\sum_{s}\frac{1}{s^2}
+    \underbrace{(\bar v(p_4)\gamma^\mu u(p_3))(\bar u(p_1)\gamma_\mu v(p_2))}_{
+    \mathcal{M}_1^*}
+    \underbrace{(\bar v(p_2)\gamma^\rho u(p_1))(\bar u(p_3)\gamma_\rho v(p_4))}_{
+    \mathcal{M}_1}=I
+\] 
+in the high energy limit, $m\to 0 $, so
+\[
+    \sum_{s} u_\alpha(p)\bar u_\beta(p) = (\slashed{p})_{\alpha\beta}
+\]
+and
+\[
+    I = \frac{1}{4s^2}\left[
+    \tr\left( \slashed{p}_3\gamma_\rho\slashed{p}_4\gamma^\mu\right)
+    \tr\left(\slashed{p}_2 \gamma^\rho\slashed{p}_1 \gamma_\mu\right)
+\right]
+\]
+where the spinorial indices are omitted, but the multiplication order is correct.
+
+Recalling
+\[
+    \tr(\gamma_\alpha\gamma_\beta\gamma_\rho\gamma_\sigma)=
+    4(\eta_{\alpha\beta}\eta_{\rho\sigma} - \eta_{\alpha\rho}\eta_{\beta\sigma}
+    +\eta_{\alpha\sigma}\eta_{\beta\rho})
+\]
+this is\footnote{CHECK}
+\begin{gather*}
+    I = \frac{1}{4s^2}\left(4p_{3\alpha}p_{4\beta}(\eta_{\alpha\rho}
+        \eta_\rho^\mu - \eta_{\alpha\beta}\eta_\rho^\mu +
+        \eta_\alpha^\mu\eta_{\rho\beta})
+    \right) + [\text{similar}]=\\=
+    \frac{16}{4s^2}\left[
+    \left(p_{3\rho}p_4^\mu - (p_3 p_4)\delta_\rho^\mu + p_3^\mu p_{4\rho}\right)
+    \left(p_2^\rho p_{1\mu} - (p_1 p_2)\delta_\mu^\rho + p_1^\rho p_{2\mu}\right)
+    \right]=\\=[...]=\\=
+    \frac{8}{s^2}\left((p_1p_4)(p_2p_3) + (p_1p_3)(p_2p_4)\right)
+\end{gather*}
+Recalling now the definitions of the Mandelstam variables in the high energy
+regime, this is
+\[
+    \frac{1}{4}\sum_{s}\left|\mathcal{M}_1\right|^2 =
+    2\frac{u^2+t^2}{s^2}
+\]
+
+Similarly
+\[
+    \frac{1}{4}\sum_{s}|\mathcal{M}_2|^2 = \frac{1}{4t^2}
+    \tr(\slashed{p}_3\gamma^\rho\slashed{p}_1\gamma_\mu)
+    \tr(\slashed{p}_2\gamma_\rho\slashed{p}_4\gamma^\mu)
+\]

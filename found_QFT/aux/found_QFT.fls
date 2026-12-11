@@ -491,6 +491,8 @@ INPUT ./lessons/les17_0912.tex
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm7.tfm
+INPUT ./lessons/les18_1012.tex
+INPUT ./lessons/les19_1112.tex
 INPUT ./aux/found_QFT.aux
 INPUT ./aux/found_QFT.out
 INPUT /home/paolo/.texlive/texmf-var/fonts/pk/ljfour/public/bbm/bbm8.600pk
