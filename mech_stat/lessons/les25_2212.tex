@@ -1,0 +1,239 @@
+
+\lesson{22/12}
+\subsection{Onsagor solution}
+This is am exact solution of the $d=2, h=0$ Ising model using the
+$\mathcal{T}$-matrix.
+
+In a square lattice of dimension $M\times M= N$, the $\mathcal{T}$ is a
+$2M\times 2M$ matrix and the partition function is
+\[
+    Z = \tr(\mathcal{T}^M)
+\]
+In the TD limit $m\to\infty$, strange things happen, since the trace's sum becomes
+an integral. This problem is related to spinors in higher dimensions and so to the
+generalization of the $\gamma$ matrices encountered in QFT.
+
+Onsagor showed that
+\begin{gather*}
+    Z = \left(2 \cosh K e^I\right)^N\text{, with}\\
+    I = \int_{0}^{\pi} \frac{\dd\phi}{2\pi}\ln\left(\frac{1+\sqrt{1-\kappa^2\sin^2
+    \phi}}{2}\right),\quad \kappa = \frac{2\sinh(2K)}{1+\sinh^2(2K)}
+\end{gather*}
+The non-analyticity of the $Z$ arises from the branch point of the $\ln$ and the
+critical value is
+\[
+    \kappa_c = 1 \iff \sinh(2K_c) = 1 \iff K_C = \frac{1}{2}\ln(1+\sqrt{2})\approx
+    0.44
+\]
+which is the same as found before.
+
+From $G=-\frac{N}{\beta}\ln Z$, the TD quantities can be derived and written in
+terms of the (elliptic) integral $I$, for example the thermal capacity at fixed
+$N$ has a singularity for $\kappa\to\kappa_c=1$:
+\[
+    C_N\sim kN(-0.49\ln|t|+\text{const}),\;t=\frac{T-T_C}{T}
+\]
+and this behaviour is typical of a second order transition.
+
+To get to the spontaneous magnetization, the effects of the first order in $h$ are
+needed: Yang did it in 1952
+\[
+    M  = -\eval{\left(\pdv[]{G}{h}\right)_{T,N}}_{h=0} = \begin{dcases}
+        N\left(1-\frac{1}{\sinh^4(2\kappa)}\right)^{\flatfrac{1}{8}}&\text{ if }
+        T<T_C\\
+        0&\text{ if } T\geq T_C
+    \end{dcases}
+\]
+The susceptibility, related to the derivative of $M$ with respect to the external
+field, can be computed as well:
+close to $t=0$, i.e. $T=T_C$, the quantities behave like
+\begin{gather*}
+    M\sim 1.22\cdot N(-t)^\frac{1}{8}\\
+    C\sim kN\left(-0.49\ln|t|+\text{const}\right)\\
+    \chi\sim |t|^{-\frac{7}{4}}
+\end{gather*}
+The critical exponents are $\beta=\flatfrac{1}{8}$, $\alpha=0$,
+$\gamma=-\flatfrac{7}{4}$.
+
+In higher dimensions the problem becomes really difficult, to the point that
+two days before this lecture a paper was published for a $d=3$ proposal of
+solution.
+
+\subsection{Mean Field approximation}
+This is an approximation that becomes better at higher dimensions. It considers
+fluctuations of the magnetization at first order only: this is equivalent to
+keeping frozen to the mean value all the spins of the system
+\[
+    S_j = \left\langle S\right\rangle = m = \frac{M}{N}
+\]
+except for one, $S_i$.
+
+There are two possible configurations of $S_i=\pm1$. Since $i$ is fixed, one
+can write
+\[
+    e^{\beta J qmS_i}+\beta hS_i
+\]
+where $q$ is the coordination number of the lattice; the partition function is
+\[
+    Z = \sum_{S_i=\pm1} e^{\beta(Jqm + h)S_i} = \cosh\left(\beta(Jqm+h)\right)
+\]
+There is a consistency condition\footnote{??} that imposes
+\[
+    \left\langle S_i\right\rangle = m 
+\]
+Directly this is
+\[
+    \left\langle S_i\right\rangle =\frac{1}{Z}\sum_{S_i} S_i e^{\beta(Jqm+h)S_i}=
+    \frac{2\sinh(\beta(Jqm+h))}{2\cosh\left(\beta(Jqm+h)\right)} = 
+    \tanh\left(\beta(Jqm+h)\right) = m
+\]
+this is a transcendental equation for $m$, which can be solved numerically
+or graphically, letting $x=\beta Jqm +\beta h$
+\[
+    \frac{x-\beta h}{\beta Jq}=\tanh(x)
+\]
+For $h=0$, i.e. spontaneous magnetization, there is only one solution in $x=0$
+if the slope of the line is
+\[
+    \frac{1}{\beta Jq} >1 \iff \beta J <\frac{1}{1}\iff K<\frac{1}{q}
+\]
+On the other hand, if
+\[
+    \frac{1}{\beta Jq}< 1 \iff K >\frac{1}{q}
+\]
+there are also two non-zero solutions for $x$ and so for $m$, which means
+\textit{there is spontaneous magnetization} and that \textit{there is a phase
+transition at} $K_c = \frac{1}{q}=\frac{1}{2d}$, if the lattice is hyper-cubic.
+
+In $d=1$ this is completely wrong, since there is no phase transition in the exact
+solution of the problem.
+
+In higher dimensions the situation improves
+
+\begin{table}[ht!]
+\centering
+\begin{tabular}{c|c|c}
+    $d$&$K_c^\text{mean}$&$K_c^\text{MC}$\\\hline
+    $1 $ & $\flatfrac{1}{2}$& $\infty$\\
+    $2$ & $\flatfrac{1}{4}$&$0.44$\\
+    $3$ & $\flatfrac{1}{6}$& $0.221$\\
+    $4$ & $\flatfrac{1}{8}$& $0.149$\\
+\end{tabular}
+\end{table}
+where MC stands for Monte Carlo simulations.
+
+For $h>0$ the transcendental equation has a positive solution and an explicit
+$\mathbb{Z}_2$ symmetry breaking.
+
+The consistency condition can also be expressed as
+\[
+    \text{arctanh}(m) = \beta Jq + \beta h = \frac{\beta}{\beta_c}m +\beta h
+\]
+if $\beta\to\beta_c=\flatfrac{1}{Jq}$ and $h<<1$, $m$ becomes small, so the
+expression can be expanded
+\[
+    m+\frac{m^3}{3} +O(m^4) = m+\left(\frac{\beta}{\beta_c}-1\right)m +
+    \underbrace{\beta h}_{\sim\beta_c h} \iff \frac{m^3}{3} =
+    \left(\frac{\beta}{\beta_c}-1\right)m + \frac{h}{Jq}
+\]
+which means
+\[
+    \frac{m^3}{3} = \underbrace{\left(\frac{T_c}{T}-1\right)}_{=\frac{T_c-T}{T}\sim
+    -t=\frac{T_c-T}{T_c}}m + \frac{h}{Jq}\implies \frac{m^3}{3} = (-t)m+
+    \frac{h}{Jq}.
+\]
+Suppose to approach the critical point $t=0$ from the ordered phase keeping
+$h=0$:
+\[
+    m^2\sim 3(-t) \iff m\sim \sqrt{3}(-t)^\frac{1}{2}
+\]
+this means that the critical exponent in the mean field approximation is
+$\beta=\flatfrac{1}{2}$ for all dimensionalities of the problem: again this result
+is absurd for $d=1$ and becomes better for higher dimensions.
+
+[smth about internal energy]: there is a logarithmic singularity at $T_c$.
+
+For $h\neq0<<1$, $m = m_0+\varepsilon$, so
+\begin{gather*}
+    \frac{m^3}{3} = -tm+\frac{h}{Jq}\\
+    \frac{m_0^3}{3} = -tm_0+\frac{h}{Jq}
+\end{gather*}
+which yield
+\[
+    \varepsilon = \frac{h}{2Jq}\frac{1}{-t}
+\]
+Then, the susceptibility is
+\[
+    \chi = \pdv[]{M}{B} = N\mu_B\pdv[]{m}{h} = \frac{N\mu_B}{2Jq}(-t)^{-1}
+\]
+so the critical exponent from the mean field is $\gamma = 1$, while the exact
+value is $\gamma=\flatfrac{7}{4}$.
+
+\section{Ideas: how to compute more observables}
+In QFT one can compute difficult observables by using correlations: in statistical
+mechanics a similar thing can be used
+\subsection{Correlators}
+Consider two spins in the Ising model at a distance $r\in\mathbb{N}$ (in lattice
+spacing units): the cluster decomposition states
+\[
+    \lim\limits_{r\to\infty}\left\langle S_iS_j\right\rangle =
+    \left\langle S_i\right\rangle \left\langle S_j\right\rangle.
+\]
+Defining the \textit{connected correlator} as
+\[
+    G_{ij}:=\left\langle S_iS_j\right\rangle_C = 
+    \left\langle S_iS_j\right\rangle -\left\langle S_i\right\rangle
+    \left\langle S_j\right\rangle 
+\]
+these correlators can be computed by introducing a magnetic field in each site,
+coupled to $S$:
+\[
+    j_m = \beta h_m
+\]
+So the partition function is
+\[
+    Z[j_m] = \sum_{\left\{S_i\right\}}\exp\left[ -\beta H + \sum_{k}^{} j_k S_k
+    \right]
+\]
+and the connected correlator is, as in QFT's path integrals,
+\[
+    \fdv{}{j_m}\ln Z[j] = [...] =
+    \frac{1}{Z[j]} \sum_{\left\{S_i\right\}} S_n e^{-\beta H + \mathbf{j\cdot S}}
+    = \left\langle S_n\right\rangle_j
+\]
+taking another derivative yields
+\[
+    \frac{\delta^2}{\delta j_m\delta j_n} \ln Z[j] = [...] =
+    \left\langle S_nS_m\right\rangle_{j,C} \implies 
+    \eval{\frac{\delta^2}{\delta j_m\delta j_n}\ln Z[j]}_{j=0} = \left\langle
+    S_nS_m\right\rangle_C
+\]
+
+The magnetization is
+\[
+    M = \left\langle \sum_{n}^{} \left\langle S_n\right\rangle \right\rangle
+\]
+if the problem has translational invariance, the $\left\langle S_i\right\rangle $'s
+are all the same
+\[
+    M = N\left\langle S_1\right\rangle = Nm
+\]
+[...smth]and the susceptibility
+\[
+    \chi = \pdv[]{M}{B} = [...] = N\mu_b \beta\sum_{n}^{} \eval{\pdv[]{\left\langle
+    S_1\right\rangle }{j_n}}_{h_n=h} = N\mu_B\beta\sum_{n}^{} G_{1n}
+\]
+which is nonzero if $S_1,S_n$ are correlated; this means that long-range
+correlations are possible: this is a phase transition.
+
+Moreover, the susceptibility $\chi$ is related to the fluctuations of the
+magnetization, since
+\[
+    \chi = \mu_b\beta \sum_{n,k}^{} G_{kn}=
+    \mu_b\beta \sum_{n,k}^{} \left\langle S_kS_n\right\rangle_C = 
+    \mu_B\beta \sum_{k,n} \left\langle S_kS_n\right\rangle -
+    \sum_{k,n}^{} \left\langle S_k\right\rangle \left\langle S_n\right\rangle=
+    \left\langle\left( \sum_{n}^{}S_n\right)^2\right\rangle -
+    \left\langle\left( \sum_{n}^{}S_n\right)\right\rangle^2 = 
+    \left\langle M\right\rangle^2 -\left\langle M^2\right\rangle =\sigma^2_M
+\]

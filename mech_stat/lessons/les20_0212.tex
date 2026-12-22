@@ -149,7 +149,7 @@ For the spin-statistics theorem, $s=0\to g_s=1$.
 
 The grand-canonical potential can be found similarly to the fermionic one:
 \[
-    \bar\omega_B=\frac{1}{\beta}\sum_{n\in\mathbb{Z}^3}\ln\left(1-ze^{
+    \varpi_B=\frac{1}{\beta}\sum_{n\in\mathbb{Z}^3}\ln\left(1-ze^{
     -\beta\varepsilon(n)}\right)\;\text{with}\; \mu<0\to z<1.
 \]
 For the fermionic case, the transition from the sum to an integral was easy,
@@ -160,13 +160,13 @@ is special, since the number of particles in there \textit{diverges} as $\mu\to0
 The sum needs to be split beforehand and the non-ground part has the same
 calculations as the fermionic case, save a sign:
 \[
-    \bar\omega_B = \underbrace{\frac{1}{\beta}\ln(1-z)}_\text{ground state}+
+    \varpi_B = \underbrace{\frac{1}{\beta}\ln(1-z)}_\text{ground state}+
     \frac{V}{V_T}\frac{2}{\sqrt{\pi}}\int_{0}^{\infty} \dd x x^{1/2}\ln\left(1-z
     e^{-x}\right)
 \]
 the integral can be done by parts and, as before, yields
 \[
-    \bar\omega_B = \frac{1}{\beta}\ln(1-z)-\frac{V}{V_T}\frac{1}{\Gamma(5/2)}
+    \varpi_B = \frac{1}{\beta}\ln(1-z)-\frac{V}{V_T}\frac{1}{\Gamma(5/2)}
     \int_{0}^{\infty} \dd x \frac{x^{3/2}}{\frac{e^x}{z}-1} :=\frac{1}{\beta}
     \ln(1-z) + \frac{V}{V_T}g_{5/2}(z)
 \]
@@ -198,12 +198,12 @@ the following properties
 
 As usual, the TD follows from the grand-canonical potential
 \[
-    P = -\frac{\bar\omega_B}{V} = kT\left[-\frac{1}{V}\ln(1-z)+\frac{1}{V_T}
+    P = -\frac{\varpi_B}{V} = kT\left[-\frac{1}{V}\ln(1-z)+\frac{1}{V_T}
     g_{5/2}(z)\right]
 \]
 and
 \[
-    \frac{1}{v} = \frac{-\beta}{V}z\pdv{\bar\omega_B}{z}[? check]=
+    \frac{1}{v} = \frac{-\beta}{V}z\pdv{\varpi_B}{z}[? check]=
     \frac{1}{V}\left[\frac{z}{1-z}+\frac{V}{V_T}g_{3/2}(z)\right]
 \]
 The average number of particles in the ground state, denoted as $N_0$,

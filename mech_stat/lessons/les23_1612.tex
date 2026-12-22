@@ -1,0 +1,227 @@
+
+\lesson{16/12}
+[15 mins]
+
+The pressure is continuous with respect to $y$, but its derivative is not!
+It has discontinuities in $y_i$, but it is continuous between them.
+
+To go back to canonical formalism, the\footnote{which?} relation must be inverted
+\[
+    y(T,V,N)\to\mu(T,V,N)
+\]
+and its analytical expressions will be different in the various regions, which
+coexist at the $y_i$.
+
+With a model called \textit{lattice gas model}, Lee and Yang showed this
+explicitely; this is similar to the \textit{Ising model}.
+\section{Ising model}
+\subsection{Continuous transitions and symmetry breaking}
+Before considering the Ising model, some remarks are in order about second
+order phase transitions.
+
+There are two important concepts: symmetry breaking and the order parameter.
+
+Consider a microscopic Hamiltonian invariant under a symmetry group $G$:
+for all $T>T_C$, the macroscopic state is invariant under the same group, this
+is called the ``symmetric'' or ``disordered'' phase; on the other hand, if
+$T<T_C$ the macroscopic state is invariant under a \textit{strict subgroup} of
+$G$, $G'$, called \textit{stability subgroup}, this is called the ``ordered''
+phase.
+
+The order parameter is an observable $P$ which is \textit{not} invariant under
+$G$: this means that $\left\langle P\right\rangle =0$ in the symmetric phase,
+while it should be that $\left\langle P\right\rangle \neq0$ in the ordered phase;
+this observable is then an indicator of the phase the system is in.
+
+The paradigmatic example of these concepts are \textit{ferro/paramagnetic
+transitions} at the Curie temperature with no external field; the Curie
+temperature is the critical temperature $T_C$ under which the phase is ordered
+and over which the phase is symmetric under $G=SO(3)$ (because the spin of the
+particles are uniformly distributed): the symmetry subgroup $G'$ of the
+ordered phase is $G'=SO(2)$, i.e. rotations about the \textit{magnetization of the
+material}. Moreover, the magnetization is, in this example, the order parameter.
+
+To describe this interacting system and others, a very effective
+model is the Ising model: it is a very simplified model, but it captures a lot
+of the properties of ferromagnetic materials and their phase transitions between
+the ordered and disordered phases.
+
+The power of this model is due to the \textit{universality of continuous
+transitions} regarding the approach to a critical temperature $T_C$.
+Defining the reduced temperature as
+\[
+    t=\frac{T-T_C}{T_C},
+\]
+the TD quantities are polynomials as $|t|\to0$, e.g. for ferromagnetic transitions
+the magnetization $M=|\left\langle M\right\rangle |$ approaches $T_C$ from
+below as $M\propto|t|^\beta$. The magnetic susceptibility $\chi$
+approaches\footnote{from where?} as $\chi\propto|t|^{-\gamma}$.
+
+These exponents
+$\alpha,\beta,\gamma$ are called \textit{critical indices of the transition}
+and \textbf{do not depend on the microscopic Hamiltonian}, but only
+on \textbf{the dimensionality and the symmetry breaking pattern} of the system.
+
+\subsection{The model}
+In ferromagnetic materials, the atoms sit in a lattice and are characterized
+by the interactions between their magnetic momenta (given by their spin).
+
+Suppose a hyper-cubic lattice of dimension $d$ with $N$ points and for all points
+of the lattice suppose there is a dynamical variable $S$ which can take only the
+values $S=\pm1$: the microstate of the system is characterized only by the values
+of $S_i$
+\[
+    \nu_i=\left\{S_i\right\},
+\]
+so the total number of microstates is $2^N$.
+
+Suppose that $S_i$ and $S_j$ interact with one another \textbf{only if they are
+nearest neighbours}, namely if they are connected with a link (the ``lines'' of
+the lattice), denoted as $\left\langle ij\right\rangle$; suppose also the
+interaction with an external field $h$. More precisely, the microscopic
+Hamiltonian is
+\[
+    \mathcal{H} = -J\sum_{\left\langle ij\right\rangle }S_iS_j - h\sum_{i} S_i
+\]
+where $J$ is a coupling constant.
+
+Suppose now $J>0$, called ferromagnetic regime: this implies that the minimal
+energy configuration will prefer aligned $S$'s;
+varying the sign of $h$, the ground state of the system is
+\begin{align*}
+    J>0,\,h>0&\implies S_i = 1\; \forall i\\
+    J>0,\,h<0&\implies S_i = -1\; \forall i\\
+    J>0,\,h=0&\implies S_i = 1 \lor S_i = -1\;\forall i.
+\end{align*}.
+
+The partition function is
+\[
+    Z = \sum_{\nu_i}^{} e^{-\beta \mathcal{H}(\nu_i)}
+\]
+with control variables $N,T,h$, where $h$ is intensive. One can also define
+the ``free energy'' like
+\[
+    Z = e^{-\beta G}.
+\]
+What is the conjugated TD variable to $h$? It is
+\[
+    M = -\eval{\pdv{G}{h}}_{T,N} = \frac{1}{\beta}\eval{\pdv{\ln Z}{h}}_{T,N}
+\]  
+it is easy to show that $M$ is the equivalent of the magnetization, since
+\[
+    M = \frac{1}{\beta}\frac{1}{Z}\pdv{}{h}\sum_{\nu_i}^{}e^{-\beta \mathcal{H}}=
+    [...]=  \frac{1}{Z} \sum_{\nu_i} \left(\sum_{i} S_i \right)
+    e^{-\beta\mathcal{H}(\nu_i)}:= \left\langle \sum_{i}^{} S_i\right\rangle
+\]
+which is the expectation value of the sum of the spins, i.e. the magnetization.
+
+For $h=0$, the Hamiltonian is simply
+\[
+    \mathcal{H} = -J\sum_{\left\langle ij\right\rangle } S_iS_j
+\]
+and it is clear that it is invariant under \textit{parity}
+\[
+    \Pi: S_i \to \tilde{S}_i=-S_i
+\]
+since $\Pi^2=\mathbbm{1}$, the group is
+\[
+    \mathbb{Z}_2 = \left\{\mathbbm{1},\Pi\right\}.
+\]
+The order parameter for this symmetry is $\sum_{i}^{} S_i$, since a nonzero value
+signals $\mathbb{Z}_2$ symmetry breaking, i.e. an ordered phase.
+
+Lee and Yang \textbf{proved} that this breaking is \textbf{not possible}
+for finite $N$: since the measure is invariant, i.e.
+\[
+    \sum_{\left\{S_i\right\}} = \sum_{\left\{\tilde{S}_i\right\}}:=
+    \sum_{\tilde{\nu}_i},
+\]
+$M$ can be written as
+\[
+    M := \frac{1}{Z}\sum_{\nu_i} \sum_{i}^{} S_i e^{-\beta\mathcal{H}}=
+    \frac{1}{Z} \sum_{\tilde{\nu}_i} (-)\sum_{i} \tilde{S}_i
+    e^{-\beta\mathcal{H}} = -M \iff M=0
+\]
+where the invariance under $\mathbb{Z}_2$ of $\mathcal{H}$ is used and the mute
+variable $\tilde {\nu}_i$ is re-denoted as $\nu_i$.
+
+This fact can only change in the TD limit, since the infinite sums can lead to
+non-analytical expressions.
+
+For $h\neq0$, i.e. in an external field, this does not happen, since $\mathcal{H}$
+is no longer invariant.
+
+So, consider now $d=1$ and periodic boundary conditions: the 1-d lattice (a 
+string) becomes a loop, i.e. $S_{N+1} = S_1$ or, equivalently,
+\[
+    \exists\left\langle 1,N \right\rangle.
+\]
+The partition function is
+\[
+    Z = \sum_{\left\{S_i\right\}} \exp\left[ \beta J
+    \sum_{\left\langle ij\right\rangle} S_iS_j + \beta h\sum_{i}^{} S_i \right]
+\]
+since the only links are in the form $\left\langle i,i+1\right\rangle $, the sum
+over them can be simplified (by recalling $S_{N+1}=S_1$): doing so
+and ''symmetrizing`` the external field term yields
+\[
+    Z = \sum_{\left\{S_i\right\}} \exp\left[ \beta J\sum_{i=1}^{N} S_iS_{i+1}
+    +\frac{\beta h}{2}\sum_{i}^{} (S_i+S_{i+1})
+    \right]
+\]
+this expression is clearly factorizable in
+\[
+    Z = \sum_{\left\{S_i\right\}} \prod_{i=1}^{N} \underbrace{
+    \exp\left[ \beta J S_iS_{i+1}+\frac{\beta h}{2}S_i + \frac{\beta h}{2}S_{i+1}
+    \right]}_{:=\mathcal{T}_{S_i,S_{i+1}}} = \sum_{S_1=\pm1}\sum_{S_2}...
+    \sum_{S_N} \mathcal{T}_{S_1,S_2}...\mathcal{T}_{S_N,S_1}
+\]
+$\mathcal{T}$ is a $2\times2$ matrix called the \textit{transfer matrix}, with
+indices $S_i,S_{i+1}$:
+
+[metti la matrice!]
+
+since the indices are summed over in the expression of $Z$ and the matrices
+are all the same, so summing over $S_2$ yields $\mathcal{T}^2$ and so on,
+so
+\[
+    Z = \sum_{S_1} (\mathcal{T}^N)_{S_1,S_1 } := \tr \mathcal{T}^N.
+\]
+Since $\mathcal{T}$ is symmetric, it is diagonalizable
+\[
+    \mathcal{T} = \text{diag}(\lambda_-,\lambda_+) \to \mathcal{T}^N = \text{diag}
+    (\lambda_-^N,\lambda_+^N)
+\]
+the eigenvalues are found to be
+\[
+    \lambda_\pm = e^{\beta J}\left(\cosh\beta h\pm\sqrt{
+    \cosh^2\beta h - 2e^{-2\beta J}\sinh2\beta J}\right),\;\lambda_+>\lambda_-
+\]
+So
+\[
+    Z = \lambda_+^N + \lambda_-^N \underset{N\to\infty}\longrightarrow\lambda_+^N
+\]
+and from this the TD quantities can be computed
+\[
+    G = -\frac{1}{\beta} \ln Z = G(T,h,N)
+\]
+from this, the magnetization can be shown to be (with boring algebra)
+\[
+    M = - \eval{\pdv[]{G}{h}}_{T,N} = \frac{N\sinh\beta h}{\sqrt{\cosh^2...}}
+\]
+and the only ways in which $M=0$ are $h=0$ or $T\to0$: here there is no phase
+transition, not even in the TD limit, and the system is always in the disordered
+phase.
+
+The 1-d case for $h=0$ is simpler, since
+\[
+    \lambda_\pm = e^{\beta J}\pm e^{-\beta J} \implies 
+    Z = (2\cosh\beta J)^N + (2\sinh\beta J)^N \underset{N\to\infty}\longrightarrow
+    (2\cosh \beta J)^N
+\]
+and the free energy is
+\[
+    G = -\frac{N}{\beta} \ln (2\cosh\beta J)
+\]
+which is analytical: \textit{this is the reason why no phase transitions arise in
+this case}.

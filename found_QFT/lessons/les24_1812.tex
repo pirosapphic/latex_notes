@@ -1,0 +1,294 @@
+
+\lesson{18/12}
+Big-ass Lagrangian, with gauge and lepton sectors
+\begin{align*}
+    \mathcal{L} &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a
+    W^{a\mu\nu} + \sum_{i=e,\mu,\tau} \left(i \bar Q^\dagger_{L,i}\bar\sigma^\mu
+    \PD_\mu Q_{L,i} + i l^\dagger_{R,i}\sigma^\mu\PD_\mu l_{R,i}\right) +\\
+    &+\left(\PD_\mu H\right)^\dagger (\PD^\mu H) - V(H) +
+    \sum_{i=e,\mu,\tau} G_i\left(Q_{L,i}^\dagger H l_{R,i} + l^\dagger_{R,i}
+    H^\dagger Q_{L,i}\right)
+\end{align*}
+with
+\[
+    Q_{L,i} = L_i= \begin{pmatrix}
+    \nu_i\\ l_i
+    \end{pmatrix}_L,\; H=\begin{pmatrix}
+    H^+\\H^0
+    \end{pmatrix},\;\left\langle H\right\rangle =\begin{pmatrix}
+    0\\v
+    \end{pmatrix}.
+\]
+\section{Hadronic section of the Standard Model}
+Quarks constitute the rest of the matter and there also exist right handed
+counterparts
+\[
+    Q_L = \begin{pmatrix}
+    u,d
+    \end{pmatrix}_L,\; u_R,\;u_L
+\]
+for the charges of protons and neutrons, the quarks must have the
+known fractional charges. This means that their hypercharge is
+\[
+    Q_u = \frac{2}{3} = \frac{1}{2} + Y \implies Y = \frac{1}{6}
+\]
+since it is a $1/2$ eigenvector of $t^3$. This is consistent with the charge of
+the down quark
+\[
+    Q_d = -\frac{1}{2}+\frac{1}{6} = -\frac{1}{3}.
+\]
+The covariant derivatives can now be written
+\begin{gather*}
+    \PD_\mu Q_L = \left(\pd_\mu + igW_\mu+\frac{ig'}{6}B_\mu\right)Q_L\\
+    \PD_\mu u_R = \left(\pd_\mu + \frac{2i}{3}g'B_\mu\right)u_R\\
+    \PD_\mu d_R = \left(\pd_\mu - \frac{i}{3}g'B_\mu\right)d_R
+\end{gather*}
+since the right handed quarks do not couple with $SU(2)$\footnote{what}.
+
+This yields
+\[
+    \mathcal{L}_\text{quark} = iQ_L^\dagger \bar\sigma^\mu \PD_\mu Q_L +
+    iu_R^\dagger \sigma^\mu \PD_\mu u_R + id_R^\dagger \sigma^\mu\PD_\mu d_R.
+\]
+The currents\footnote{from the coupling terms in $\mathcal{L}$, cfr yesterday}
+can now be computed,
+\[
+    j_-^\mu \to ig\begin{pmatrix}
+        0&\sqrt{2}W_\mu^+\\
+        0&0
+    \end{pmatrix}\begin{pmatrix}
+    u\\d
+    \end{pmatrix}_L = ig\sqrt{2}W_\mu^+\begin{pmatrix}
+    d\\0
+    \end{pmatrix}
+\]
+so in total
+\[
+    j_-^{H,\mu} = -g u_L^\dagger \bar\sigma^\mu d_L
+\]
+this is the current that couples the quarks with the $W$'s.
+
+Similarly
+\[
+    j^\mu_{l,-} = -g\nu_L^+\bar\sigma^\mu l_L
+\]
+and the interaction term is
+\[
+    W_-^\mu\left(j^H_{-,\mu}+j^L_{-,\mu}\right)
+\]
+which is a vertex of the process $\bar\nu + u \to e^++d$; the Feynman vertex
+yields a term
+\[
+    g j_L^\mu\frac{\eta_\mu\nu}{p^2-m_W^2}j_H^\mu
+\]
+since the $W$ bosons are heavy ($m_W\sim 80$GeV), in the low energy limit the
+$p^2$ term at denominator can be discarded and the above expression reduces to
+\[
+    \frac{g}{m^2_W} j_L^\mu j_{H,\mu}
+\]
+which is a vertex of the Fermi theory, with $G_F= \flatfrac{g}{m_W^2}$.
+
+What about the neutral currents? They sit in the diagonal\footnote{of what?} and
+in $B_\mu$
+\begin{gather*}
+    -i\begin{pmatrix}
+        u_L^\dagger\bar\sigma_\mu&d^\dagger_L\bar\sigma^\mu
+    \end{pmatrix}
+    \begin{pmatrix}
+        g/2 W_\mu^3+g'/6B_\mu&0\\
+        0&-g/2W_\mu^3+g'/6 B_\mu
+    \end{pmatrix}\begin{pmatrix}
+    u\\d
+    \end{pmatrix}=\\
+    =-\left[\left(\frac{g}{2}W_\mu^3+\frac{g'}{6}\right)u_L^\dagger\bar\sigma^\mu
+    u_L + \left(-\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\right)
+    d_L^\dagger\bar\sigma^\mu d_L\right]
+\end{gather*}
+by recalling the relations between $W^3,B$ and $Z,A$ this becomes
+\[
+    A_\mu\left[\left(\frac{g}{2}\sin\vartheta_W + \frac{g'}{6}\cos\vartheta_W
+    \right)u_L^\dagger \bar\sigma^\mu u_L +\left(
+    -\frac{g}{2}\sin\vartheta_W+\frac{g'}{6}\cos\vartheta_W\right)d_L^\dagger
+    \bar\sigma^\mu d_L\right]
+\]
+the electric charge of the electron can be read and the expression is
+\[
+    A_\mu \left(\frac{2}{3}eu_L^\dagger \bar\sigma^\mu u_L - \frac{e}{3}
+    d_L^\dagger\bar\sigma^\mu d_L\right)
+\]
+The neutral currents [some comments what the hell is he yapping about],
+they contribute to the elm current, but not to the weak current\footnote{
+completely unsure}. In the neutral current parity is also violated.
+
+The leptonic Lagrangian does not mix the families, while in the hadrons there were
+\textit{strange} processes that were not described by a single quark family.
+By modifying the couplet
+\[
+    \begin{pmatrix}
+    u_L\\d^C_L
+    \end{pmatrix} = \begin{pmatrix}
+    u_L\\ \cos\vartheta_C d_L +\sin\vartheta_C s_L
+    \end{pmatrix}
+\]
+where $s$ is the \textit{strange} quark and $\vartheta_C$ is the Cabibbo angle
+(experimentally measured to be $\sim 13$ degrees). For this couplet, the
+current is
+\[
+    j_-^\mu = -g\cos\vartheta_Cu_L^\dagger\bar\sigma^\mu d_L- g\sin\vartheta_C
+    u_L^\dagger\bar\sigma^\mu s_L
+\]
+and describes processes that violate strangeness, like $u+\bar d \to u +\bar s$.
+
+Writing $d^C$ as a linear combination of physical particles also means strangeness
+violations arise in the neutral currents, yielding processes like
+$d+\bar d \to d + \bar s$, mediated by the $Z$ boson: the problem is that these
+processes were not observed, or are at least heavily suppressed.
+
+The solution is the GIM\footnote{Glashow-Iliopoulos-Maiani} process, which
+involves the invention of another \textit{charming} quark to build another
+quark couplet
+\[
+    \begin{pmatrix}
+    c\\s^C=-\sin\vartheta_C d_L + \cos\vartheta_C s_L
+    \end{pmatrix}_L
+\]
+where the second component is the orthogonal of $d^C$ and the first is
+the \textit{charm} quark. The charged currents contain interactions between
+$c,d$ and $c,s$, while from the neutral one arise $c,c$ and $s^C,s^C$
+interactions: this last interaction contains a term that
+exactly cancels out the strangeness-violating part of the neutral current
+mentioned above, this means that at tree level strangeness conservation is
+guaranteed.
+The charm was then discovered\footnote{and they did not get a Nobel prize!}.
+
+It was later discovered that three quark families exist with their right-handed
+counterparts (RH u,c,t have $Y=2/3$, RH d,c,b have $Y=-1/3$).
+
+\[
+    \mathcal{L}_\text{quark} = \sum_{a} iQ_{L,a}^\dagger \bar\sigma^\mu \PD_\mu
+    Q_{L,a} +
+    iu_{R,a}^\dagger \sigma^\mu \PD_\mu u_{R,a} + id_{R,a}^\dagger
+    \sigma^\mu\PD_\mu d_{R,a}.
+\]
+The masses can be introduced, as for the leptons, with a Yukawa coupling term
+\[
+    \sum_{a,b} \left(G_{a,b}Q^\dagger_{L,a} H d_{R,b} + d_{R,b}^\dagger H^\dagger 
+    Q_{L,a}G^*_{a,b}\right)
+\]
+Since this gives mass only to the lower components of the couplets, it is
+useful to define
+\[
+    \tilde H := i\sigma_2 H^*
+\]
+it transforms like $H$ but its VEV is exchanged.
+
+So the term that gives mass to the higher components of the quark couplets is
+\[
+    \sum_{a,b} \left(\tilde G_{a,b}Q^\dagger_{L,a}\tilde H u_{R,b}
+    +\tilde G_{a,b}^* u^\dagger_{R,b}\tilde H^\dagger Q_{L,a}
+    \right)
+\]
+The quark mass terms are not diagonal, this means that the physical particles are
+different (that is how the $s^C$ was defined, so it is expected).
+
+Let $M_{ab}=vG_{ab}$ and $\tilde M_{ab} = v \tilde G_{ab}$, a linear algebra
+theorem states that a generic complex matrix (like $G$) can be diagonalized
+with a transformation like
+\[
+    V_L^\dagger G V_R = G_d
+\]
+with positive, real eigenvalues.
+
+Namely\footnote{Rivedi un po'}, consider a complex matrix $M$: it can always be written as
+\[
+    M=HV,\; V^\dagger V = \mathbbm{1},\; H=H^\dagger
+\]
+and consider $S,T\in SU(3)$
+\[
+    M_d = S^\dagger MT
+\]
+it needs to be proven that $M_d$ is diagonal:
+$\forall v$
+\[
+    ||M^\dagger v||^2 = v^\dagger MM^\dagger v>0
+\]
+and
+\[
+    S^\dagger (M^\dagger M)S = M_d^2
+\]
+let $V=H^{-1}M$, then
+\[
+    VV^\dagger = H^{-1}MM^\dagger H^{-1} = [...]=\mathbbm{1}
+\]
+Since $H$ is Hermitian, it can be diagonalized
+\[
+    S^\dagger H S = S^\dagger MV^\dagger S := S^\dagger MT \qed
+\]
+
+This means that, in the vacuum,
+\[
+    Q^\dagger_L G d_R  =\underbrace{d^\dagger_L V_L}_{:=d^{'\dagger}_L}
+    \underbrace{V_L^\dagger G V_R}_{:=G_d}
+    \underbrace{V_R^\dagger d_R}_{:=d'_R} =
+    d^{'\dagger}_L \text{diag}(m_d,m_s,m_b)d'_R
+\]
+these are the physical particles! Similarly
+\begin{gather*}
+    u'_R = \tilde V_R^\dagger u_R,\\ u'_L = \tilde V_L^\dagger u_L,\\
+    \tilde G_d = \text{diag}(m_u,m_c,m_t)
+\end{gather*}
+Since the transformations are unitary, this flavour mixing does not touch
+the neutral and elm currents, but the charged currents do change:
+\begin{gather*}
+    u_L^\dagger \bar\sigma^\mu d_L \to u^{'\dagger}_L\tilde V_L^\dagger V_L\bar
+    \sigma^\mu d_L'\\
+    d^\dagger_L \bar\sigma^\mu u_L \to d^{'^\dagger}_L V_L^\dagger\tilde V_L
+    \bar\sigma^\mu u'_L
+\end{gather*}
+The product of the $V$'s has a name, the Cabibbo–Kobayashi–Maskawa matrix:
+\[
+    V_\text{CKM} = \tilde V_L^\dagger V_L \implies V^\dagger_\text{CKM}
+    V_\text{CKM} =... =\mathbbm{1}
+\]
+and is a $SU(3)$ matrix: it can be written in terms of $3$ rotations and
+$6$ phase transformations, so in terms of $3$ Euler angles and $6$ phases;
+$5$ of the $6$ phases can be absorbed in redefinitions of the fields, so
+the CKM matrix depends only on $3$ real angles and $1$ phase.
+\[
+    V_\text{CKM} = R_1\Phi R_2 \Phi^* R_3
+\]
+where $R_i$ are rotations about the $i$'th axis and $\Phi = \text{diag}
+(e^{-i\delta/2}, 1,e^{i\delta/2})$, where $\delta$ is called the
+\textit{CP-violating phase}.
+
+It can be shown that the hadronic part of the weak interaction is CP invariant
+(i.e. charge-parity transformation) if and only if the CKM matrix is
+real, i.e. $\delta=0$.
+
+The glorious (almost complete) Standard Model Lagrangian is
+
+{
+\centering
+\noindent\fbox{%
+    \parbox{.8\textwidth}{%
+    \begin{align*}
+        \mathcal{L} &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a
+        W^{a\mu\nu} + \sum_{i=e,\mu,\tau} \left(i \bar L_i^\dagger\bar\sigma^\mu
+        \PD_\mu L_i + i l^\dagger_{R,i}\sigma^\mu\PD_\mu l_{R,i}\right) +
+        \\&+\left(\PD_\mu H\right)^\dagger (\PD^\mu H) - V(H) +
+        \sum_{i=e,\mu,\tau} G_i\left(L_i^\dagger H l_{R,i} + l^\dagger_{R,i}
+        H^\dagger L_i\right)+
+        \\&+\sum_{a} iQ_{L,a}^\dagger \bar\sigma^\mu \PD_\mu
+        Q_{L,a} +
+        iu_{R,a}^\dagger \sigma^\mu \PD_\mu u_{R,a} + id_{R,a}^\dagger
+        \sigma^\mu\PD_\mu d_{R,a}+
+        \\&+\sum_{a,b} \left(G_{a,b}Q^\dagger_{L,a} H d_{R,b} + d_{R,b}^\dagger
+        H^\dagger Q_{L,a}G^*_{a,b}\right) +
+        \\& +
+        \sum_{a,b} \left(\tilde G_{a,b}Q^\dagger_{L,a}\tilde H u_{R,b}
+        +\tilde G_{a,b}^* u^\dagger_{R,b}\tilde H^\dagger Q_{L,a}
+        \right).
+    \end{align*}
+    }%
+}
+}

@@ -1,11 +1,12 @@
 
 \lesson{11/11}
+
 \textbf{Note} For algebras of Hermitian matrices, the anticommutator
 is anti-hermitian:
 \[
     \left(\left[X_a,X_b\right]\right)^\dagger =[...]=-\left[X_a,X_b\right]
 \]
-\subsection{Compact, simple Lie Groups}
+\section{Compact, simple Lie Groups}
 \textbf{Properties:}
 \begin{itemize}
     \item All finite dimensional representations are \textit{equivalent} to
@@ -16,19 +17,19 @@ is anti-hermitian:
 For each group of this kind there are two important representations:
 \begin{enumerate}
     \item The \textbf{defining representation} (e.g. the matrix definition of
-        $SU(n)$);
+        $su(n)$);
     \item The \textbf{adjoint representation}: given an element of the \textit{
         algebra} of the group $X_a$, its adjoint representation is
         \[
             \left[D^\text{adj}\left(X_a\right)\right]_{bc}= -if_{abc} 
         \]
-        which means this representation has \textit{the same dimension as the
-        Lie Algebra}.
+        which means this representation of the algebra has \textit{the same
+        dimension as the Lie Algebra}.
 \end{enumerate}
 \textbf{Example:} $\mathbf{SU(2)}$\\
 The generators of the algebra are the Pauli matrices, imposing
 \[
-    g=\mathbbm{1}+itA+O(t^2)
+    g=\mathbb{I}+itA+O(t^2)
 \]
 yields
 \[
@@ -58,24 +59,38 @@ adjoint representation of the basis of the algebra is then
 
 How can irreps be characterized?
 
-\subsubsection{Dynkin Index}
-Given a basis $\left\{X_a\right\}$ of the Lie algebra, define
+\subsection{Dynkin Index}
+Consider a $N=\dim\mathfrak{g}$ dimensional representation of a Lie Algebra, with
+generators
+$\left\{X_a\right\}$: define the $N\times N$ matrix
 \[
     M\in\text{mat}(\dim\mathfrak{g}\times \dim\mathfrak{g})\text{ s.t. }M_{ab}=
     \tr(X_aX_b)
 \]
-$M$ is clearly symmetric, so it can be diagonalized
+$M$ is clearly symmetric, so it can be diagonalized; moreover it is possible to
+rescale each generator so that their corresponding eigenvalues are the same
+positive number:
 \[
-    M_{ab} = \lambda_d\delta_{ab}
+    M_{ab} \to M'_{ab} = \lambda_D\delta_{ab},\; \lambda_D>0
 \]
-the number $\lambda_d$ is the Dynkin index [??unclear??]\\
-something with $\otimes\oplus$.
-\subsubsection{Second-order Casimir operator}
-Consider the operator
+the number $\lambda_D$ is the Dynkin index.\\
+
+\textbf{Observation} The Dynkin index is well-behaved under direct sum and product
+of representations:
+\begin{gather*}
+    \lambda_{D_1\oplus D_2} = \lambda_{D_1} + \lambda_{D_2}\\
+    \lambda_{D_1\otimes D_2} = \dim D_1 \lambda_{D_1} + \dim D_2 \lambda_{D_2}
+\end{gather*}
+
+In this diagonalizing basis, the structure constants are completely antisymmetric.
+
+\subsection{Second-order Casimir operator}
+Define the operator
 \[
     \rho^{(2)} = \sum_{a=1}^{\dim\mathfrak{g}}X_aX_b
 \]
-$\forall b,\; \left[\rho,X_b\right]=0$, so the operator is proportional to the
+it can be shown that $\forall b,\; \left[\rho,X_b\right]=0$,
+so, by the corollary of Shur's Lemma, the operator is proportional to the
 identity:
 \[
     \rho^{(2)}=C_2(D)\mathbbm{1} 
@@ -86,34 +101,42 @@ The trace of this operator is simply
 \]
 but also
 \[
-    \Tr\rho ^{(2)} = C_2(D)\dim(D)
+    \Tr\rho ^{(2)} = \Tr(C_2(D)\mathbbm{1}) = C_{2}(D)\dim D
 \]
 so
 \[
     \lambda_D=\frac{\dim(D)C_2(D)}{\dim\mathfrak{g}}
 \]
-more things missing...
-\subsection{Roots and weights}
-Consider a Lie algebra $\mathfrak{g}$ of dimension $N$ and \textit{the set
-of its generators that commute with each other}
+%more things missing...
+\section{Roots and weights}
+The goal of this section is to classify the unitary irreps for
+simple or semi-simple Lie Algebras: the idea is to generalize the process
+that is done in QM for the $\mathfrak{su}(2)$ algebra of spin using the
+$J^\pm$ ladder operators.
+
+Consider a Lie algebra $\mathfrak{g}$ of dimension $N$, a unitary irrep
+$D$ and construct
+\textit{the largest set of real linear combination of generators that commute with
+each other}
 \[
     \left\{H_1,...,H_m\right\}\subset\mathfrak{g}
 \]
-with $1\leq m\leq N$: these generators are called \textit{Cartan generators} and
-$m$ is called the \textit{rank} of the Lie Algebra. These generators can be
+with $1\leq m\leq \dim D = n$: these generators are called \textit{Cartan
+generators} and
+$m$ is called the \textit{rank} of the Lie Algebra/Group. These generators can be
 rescaled so that
 \[
-    \Tr(H_iH_j)=K_D\delta_{ij}
+    \Tr(H_iH_j)=k_D\delta_{ij}
 \]
 where $k_D$ depends only on the representation $D$. Consider now the adjoint
 representation: its dimension is $N$ and its generators are $\left\{X_a\right\}$.
-Associate now to every generator $X_a$ a vector in the space the generators act on
+Associate now to every generator $X_a$ a vector in $\mathfrak{g}$: 
 \[
-    X_a\to\ket{X_a}
+    X_a\to\ket{X_a}\in \mathfrak{g}
 \]
 and construct the scalar product
 \[
-    \bra{X_a}\ket{X_b}:=\Tr(X_a^\dagger X_b).
+    \bra{X_a}\ket{X_b}:=\Tr(X_a^\dagger X_b) = \Tr(X_aX_b).
 \]
 One can choose the vectors $\ket{X_a}$ so that
 \[
@@ -126,26 +149,57 @@ Doing the same for the Cartan generators $H_i$ on the same vector space yields
 \[
     H_a\ket{H_b}=\ket{\left[H_a,H_b\right]}=0
 \]
-Consider the common eigenvector of all $H_i$:
+these $m$ vectors are a piece of the basis for $\mathfrak{g}$, the remaining
+$n-m$ vectors can be chosen from the common eigenvectors of the Cartan generators,
+denoted as $\ket{E_\alpha}$, where $\alpha$ is a real\footnote{Because
+the $H_i$'s are Hermitian} vector defined by
 \[
     H_i\ket{E_{\alpha}}=\alpha_i\ket{E_{\alpha}},\;\alpha \in\mathbb{R}^m 
 \]
-Expressing the eigenvector as a linear combination of $\ket{X_a}$ means to
-express $E_\alpha$ as a linear combination of $X_a$! This means
+Note that $\alpha\neq \mathbf{0}$, since in that case $\ket{E_\alpha} = \ket{H_j}$
+for some $j$.
+%Expressing the eigenvector as a linear combination of $\ket{X_a}$ means to
+%express $E_\alpha$ as a linear combination of $X_a$!
+%i have no idea what this means
+
+By using
+\[
+    H_i\ket{E_\alpha} = \ket{\left[H_i,E_\alpha\right]}
+\]
+and $\alpha_i\ket{E_\alpha} = \ket{\alpha_iE_\alpha}$, one obtains the
+following \textbf{algebraic relation}:
 \[
     \left[H_i,E_{\alpha}\right]=\alpha_iE_\alpha 
 \]
 The eigenvalue equation holds for the adjoint representation, while this second 
-relation \textbf{holds in general}.\\
-The vectors $\ket{E_\alpha}$ are called \textit{roots} of the adjoint
+relation \textbf{holds in general}.
+
+This relation in the $\mathfrak{su}(2)$ example is
+\[
+    [J_3,J^\pm] = \pm J^\pm
+\]
+since the biggest set of anticommuting generators is $\{J^3\}$.
+
+The vectors $\ket{E_\alpha}$ are called \textit{root vectors} of the adjoint
 representation.
 
-Consider now a representation $D$: the eigenvectors of the Cartan generators in
-this rep. can be denoted as
+The Hermiticity of the adjoint representation implies that the $E_\alpha$'s
+are anti-Hermitian, with
 \[
-    \ket{\mu,D}\to H_i^{(D)}\ket{\mu,D}=\mu_i\ket{\mu,D}
+    E_a^\dagger = E_{-\alpha}
 \]
-where $\mu\in\mathbb{R}^m$; consider now the quantity (always in $D$)
+and so are ''subdivided`` into pairs $E_{\pm\alpha}$: these are the generalization
+of $J^\pm$.
+
+Consider now a generic representation $D$: the eigenvectors of the Cartan
+generators in this representation can be denoted as
+\[
+    \ket{\mu,D}\text{ s.t. } H_i^{(D)}\ket{\mu,D}=\mu_i\ket{\mu,D}
+\]
+where $\mu\in\mathbb{R}^m$, with components $\mu_i$, is called the
+\textbf{weight vector for the representation $D$}\footnote{The weight vector
+of the adjoint representation is precisely $\alpha$};
+consider now (omitting the $\phantom{}^{(D)}$) the quantity:
 \[
     H_iE_\alpha\ket{\mu,D} = (H_iE_\alpha-E_\alpha H_i+E_\alpha H_i)\ket{\mu,D}=
     \left[H_i,E_\alpha\right]\ket{\mu,D} + \mu_iE_\alpha\ket{\mu,D}
@@ -159,27 +213,93 @@ eigenvector of $H_i$:
 \[
     E_\alpha \ket{\mu,D} = N_{\alpha ,\mu}\ket{\alpha +\mu,D}
 \]
-What about the quantity
+This relation true $\forall D$, but the value of $N$ depends on $D$.
+
+Consider the quantity
 \[
     H_iE_\alpha \ket{E_{-\alpha }}
 \]
-in the adjoint representation?
+in the adjoint representation:
 \[
     H_iE_\alpha \ket{E_{-\alpha}}=\left[H_i,E_\alpha\right]\ket{E_{-\alpha }}+
-    E_{\alpha }H_i\ket{E_{-\alpha }} =  0
+    E_{\alpha }H_i\ket{E_{-\alpha }} = \alpha_i E_\alpha\ket{E_{-\alpha}} - 
+    \alpha_i E_\alpha\ket{E_{-\alpha}}=0
 \]
-So $E_\alpha \ket{E_{-\alpha}} = \sum_{i=1}^{m} \alpha _iH_i$. [???]
+this is sensible, because this is a particular case of the relation above with
+$D = D^\text{adj}$ and $\mu_i = -\alpha_i$.
 
-In a generic representation $D$,
+This result implies that $E_\alpha\ket{E_{-\alpha}}$ is a linear combination
+of zero-eigenvalue eigenvectors common to all $H_i$'s: these eigenvectors
+are $\ket{H_i}$ themselves:
+\[
+    E_\alpha \ket{E_{-\alpha}} = \sum_{i=1}^{m} \alpha_i\ket{H_i}
+\]
+or, equivalently,
+\[
+    \left[E_\alpha,E_{-\alpha}\right] = \sum_{i=1}^{m} \alpha_i H_i
+\]
+With this result, the values of $N_{\alpha,\mu}$ in a generic representation $D$
+can be obtained: consider
 \[
     \bra{\mu,D}\left[E_\alpha,E_{-\alpha}\right]\ket{\mu,D}=\sum_{i}^{}\alpha_i
     \bra{\mu,D}H_i\ket{\mu,D} = \alpha\cdot \mu
 \]
-{\large\textbf{[...other holes...guarda dal libro, manca un'ora di lezione qui]}
-}\\
-`
-The fundamental result is
+but this quantity is also
 \[
-    \frac{a\cdot\mu}{\alpha^2}=\frac{M}{2}
+    \bra{\mu,D}\left[E_\alpha,E_{-\alpha}\right]\ket{\mu,D} = 
+    \bra{\mu,D}E_\alpha E_{-\alpha}\ket{\mu,D} - \bra{\mu,D}E_{-\alpha}E_\alpha
+    \ket{\mu,D} = |N_{-\alpha,\mu}|^2 - |N_{\alpha,\mu}|^2
 \]
-where $M=q-p\in\mathbb{Z}$ 
+Note that
+\[
+    N_{-\alpha,\mu} = \bra{\mu-\alpha,D}E_{-\alpha}\ket{\mu,D} =
+    \bra{\mu-\alpha,D}E^\dagger_\alpha\ket{\mu,D} =
+    (\bra{\mu,D}E_\alpha\ket{\mu-\alpha,D})^* = N_{\alpha,\mu-\alpha}^*
+\]
+so
+\[
+    |N_{\alpha,\mu-\alpha}|^2 - |N_{\alpha,\mu}|^2 = \alpha\cdot\mu.
+\]
+
+As stated before, applying $E_\alpha$ to a generic vector $\ket{\mu,D}$
+turns it into a new linearly-independent vector, so if $D$ is finite dimensional,
+this process must end, i.e. there exists a maximum number $p\in\mathbb{N}$ so
+that
+\[
+    E_\alpha^p\ket{\mu,D}\propto \ket{\mu+p\alpha,D}\neq \mathbf{0}\text{, but 
+    so that }E_\alpha\ket{\mu+p\alpha,D} = \mathbf{0}.
+\]
+this is equivalent to 
+\[
+    \exists p\in\mathbb{N}\text{ s.t. } N_{\alpha,\mu+p\alpha} = 0
+\]
+A similar line of reasoning implies
+\[
+    E_{-\alpha}^q \ket{\mu,D} \propto \ket{\mu-q\alpha}\neq\mathbf{0} \land
+    E_{-\alpha}\ket{\mu-q\alpha,D} = \mathbf{0} \iff \exists q\in\mathbb{N}
+    \text{ s.t. } N_{-\alpha,\mu-q\alpha} = 0.
+\]
+Consider now the relation between $N_{\alpha,\mu-\alpha}$, $N_{\alpha,\mu}$ and
+$\alpha\cdot \mu$ for $\ket{\mu,D}$ and all possible vectors obtained
+by applying $E_\alpha$ $1,2...p$ times and $E_{-\alpha}$ $1,2...q$ times and
+sum them to obtain
+\[
+    \sum_{k=-q}^{p} |N_{\alpha,\mu+(k-1)\alpha}|^2 - |N_{\alpha,\mu+k\alpha}|^2=
+    \sum_{k=-q}^{p} \alpha\cdot (\mu+k\alpha):
+\]
+the LHS of this equality is a telescopic sum and yields
+\[
+    |N_{\alpha,\mu-(q+1)\alpha}|^2 - |N_{\alpha,\mu+p\alpha}|^2
+\]
+however for the previous reasoning both these addend are null\footnote{
+unclear why the first is...}, so
+\[
+    \sum_{k=-q}^{p} \alpha\cdot (\mu+k\alpha) = \left(\sum_{k=-q}^{p} \alpha\cdot
+    \mu\right) + \alpha\cdot \alpha\sum_{k=-q}^{p} k = \alpha\cdot \mu
+    (q+p+1) + \alpha^2 \frac{(p+q+1)(p-1)}{2} = 0
+\]
+since $p,q\in\mathbb{N}$, $p+q+1\neq0$ and $M:=q-p \in \mathbb{Z}$, the expression
+above can be written as
+\[
+    \frac{\alpha\cdot \mu}{\alpha^2} = \frac{M}{2}
+\]

@@ -64,17 +64,26 @@
     \addcontentsline{toc}{section}{\large \underline{#1}}    
 }
 
+%------------------------------------------------------------------------------
+%Defining the lesson "title", with a on/off switch
+\newif\ifshowlesson
+\showlessontrue     %shows lessons
+%\showlessonfalse   %does not show lessons
+
 \newcounter{Lessoncounter}
 \newcommand\showmycounterL{\addtocounter{Lessoncounter}{1}\themycounter}
 \newcommand{\lesson}[1] 
-{ {          
-    \addtocounter{Lessoncounter}{1}
-    \Large \underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}\newline
-
-} 
-    %\addcontentsline{toc}{section}{\underline{#1}}    
-\addcontentsline{toc}{section}{\underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}}    
+{
+    \ifshowlesson{
+    {          
+        \addtocounter{Lessoncounter}{1}
+        \Large \underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}\newline
+    } 
+    \addcontentsline{toc}{section}{\underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}}
+    }
+    \else\fi
 }
+%------------------------------------------------------------------------------
 \newcommand\pd{\partial}
 \newcommand{\COMMENT}[1]{} %comment block
  

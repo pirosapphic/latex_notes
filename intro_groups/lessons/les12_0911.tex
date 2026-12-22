@@ -18,7 +18,7 @@ E_{6/7/8}$.
 
 \textbf{Def.} A \textit{Lie Algebra} is a vector space $V$ equipped with
 an internal binary operation called \textit{commutator} (or Lie bracket)
-$$\left[...,...\right]: V\times V\to V$$
+$$\left[\cdot,\cdot\right]: V\times V\to V$$
 which satisfies
 \begin{enumerate}
     \item Linearity in the first argument
@@ -111,6 +111,18 @@ this means that doing a push-forward of all vectors tangent to points $g\in G$
 (composing the field $V$) through the translation $L_a$ is the same as evaluating
 the vector field at $a\cdot g$.
 
+\textbf{Note} This condition is very powerful: to know the whole vector field
+$V$, only its value in one point, e.g. $e\in G$, is needed, since for all other
+points it can be simply determined with a push forward. In coordinates
+\[
+    \eval{(L_a)_* X}_{e} := X^\mu(e)\pdv{x^\alpha(ae)}{x^\mu(e)}\eval{
+    \pdv{}{x^\alpha}}_{ae} = \eval{X^\alpha(ae)\pdv{}{x^\alpha}}_{ae}
+\]
+so the coordinates of the field in $ae=a$ are
+\[
+    X^\alpha(a) = X^\mu(e)\pdv{x^\alpha(a)}{x^\mu(e)}
+\]
+
 \textbf{Def.} Given a Lie group $G$, the \textit{Lie algebra of the generators of
 $G$} is \textit{the set of left invariant vector fields, equipped with a
 commutator}. The dimension of this algebra is the same as the manifold's.
@@ -129,29 +141,32 @@ the group set must be a manifold and, since the determinant is a smooth function
 there exist a neighbourhood of a nonnull-determinant matrix in which there are no
 null-determinant matrices.\\
 The corresponding algebra is
-$$gl(n,\mathbb{R}) = \text{mat}(n\times n)$$\\
+$$gl(n,\mathbb{R}) = \text{mat}(n\times n)$$
 
 Consider then $SL(n,\mathbb{R})$, its algebra can be determined by using the curve
 $$c:(a,b)\to SL(n,\mathbb{R})$$
-with $c(0)=\mathbbm{1}=e$: given a small matrix $A\in SL(n,\mathbb{R})$
+with $c(0)=\mathbbm{1}=e$, since the tangent vectors can also be defined using
+curves: given a small matrix $A\in SL(n,\mathbb{R})$
 $$c(t) = c(0)+tA+O(t^2)$$
-so
+so its derivative is
 $$\eval{\dv{c}{t}}_{t=0}=A$$
-Since $\det(c(t))=1,\;\forall t\in(a,b)$,
+and $A$ is a generic element of $T_e(SL(n,\mathbb{R}))$.
+
+Since $c(t)\in SL(n,\mathbb{R})\iff \det(c(t))=1,\;\forall t\in(a,b)$,
 $$1=\det(c(t)) = \det\left(c(0)+tA +O(t^2)\right)\sim \det(\mathbbm{1}+tA)\sim
-1+\tr(A)\iff \tr(A)=0$$
+1+t\tr(A)\iff \tr(A)=0$$
 so the algebra is
-$$sl(n,\mathbb{R})=\left\{\text{traceless }n\times n\text{ matrix}\right\}$$\\
+$$sl(n,\mathbb{R})=\left\{\text{traceless }n\times n\text{ matrix}\right\}$$
 
 Now $SO(n)$:
 $$c(t) = c(0)+tA+O(t^2),\;\text{with }c(0)=\mathbbm{1}$$
-since $SO(n)\subset SL(n,\mathbb{R})$\footnote{verifica}, $\tr(A)=0$ and moreover
+orthogonality is imposed
 $$c(t)c(t)^T = \mathbbm{1}$$
 which implies
 $$(\mathbbm{1}+tA)(\mathbbm{1}+tA)^T=\mathbbm{1}\implies[...]A=-A^T$$
 so the algebra is
-$$so(n) = \left\{A\in\text{mat}(n\times n,\mathbb{R})\text{ s.t. }A=-A^T
-\right\}$$\\
+$$\mathfrak{so}(n) = \left\{A\in\text{mat}(n\times n,\mathbb{R})\text{ s.t. }A=-A^T
+\right\}$$
 
 For $U(n)$ the argument is similar, with $T\to\dagger$, so
 $$u(n)=\left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }A=-A^\dagger
@@ -161,13 +176,13 @@ $$c(t) = \mathbbm{1}+itA$$
 which implies that the generators are \textbf{hermitian} as opposed to 
 anti-hermitian.
 $$u(n)=\left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }A=A^\dagger
-\right\}$$\\
+\right\}$$
 
 For $SU(n)$ physicists write
 $$c(t) = \mathbbm{1} +itA +O(t^2)$$
 then $c(t)c(t)^\dagger = \mathbbm{1}$ implies hermiticity and $\det(c(t))=1$
 implies $\tr(A)=0$, so
-$$su(n) = \left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }\tr(A)=0\land
+$$\mathfrak{su}(n) = \left\{A\in\text{mat}(n\times n,\mathbb{C})\text{ s.t. }\tr(A)=0\land
 A=A^\dagger\right\}$$
 
 \subsection{Exponential map}

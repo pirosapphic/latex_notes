@@ -1,0 +1,242 @@
+
+\lesson{15/12}
+The integral $C_N$ is called \textit{configuration integral} and it can be
+rewritten as (maybe the h term is in the p integral, check)
+\[
+    C_N = \int_{}^{} \dd^{3N}q\prod_{i<j} e^{-\beta U_{ij}}\geq 0.
+\]
+Obviously, the free case $U_{ij}=0$ rebuilds the free partition function.
+
+Defining
+\[
+    f_{ij}:= e^{-\beta U_{ij}} - 1
+\]
+this quantity goes to $0$ when the interactions are switched off: this is useful
+to do perturbative expansions. In terms of this, the configuration integral is
+\[
+    C_N = \int_{}^{} \dd^{3N}q \prod_{i<j}(1+f_{ij})
+\]
+considering $f_{ij}\to0$, i.e. $\beta f_{ij} << 1$, this is
+\[
+    C_N = \int_{}^{} \dd^{3N}q \left(1+\sum_{i<j} f_{ij} + O(f_{ij}^3)\right)
+\]
+the $O(1)$ term simply yields $\int_{}^{} \dd^3 q_i$ and the others yield
+``connected'' as well as ``disconnected'' diagrams, called \textit{clusters}:
+this is very similar to Feynman Diagrams in QFT and, as in there, taking the
+$\ln$, and going into the grand-canonical ensemble, yields the free energy, which
+contains only \textit{connected} diagrams.
+
+So at the first non-trivial order the integral yields
+\[
+    C_N = \int_{}^{} \dd^{3N} 1 + \sum_{i<j} \int_{}^{} \dd^{3N-2}q
+    \int_{}^{} \dd^3q_i\dd^3q_j f_{ij} + O(f^2)
+\]
+[cluster diagram representation, se MB's notes].
+
+The first term is trivially $V^N$, the $\dd^{3N-2}$ integral is independent of
+$i,j$ but must be multiplied by $ N\choose 2$ to account for the combinatorics:
+\[
+    C_N = V^N\left(1+ {N\choose2}\frac{1}{V^2}\int_{}^{} \dd^3q_1\dd^3q_2
+    f_{12}\right)
+\]
+by defining
+\[
+    b_2:=\frac{1}{2VV_T}\int_{}^{} \dd^3q_1\dd^3q_2 f_{12}
+\]
+this is
+\[
+    C_N = V^N\left(1+N(N-1)\frac{V_T}{V}b_2 + O\left((V_T/V)^2\right)\right)
+\]
+so the partition function is
+\[
+    Z_{(N)} = \frac{1}{N!} \left(\frac{V}{V_T}\right)^N \left(1+ N(N-1)\frac{V_T}
+    {V}b_2+...\right).
+\]
+Now it is convenient to switch to grand-canonical quantities
+\[
+    Q = \sum_{N=0}^{\infty} z^N Z_{(N)} = \sum_{N=0}^{\infty} \frac{1}{N!}
+    \left(\frac{zV}{V_T}\right)^N\left(1+N(N-1)\frac{V_T}{V}b_2 +...\right)
+\]
+this can be written as
+\[
+    Q = \exp\left[ \frac{zV}{V_T}(1+b_2z+...)\right]
+\]
+again, for $b_2=0$ this recovers the non-interacting case.
+
+So the potential is
+\[
+    \varpi =-kT\ln(Q) = -kTz\frac{V}{V_T}(1+b_2z+...)
+\]
+from this, the TD can be derived:
+\begin{gather*}
+    P = -\frac{\varpi}{V} = \frac{kT}{V_T}z(1+b_2z+...)\\
+    \left\langle N\right\rangle = -\frac{1}{kT}z\eval{\pdv[]{\varpi}{z}}_{T,V} = 
+    \frac{V}{V_T}\left(z+2b_2z^2+...\right)\\
+    \eta = \frac{\left\langle N\right\rangle }{V}V_T = 
+    z+2b_2z^2+...
+\end{gather*}
+To go back to canonical formalism, it is easy to invert $\eta(z)$:
+\[
+    z(\eta) = \eta - 2b_2\eta^2
+\]
+so
+\begin{gather*}
+    P = \frac{kT}{V_T}(\eta-2b_2\eta^2)(1+b_2\eta+...) = 
+    \frac{kT}{V_T}\eta(1-b_2\eta+...)
+\end{gather*}
+and the equation of state is
+\[
+    PV = kT\frac{V}{V_T}\eta(1-b_2\eta) = kTN\frac{V}{N}\frac{1}{V_T}\eta(
+    1-b_2\eta) = NkT(1-b_2\eta+...)
+\]
+As always, this is the free gas equation of state with a correction.
+
+Higher order expansions are in the form
+\[
+    PV = NkT\sum_{l=1}^{\infty} a_l \eta^{l-1}
+\]
+with $a_l$ determined by clusters of length $\leq l$.
+
+\textbf{Example, Van Der Waals}
+
+The typical intermolecular interaction is repulsive for small $r_{ij}$
+and interacting (with rapid falloff) at bigger $r_{ij}$: a model for this is
+the \textit{Lennard-Jones potential}
+\[
+    U(r)=4\varepsilon \left[\left(\frac{\sigma}{r}\right)^{12}-
+    \left(\frac{\sigma}{r}\right)^6\right]
+\]
+this is a bit complicated to use, so consider the \textit{hard core} approximation
+\[
+    U(r) = \begin{dcases}
+        \infty &r<r_0\\
+        -U_0\left(\frac{r_0}{r}\right)^6 &r>r_0
+    \end{dcases}   
+\]
+with $U_0$ being the energy of the minimum.
+So
+\[
+    b_2 = \frac{1}{2VV_T}\int_{}^{} \dd^3q_1\dd^3q_2 f_{12}(r_{12})
+\]
+consider the CM coordinates
+\[
+   \mathbf{ q_{CM}} = \mathbf{Q} = \frac{1}{2}(\mathbf{q_1+q_2}),\;
+   \mathbf{x = q_1-q_2}
+\]
+which yield
+\[
+    b_2 = \frac{1}{VV_T}\underbrace{\int_{}^{} \dd^3Q}_{=V}
+    \int_{}^{} \dd^3x f(r) = \frac{1}{2V_T}4\pi\int_{0}^{\infty} \dd r r^2 f(r)=
+    \frac{2\pi}{V_T}\int_{0}^{\infty} \dd r r^2\left(e^{-\beta U(r)}-1\right)
+\]
+so the integral has to be split: in $(0,r_0)$, $f\to-1$,
+while the other can be simplified in the TD limit $\beta U_0 <<1$:
+\[
+    b_2 = \frac{2\pi}{V_T} \left[-\int_{0}^{r_0} \dd r r^2 +
+    \int_{r_0}^{\infty} \dd r r^2 \underbrace{\left(1-\exp\left[ \beta U_0
+    \left(\frac{r_0}{r}\right)^6 \right]\right)}_{\sim \beta U_0(r_0/r)^6}\right]
+\]
+this turns out to be
+\[
+    b_2 \sim -\frac{2\pi}{3V_T}r_0^3(1-\beta U_0).
+\]
+So from the expressions before, the equation of state is
+\begin{gather*}
+    PV = NkT\left(1+\frac{2\pi}{3V_T}r_0^3(1-U_0/(kT))\frac{V_T}{v}\right)\\
+    \boxed{PV = NkT\left[1+\frac{2\pi}{3}\frac{r_0^3}{v}\left(1-\frac{U_0}{kT}
+    \right)\right]}
+\end{gather*}
+From this, the Van Deer Waals equation can be derived: dividing by the volume
+yields
+\[
+    P = \frac{kT}{v}\left[1+\frac{2\pi}{3}\frac{r_0^3}{v}-\frac{2\pi}{3}
+    \frac{r_0^3}{v}\frac{U_0}{kT}+...\right]\to
+    P + \frac{2\pi}{3}\frac{r_0^3U_0}{v^2} = \frac{kT}{v}\left(1+\frac{2\pi}{3}
+    \frac{r_0^3}{v}\right)
+\]
+in the small density regime, $r_0^3/v << 1$, so $1+x\sim\frac{1}{1-x}$:
+\[
+    \left(P+\underbrace{\frac{2\pi}{3}r_0^3U_0}_{:=A}\frac{1}{v^2}\right)
+    \left(v-\underbrace{\frac{2\pi}{3}r_0^3}_{:=B}\right)=kT
+    \implies \boxed{\left(p+\frac{A}{v^2}\right)(v-B)=kT}
+\]
+This is exactly the Van Der Waals equation, with $a=A/N^2$ and $b=B/N$:
+the excluded volume $b$ is related to $r_0^3$, which is the volume of the
+hard-core of the molecules, while $a$ is related to the potential $U_0$, as
+in the qualitative explanation given before in this course.
+
+Since this is only a perturbative expansion, unphysical regions are expected
+and are to be treated with Maxwell's construction.
+
+\section{Lee-Yang theory}
+This section is dedicated to the complex topic of describing phase transitions
+from a microscopic point of view: this is a relatively new theory (1940's).
+
+Recall the partition functions for classical interacting systems
+\begin{gather*}
+    Z_{(N)} = \frac{1}{N!}\frac{1}{V_T^N}C_N\\
+    Q = \sum_{N=0}^{\infty} z^N Z_{(N)} = \sum_{N=0}^{\infty} \frac{1}{N!}
+    \underbrace{\left(\frac{z}{V_T}\right)^N}_{:=y^N}C_N
+\end{gather*}
+and suppose
+\begin{itemize}
+    \item The interaction potential has a repulsive core, with excluded volume
+        $\sim r_0^3$;
+    \item As long as $V$ is finite, there is a maximum number of particles
+        $M\sim V/r_0^3$;
+    \item At finite $V$, $Q$ is a polynomial in $y$ with \textit{positive}
+        coefficients.\footnote{from this point, check because there are unclear
+        things}
+\end{itemize}
+So the partition function is
+\[
+    Q = \sum_{N=1}^{M} \frac{y^N}{N!}C_N>1,\; C_N\geq 0 \implies y\pdv{Q}{y}>1
+\]
+Since $Q$ is polynomial in $y$, it can be factorized over $\mathbb{C}$:
+\[
+    Q = \prod_{i=1}^{M}(1-\frac{y}{y_i})
+\]
+with $Q(y_i)=0$ and $y_i\in\mathbb{C}\setminus\mathbb{R^+}$, i.e.
+$Q$ has no zeroes in the physical range.\footnote{?? Consequence or imposition?}
+
+The TD tells that
+\begin{gather*}
+    \varpi = -kT\ln Q\\
+    \frac{p}{kT} = \frac{1}{V}\ln Q\\
+    \frac{1}{v} = \frac{1}{V} y\eval{\pdv{}{y}\ln Q}_{T,V}
+\end{gather*}
+and it can be shown that, at finite volume
+\[
+    \pdv{p}{v} < 0
+\]
+i.e. the stability is always guaranteed.
+
+What happens in the TD limit $V\to\infty$?
+\begin{gather*}
+    \frac{p}{kT} = \lim\limits_{V\to\infty}\frac{1}{V}\ln Q\\
+    \frac{1}{v} = \lim\limits_{V\to\infty} \frac{1}{V}y\eval{\pdv{}{y}\ln Q}_{T,V}
+\end{gather*}
+In general, the limit and derivative \textbf{do not commute}, so in general
+\[
+    \frac{1}{v}\neq y\pdv{}{y}\left(\frac{p}{kT}\right)
+\]
+because there might be singularities arising from the TD limit, so
+\textbf{the stability condition is no longer guaranteed}.
+\subsection{Lee-Yang Theorems}
+\textbf{Theorem 1}\\
+For $y\in\mathbb{R}^+$, the function
+\[
+    \frac{1}{V}\ln Q(T,V,N)
+\]
+has a \textit{monotonous, continuous function of $y$} as the limit $V\to\infty$,
+independently of the shape of the volume.
+
+\textbf{Theorem 2}\\
+$\forall I\subset\mathbb{C}$ so that $I\cap(\mathbb{R}^+\cup \left\{0\right\})\neq
+\emptyset$ but $\nexists y_i\in I$, the TD limit and $\pdv[]{}{y}$ commute.
+Moreover, in the same $I$'s, the functions cited before tend to well-defined,
+analytic functions of $y$.
+
+In the TD limit, $M\to\infty$ and $Q$ has infinite zeroes: while they cannot
+be in the physical $\mathbb{R}^+\cup \left\{0\right\}$ region, they
+could \textit{accumulate around physical points}.

@@ -1,0 +1,258 @@
+
+\lesson{15/12}
+\section{Giving mass to gauge fields}
+
+[U(1) gauge]
+
+\[
+    \pd_\mu\phi\to\PD_\mu\phi = (\pd_\mu +ieA_\mu)\phi
+\]
+\[
+    \mathcal{L} = (\PD_\mu\phi)^\dagger (\PD^\mu\phi) - V(\bar\phi\phi) -
+    \frac{1}{4}F^{\mu\nu}F_{\mu\nu}
+\]
+If $m^2>0$, the VEV is $<\phi> = 0$, else if $m^2<0$, letting $\phi=\frac{1}{
+\sqrt{2}}\rho e^{i\vartheta}$
+\[
+    <\phi> = \sqrt{-\lambda/m^2},\; V(\bar\phi\phi) = \frac{m^2}{2} \rho^2 +
+    \frac{\lambda}{8}\rho^4
+\]
+[this is full of holes, chiedi a rRemi]
+
+$\phi = \frac{1}{\sqrt{2}}(h+v)e^{i\vartheta}$
+\[
+    V = -m^2h^2 + ...
+\]
+so $h$ is a real, massive field with squared mass $=-2m^2$.
+
+The covariant derivative becomes
+\[
+    \PD_\mu\phi = \frac{1}{\sqrt{2}}\left(\pd_\mu h +i\left[(h+v)(\pd_\mu\vartheta
+    +eA_\mu)\right]\right)e^{i\vartheta }
+\]
+
+The Lagrangian becomes
+\[
+    \mathcal{L} =- \frac{1}{4}F^{\mu\nu}F_{\mu\nu}-\frac{1}{2}(-2m^2h^2+O(h^3))+
+    \frac{1}{2}\pd_\mu h\pd^\mu h + \frac{1}{2}(h^2+2hv+v^2)(\pd_\mu\vartheta+e
+    A_\mu)^2
+\]
+The last term mixes the Goldstone boson ($\vartheta$) with the gauge potential:
+since $A_\mu$ is abelian, a gauge transformation
+\[
+    A_\mu \to A_\mu-\frac{1}{e}\pd_\mu\vartheta
+\]
+makes the Lagrangian independent of $\vartheta$
+\[
+    \mathcal{L} = \frac{1}{2}\pd_\mu h\pd^\mu h -\frac{1}{2}(-2m^2h^2+O(h^3))
+    -\frac{1}{4}F^{\mu\nu}F_{\mu\nu} + \frac{1}{2}\left(-\frac{2m^2}{\lambda}
+    \right)e^2 A_\mu A^\mu + \left[\text{interactions}\right]
+\]      
+This describes a \textit{massive real scalar field} $h$ and a \textit{massive
+gauge boson} $A_\mu$ of squared mass $-2m^2e^2/\lambda$: the Goldstone boson
+is \textit{``eaten up''} by the gauge field (that becomes massive).\\This is
+known as the \textbf{Brout-Englert-Higgs mechanism}.
+
+The degrees of freedom were $2+2$ (complex scalar field + massless gauge field)
+and became $1+3$ (scalar + massive gauge field): the massive gauge field has $3$
+because $4$ are the polarizations, $-1$ from the equations of motion and,
+for massive fields, the gauge is fixed to eat up the Goldstone boson, so $3$.
+
+This is \textbf{the only way to give mass to gauge fields that is renormalizable}.
+
+If the gauge boson is massive, its associated interaction potential is
+$\propto e^{-rm_A}\frac{1}{r^2}$, so it is short-ranged.
+
+\subsection{Generalization to many fields: $SU(N)$}
+Consider $N$ complex scalar fields (denoted as always as the vector $\phi$)
+\[
+    \mathcal{L} = \pd_\mu\phi^\dagger \pd^\mu\phi - V(\phi^\dagger \phi)
+\]
+this Lagrangian has a global $U(1)$ symmetry and a global $SU(N)$ symmetry
+\[
+    \phi\to U\phi,\; U = e^{i\omega^a T^a}\in SU(N)
+\]
+The potential is, as before
+\[
+    V(\phi^\dagger\phi) = m^2 \phi^\dagger\phi + \frac{\lambda}{2}(\phi^\dagger
+    \phi)^2
+\]
+for $m^2>0$, the VEV is $\left\langle \phi\right\rangle =0$, whereas for $m^2<0$
+the minimum of the potential is
+\[
+    \phi^\dagger\phi = \frac{-m^2}{\lambda}
+\]
+and the VEV is
+\[
+    \left\langle \phi\right\rangle = \begin{pmatrix}
+    v\\0\\.\\.\\0
+    \end{pmatrix},\; v = \sqrt{-m^2/\lambda} 
+\]
+As said before, this means that there should be $2N-1$ massless real scalar fields
+(the Goldstone bosons). As always, let
+\[
+    \phi = \varphi + \left\langle \phi\right\rangle
+\]
+and
+\[
+    \phi^\dagger\phi = (\varphi_1^\dagger + \left\langle \phi\right\rangle
+    \quad\varphi_i)\begin{pmatrix}
+    \varphi_1 + \left\langle \phi\right\rangle \\ \varphi_i
+    \end{pmatrix},\;\text{with }i = 2,...N
+\]
+So the potential is
+\begin{gather*}
+    V = m^2\left|\varphi_i+\left\langle \phi\right\rangle \right|^2 + \sum_{i}^{} 
+    \varphi_i^\dagger \varphi_i + \frac{\lambda}{2}(\left|\varphi_1 +
+    \left\langle \phi\right\rangle\right|^2 +\varphi_i^\dagger \varphi_i)^2=
+    \\
+    =
+    m^2\varphi_1^\dagger \varphi_1 + 2m^2 \Re\left(\varphi_1\right)
+    \left\langle \phi\right\rangle +m^2\left\langle \phi\right\rangle^2+
+    m^2\varphi^\dagger_i
+    \varphi_i+
+    \frac{\lambda}{2}\left(
+    \varphi_1^\dagger\varphi_1 + 2\Re\left(\varphi_1\right)
+    \left\langle \phi\right\rangle
+    +\left\langle \phi\right\rangle^2 + \varphi_i^\dagger\varphi_i
+    \right)^2
+\end{gather*}
+Now denoting with $I$ the non-mass terms this is
+\[
+    V = m^2\varphi_1^\dagger\varphi_1 +m^2\varphi_i^\dagger\varphi_i
+    +\frac{\lambda}{2}\left(4\left\langle\phi\right\rangle^2\Re(\varphi_1)^2
+    +2\left\langle \phi\right\rangle^2(\varphi_1^\dagger\varphi_1 +
+\varphi_i^\dagger\varphi_i)\right)+I
+\]
+Rearranging yields
+\[
+    V = -2m^2\left(\Re\varphi_1\right)^2 + I
+\]
+So the only massive field remaining is $\Re\varphi_1$, while the other $2N-1$
+are massless, Goldstone bosons.
+
+Which generators preserve the VEV? Consider the transformation
+\[
+    \phi \to U\phi = e^{i\omega^aT^a}\phi:= e^{i\omega}\phi \implies 
+    \delta\phi = i\omega\phi
+\]
+To find which generators  preserve the VEV, consider $\omega$ in block form:
+\[
+    \omega=\begin{pmatrix}
+        a&t\\
+        t^\dagger&\tilde\omega
+    \end{pmatrix},\; a\in\mathbb{R},\;\tilde\omega\in \text{mat}(\mathbb{C},N-1
+    \times N-1) 
+\]
+imposing the invariance of the VEV means
+\[
+    \delta\left\langle \phi\right\rangle  = i\omega\left\langle \phi\right\rangle=
+    i\begin{pmatrix}
+        a&t\\t^\dagger&\tilde\omega
+    \end{pmatrix}
+    \begin{pmatrix}
+    v\\0
+    \end{pmatrix} = i \begin{pmatrix}
+    av\\t^\dagger v
+    \end{pmatrix} = 0 \iff t=0\land a=0
+\]
+this means that the matrix
+\[
+    \omega = \begin{pmatrix}
+        0&0\\0&\tilde\omega
+    \end{pmatrix}\in SU(N) \iff \tilde \omega\in SU(N-1)
+\]
+and the number of these broken generators is
+\[
+    \dim(SU(N))-\dim(SU(N-1)) = N^2-1 -(N-1)^2+1 = 2N-1
+\]
+\textbf{which is the number of Goldstone bosons, as stated in the Goldstone
+theorem}.
+
+What if this symmetry is local?
+\[
+    \mathcal{L} = \left(\PD_\mu \phi\right)^\dagger\left(\PD^\mu \phi\right)
+    -V(\phi^\dagger \phi) - \frac{1}{2}\tr F_{\mu\nu}F^{\mu\nu}
+\]
+where
+\[
+    F_{\mu\nu} = \pd_\mu A_\nu -\pd_\nu A_\mu + ig \left[A_\mu,A_\nu\right],\quad
+    \PD_\mu\phi = (\pd_\mu + ig A^a_\mu T^a)\phi
+\]
+The Lagrangian is invariant under gauge $SU(N)$ symmetry and its VEV, as before,
+is
+\[
+    \left\langle \phi\right\rangle = \begin{pmatrix}
+    v\\\mathbf{0}
+    \end{pmatrix} 
+\]
+A trick to do the computation faster is to compute only the $\propto A_\mu^2$
+terms of the Lagrangian on the VEV: this happens only a part of
+$\PD_\mu\left\langle \phi\right\rangle $:
+\[
+    \PD_\mu\left\langle \phi\right\rangle = ig\begin{pmatrix}
+        a_\mu&B_\mu\\B^\dagger_\mu&A_\mu
+    \end{pmatrix}\begin{pmatrix}
+    v\\0
+    \end{pmatrix} +...= igv\begin{pmatrix}
+    a_\mu \\ B^\dagger_\mu
+    \end{pmatrix}+...
+\]
+where $a^\mu\in\mathbb{R}$ and $A_\mu\in SU(N-1)$, so
+\[
+    (\PD_\mu\left\langle \phi\right\rangle )^\dagger
+    (\PD^\mu\left\langle \phi\right\rangle ) = [...] = g^2v^2(a_\mu a^\mu +
+    B_\mu B^{\dagger,\mu})+...
+\]
+this is clearly a mass term for a real gauge field $a_\mu$ and $N-1$ vector
+complex fields $B_\mu$, with masses
+\[
+    m_a^2 = -2g^2v^2,\; m_B^2 = -g^2v^2;
+\]
+moreover, $2N-1$ massless gauge fields $A_\mu$ become massless, as prescribed
+by Goldstone theorem.
+
+\subsection{Covariant derivative}
+Given a transformation
+\[
+    \phi\to U\phi
+\]
+the derivative transforms like
+\[
+    \pd_\mu\phi \to U\pd_\mu\phi + \pd_\mu U \phi.
+\]
+So gauge fields need to be introduced in order to construct a derivative
+which transforms like
+\[
+    \PD_\mu \phi \to U\PD_\mu \phi
+\]
+as to preserve invariance of kinetic terms of the Lagrangian.
+
+So using the ``fermionic'' definition
+\[
+    \PD_\mu = \pd_\mu + igA_\mu \to \PD(A')U\phi
+\]
+and imposing the definition of covariant derivative yields
+\[
+    \pd_\mu U \phi + U \pd_\mu\phi +ig A'_\mu U\phi = U\PD\phi = 
+    U(\pd_\mu\phi+ig A_\mu\phi) \iff A'_\mu = \frac{i}{g}(\pd_\mu U)U^\dagger +
+    UA_\mu U^\dagger
+\]
+\footnote{unclear why he did it, I still do not understand the $A_\mu^aT^a$}
+
+\section{Non-Abelian charges and representations}
+For the $SU(N)$ group, the fundamental representation is $N$ dimensional, so
+consider a $N$ component field $\phi_i$ which transforms like
+\[
+    \phi_i\to U_i^j \phi_j
+\]
+Another representation is the \textit{adjoint} representation, which has
+dimension $\dim SU(N) = N^2-1$: the fields transform like
+\[
+    \phi_a \to \phi_a T^a :=\phi
+\]
+which is a $N^2-1 \times N^2-1$ matrix and transforms like
+\[
+    \phi \to U \phi U^\dagger 
+\]
+[he talked about charges]

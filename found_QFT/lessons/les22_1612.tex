@@ -1,0 +1,266 @@
+
+\lesson{16/12}
+In the adjoint representation, multiplying the ``vectors'' with the generators
+(which is dimensionally possible) yield matrices of the same dimension of the
+adjoint representation which contain the same information; the adjoint
+representation can be written in terms of the defining one, e.g. the spin triplet
+can be written in terms of the couplets.
+
+By defining
+\[
+    \psi = \psi^aT^a
+\]
+this object transforms like
+\[
+    \psi \to U\psi U^\dagger 
+\]
+if this transformation is local, the usual derivative transforms like
+\[
+    \pd_\mu\psi \to \pd_\mu U \psi U^\dagger + U\pd_\mu\psi U^\dagger +
+    U\psi\pd_\mu U^\dagger 
+\]
+one can consider the covariant derivative
+\[
+    (\pd_\mu+iA_\mu)\psi \to \cancel{\pd_\mu U\psi U^\dagger}
+    + U\pd_\mu\psi U^\dagger  +
+    U\psi\pd_\mu U^\dagger + i(i\pd_\mu U U^\dagger +U A_\mu U^\dagger)U\psi
+    U^\dagger \cancel{- \pd_\mu U \psi U^\dagger}
+\]
+and it does not work again. To cancel the remaining terms the correct covariant
+derivative is
+\[
+    \PD_\mu\psi = (\pd_\mu\psi+iA_\mu\psi - i\psi A_\mu)
+\]
+this works because of the following identity
+\begin{gather*}
+    UU^\dagger =\mathbbm{1} \iff \pd_\mu (UU^\dagger )=0 \iff U^\dagger \pd_\mu U=
+    -\pd_\mu U^\dagger U
+\end{gather*}
+
+So the correct covariant derivative for a field expressed in the adjoint
+representation is
+\[
+    \PD_\mu\psi = \pd_\mu\psi + i \left[A_\mu,\psi\right]
+\]
+
+To use these representations in a Lagrangian, the usual, e.g., Dirac Lagrangian
+\[
+    \mathcal{L} = \bar\psi(i\sPD+m)\psi
+\]
+is a matrix! So it cannot be left like this and a trace needs to be taken
+\[
+    \mathcal{L} = \tr\left(\bar\psi(\sPD + m)\psi\right)
+\]
+which is invariant under gauge $SU(N)$ transformations.
+
+\chapter{Elements of the Standard Model}
+\section{Attempts at Weak theories}
+Electromagnetic theory is fun and all, but as the experiments went on, the
+experiments revealed processes like
+\[
+    \bar\nu + p \to n + e^+
+\]
+and it was shown that these processes \textit{do not} conserve parity, i.e. left
+handed fermions and right handed fermions couple \textbf{differently}.
+
+Fermi tried to solve this with an interaction in the form
+\[
+    \mathcal{L}_\text{Fermi} = \frac{G_F}{\sqrt{2}}\bar\psi_{\bar\nu}\gamma^\mu
+    (1-\gamma_5)\psi_p\bar\psi_e(1-\gamma_5)\psi_n
+\]
+where the $1-\gamma_5$ select only one of the two chiralities and $G_F$ is the
+Fermi constant: its dimension must be $M^{-2}$ and it is a problem.\\
+The cross section is, approximately,
+\[
+    \dd\sigma \propto \frac{1}{s}|\mathcal{M}|^2
+\]
+so for a tree level Fermi process,
+\[
+    \dd\sigma\propto\frac{1}{s}(G_F^2)
+\]
+To equalize dimensions, the amplitude squared must be proportional to the square
+of a Mandelstam variable
+\[
+    \dd\sigma\propto\frac{1}{s}(G_F^2s^2)\propto s
+\]
+so the cross section grows with the energy: this is problematic since it would
+mean instability.
+
+As the gauge theories took way, there were attempts to model this kind of
+interactions, called \textit{weak interactions}, with gauge bosons $W_\mu$:
+since these process is short-ranged, these bosons should be massive; introducing
+mass terms by force in these gauge theories yielded non-renormalizable theories,
+so the chosen way to give mass to the $W_\mu$'s is \textit{spontaneous symmetry
+breaking}.
+
+So at the end of the Seventies physicists had all the ingredients to unify in a
+single theory the electromagnetic and weak interactions.
+
+\section{The electroweak theory}
+There are $4$ gauge boson carriers:
+\[
+    A_\mu,\; W^{(1,2,3)}_\mu
+\]
+since there are $4$, the symmetry group should have dimension $4$, the simplest
+is
+\[
+    U(1)\otimes U(1)\otimes U(1)\otimes U(1)
+\]
+but there were problems, since the weak processes are charged, i.e. the gauge
+boson must hold a charge; the next simplest is
+\[
+    G = U(1)\otimes SU(2)
+\]
+where the $U(1)$ part is related to the abelian boson $B_\mu$ and $SU(2)$ to the
+three weak carriers.
+
+The Lagrangian is
+\[
+    \mathcal{L}_\text{gauge} =
+    -\frac{1}{4}B^{\mu\nu}B_{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu}
+\]
+with
+\[
+    B_{\mu\nu} = \pd_\mu B_\nu -  \pd_\nu B_\mu,\; W^a_{\mu\nu} = \pd_\mu W^a_\nu
+    \pd_\nu W_\mu^a - g \varepsilon^{abc}W_\mu^b W_\nu^c
+\]
+Note that the structure constants of $SU(2)$ are the elements of the Levi-Civita
+tensor.
+
+How can the three weak bosons be given mass? With the Higgs' mechanism!
+To eat up the three degrees of freedom which would arise from massive gauge
+fields, $3$ scalar fields need to be introduced, as well as another neutral
+scalar field, \textbf{the Higgs field}. These scalar fields must not be
+invariant under $SU(2)$.
+
+So consider a complex scalar field $H$ in the fundamental representation of
+$SU(2)$:
+\[
+    H = \begin{pmatrix}
+    H^+\\H_0
+    \end{pmatrix} \to U H,\; U\in SU(2)
+\]
+From experiments, two of the three weak carriers must have electric charge, so
+they must be coupled to the ELM field and in the above Lagrangian they are not:
+this is why the $U(1)$ field was called $B$ and not $A$.
+
+Consider the $SU(2)$ algebra:
+\begin{gather*}
+    t^i = \frac{\sigma^i}{2},\; t^\pm = t^1\pm it^2\\
+    \left[t^3,t^\pm\right] = \pm t^\pm,\; \left[t^+,t^-\right] = 2t^3,\;
+    \left[t^i,t^j\right] = \frac{i}{2}\varepsilon^{ijk}t^k
+\end{gather*}
+The correspondence is $t^i\to W^i_\mu$: the conserved charge operator
+associated to this whole group is
+\[
+    Q = t^3 +Y
+\]
+where $Y$ is the \textit{$U(1)$
+hypercharge} and it is so that
+\[
+    U = e^{iY\alpha},\, U\in U(1)
+\]
+Since $H$ transforms in the fundamental representation, the covariant derivative
+of $H$ is
+\[
+    \PD_\mu H = (\pd_\mu +igW_\mu -ig'YB_\mu)H
+\]
+So the kinetic Lagrangian for the gauge fields is
+\[
+    \mathcal{L}_\text{gauge}=
+    -\frac{1}{4}B^{\mu\nu}B_{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu}+
+    (\PD_\mu H)^\dagger (\PD^\mu H)
+\]
+Now, which potential should be introduced? As seen before
+\[
+    V(H) = \frac{\lambda}{4}(H^\dagger H-v)^2
+\]
+So
+\[
+    \mathcal{L}_\text{gauge}=
+    -\frac{1}{4}B^{\mu\nu}B_{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu}+
+    (\PD_\mu H)^\dagger (\PD^\mu H) - V(H)
+\]
+At this point, the vacuum needs to be computed and it is $H$ so that
+\[
+    H^\dagger H=v^2
+\]
+For historical reasons, the VEV of $H$ is chosen do be
+\[
+    \left\langle H\right\rangle =\begin{pmatrix}
+    0\\v
+    \end{pmatrix}   
+\]
+Since the vacuum must be neutral\footnote{why?} the second term of $H$ is the
+neutral part. The charge operator on $H$ yields
+\[
+    Q H  = 0 \iff t^3H+ Y
+     H =0 \iff Y = \frac{1}{2}
+\]
+so the coupling $Y=1/2$.
+
+Now expand the Lagrangian around $h=0$, so that
+\[
+    H= h+\left\langle H\right\rangle 
+\]
+As seen before, to compute the masses it is enough to compute the kinetic part
+on the VEV
+\[
+    \PD_\mu\left\langle H\right\rangle = i(gW_\mu + \flatfrac{g'}{2}B_\mu
+    \mathbbm{1})\begin{pmatrix}
+    0\\v
+    \end{pmatrix}
+\]
+since $W$ is in the adjoint representation,
+\[
+    W_\mu = W^a_\mu t^a = \begin{pmatrix}
+        W^3_\mu&W_\mu^1-iW_\mu^2\\
+        W^1_\mu+iW^2_\mu&-W_\mu^3
+    \end{pmatrix}=\frac{1}{2}\begin{pmatrix}
+        W_\mu^3&\sqrt{2}W^+_\mu\\
+        \sqrt{2}W^-_\mu&-W_\mu^3
+    \end{pmatrix}
+\]
+with the usual $t^\pm$ definition. So
+\[
+    \PD_\mu\left\langle H\right\rangle =\frac{i}{2}
+    \begin{pmatrix}
+        W_\mu^3+g'B_\mu&\sqrt{2}W^+_\mu\\
+        \sqrt{2}W^-_\mu&-W_\mu^3+g'B_\mu
+    \end{pmatrix}
+    \begin{pmatrix}
+    0\\v
+    \end{pmatrix}=\frac{i}{2}v
+    \begin{pmatrix}
+    \sqrt{2}g W_\mu^+\\-gW_\mu^3+g'B_\mu
+    \end{pmatrix}
+\]
+and the kinetic term is simply
+\[
+    (\PD_\mu\left\langle H\right\rangle )^\dagger
+    (\PD^\mu\left\langle H\right\rangle ) =
+    \frac{v^2}{4}(2g^2 W_\mu^+ W^{-,\mu} + (g W_\mu^3-g'B_\mu)^2)
+\]
+So there is a complex gauge field $W^+$ and its conjugate $W^-$ with masses
+\[
+    m^2_W = \frac{v^2 g^2}{2}
+\]
+to find the mass of the $Z$, a trick is needed: 
+\[
+    gW_\mu^3 - g'B_\mu = \sqrt{g^2+(g')^2}\left(\cos\vartheta_W W_\mu^3 - \sin
+    \vartheta_W B_\mu\right),\; \cos\vartheta_W = \frac{g}{\sqrt{g^2+(g')^2}},\;
+    \sin\vartheta_W = \frac{g'}{\sqrt{g^2+(g')^2}}
+\]
+So from this the mass
+\[
+    m_Z^2 = \frac{v^2}{2}(g^2+(g')^2)
+\]
+of the field
+\[
+    Z^\mu:=\left(\cos\vartheta_W W_\mu^3 - \sin\vartheta_W B_\mu\right).
+\]
+The fourth field is the orthogonal to $Z^\mu$
+\[
+    A_\mu:=\sin\vartheta_W W_\mu^3 + \cos\vartheta_WB_\mu
+\]
+and it is massless: it will be shown that this is the ELM field.

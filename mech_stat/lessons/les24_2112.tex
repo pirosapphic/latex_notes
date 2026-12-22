@@ -1,0 +1,190 @@
+
+\lesson{21/12}
+\subsection{High-T expansion}
+The 1D case is boring, since there are no phase transitions.
+
+To solve the higher dimensional cases a technique called \textit{H-T expansion}
+can be used: it will turn out to be exact for 1D.
+
+Consider the case without the external field, $h=0$.
+
+Consider a graph $G$ with $N$ nodes (weight $S_{ij}=\pm1$) and $L$ links,
+denoted as $\left\langle ij\right\rangle $. There are $q$ links entering
+each node and the following equation holds
+\[
+    L=\frac{Nq}{2}.
+\]
+To every link $\left\langle ij\right\rangle $ corresponds a factor of
+\[
+    \exp\left[ \beta JS_iS_j \right] := \exp\left[ KS_iS_J \right]
+\]
+in the partition function. The adimensional quantity $K = \beta J = \frac{J}{kT}$
+is $<<1$ in the HT limit and $>>1$ in the LT limit.
+
+
+Since $S_i=\pm1$, this factor can be written as
+\[
+    \exp\left[ KS_iS_J \right] = \cosh K + S_iS_j\sinh K =\cosh K(1+S_iS_j\tanh K)
+\]
+and, since $\tanh$ is monotonously increasing, the limit $K<<1$ is the same
+as the limit $\tanh K:= v<<1$.
+
+The partition function is then
+\[
+    Z = \sum_{\left\{S_i\right\}}\exp\left[ K\sum_{\left\langle ij\right\rangle }
+    S_iS_j\right] = [...] = \sum_{\left\{S_i\right\}}\prod_{\left\langle ij\right
+    \rangle } \cosh K (1+S_iS_j v)
+\]
+factoring out the $\cosh$ yields
+\[
+    Z = \cosh^L(K) \sum_{\left\{S_i\right\}} \prod_{\left\langle ij\right\rangle}
+    (1+S_iS_j v)
+\]
+The HT expansion consists in expanding this expression for small $v$: the product
+contains $L$ factors, which become $2^L$ summed terms inside the summation;
+graphically\footnote{In the lecture notes there is an explicit example for
+$N=3$, $L=3$.},
+each of these $2^L$ terms corresponds to a graph in which the
+$S_iS_jv$ terms correspond to points linked with full lines and $1$ terms
+correspond to points linked with dotted lines.
+
+To sum over the possible microstates of the spin, consider the fact that, if
+a point has $n$ full lines connected
+\[
+    \sum_{S_i=\pm1} (S_i)^n = \begin{dcases}
+        2&\text{if $n$ is even}\\
+        0&\text{if $n$ is odd}
+    \end{dcases} 
+\]
+so only the diagram with even $n$ contribute.
+
+With some thought, it is clear that the \textit{only diagrams that contribute
+are those composed of closed polygons or their ``intersections''}: if the polygon
+is comprised of $l$ links, the graph contributes with a factor
+\[
+    2^N v^l,
+\]
+since points with only empty links contribute with a factor of $2$ as well.
+
+So
+\[
+    Z  =2^N\cosh^L(K) =\sum_{l=0}^{l_\text{max}} g_l v^l
+\]
+where $l_\text{max}$ is the maximum number of links that can compose a polygon
+and $g_l$ is the degeneracy of the polygons of length $l$.
+
+\textbf{Example} A 1D closed chain ($N=L$) has only $2$ possible values of $l$,
+$l=0$ for all empty links or $l=N$ for all full links, both with $g_l=1$:
+\[
+     Z = 2^N\cosh^L(K)(1+v^N) = 2^N(\cosh^N K + \sinh^N K)
+\]
+which is \textbf{the same result found using the $\mathcal{T}$-matrix}.
+
+\textbf{Example} The 2D square lattice ($q=4,\,N=N$) admits
+\begin{itemize}
+    \item $1$ $l=0$ polygon (as all cases);
+    \item No $l=1,2,3$ polygons;
+    \item $g_4=N$ 4-sided polygons;
+    \item No $l=5$ polygons;
+    \item $g_6=2N$ rectangles.
+\end{itemize}
+Since $ L = Nq/2 = 2N$ the partition function is
+\[
+    Z = 2^N\cosh^{2N}(K)\left(1+Nv^4+2nv^6+ O(v^8)\right).
+\]
+This expansion is akin to another expansion not covered in the course, used in
+a model equivalent to Ising's one.
+
+\subsection{Low-T expansion}
+As always, $h=0$ and
+\[
+    Z = \sum_{\left\{S_i\right\}} \exp\left[K\sum_{\left\langle ij\right\rangle}
+    S_iS_j\right] = \sum_{\left\{S_i\right\}}
+    \prod_{\left\langle ij\right\rangle} e^{KS_iS_j}
+\]
+For each microstate $\left\{S_i\right\}$, let $n$ be the number of links in which
+$S_iS_j=-1$ (antiparallel links) and $L-n$ the number of parallel links, so
+\[
+    Z = \sum_{\left\langle S_i\right\rangle} e^{K(L-n)}e^{-Kn} =
+    \sum_{\left\langle S_i\right\rangle} e^{KL} e^{-2Kn} = e^{KL}
+    \sum_{\left\{S_i\right\}} (e^{-2K})^n
+\]
+So the partition function depends only on $n$.
+
+Let $\tilde g_n$ be the \textit{number of microstates with $n$ antiparallel
+links}, adding a factor of $2$ for degeneracy and denoting $\tilde v = e^{-2K}$,
+the partition function becomes
+\[
+    Z = 2e^{KL}\sum_{n=0}^{} \tilde g_n \tilde v^n.
+\]
+This is a low temperature expansion, since $\tilde v<<1 \iff K>>1$.
+
+\textbf{Note} There are $2$ different conventions, the one used here fixes
+$\tilde g_0 = 1$, since the degeneracy is factored out.
+
+The $n>0$ cases can be constructed from the ``vacuum'' of $n=0$ by switching
+some spins: e.g. in the $2D$ square lattice, switching $1$ spin creates $4$
+antiparallel links, so
+\[
+    \tilde g_1 = \tilde g_2 = \tilde g_3 = 0,\, \tilde g_4 = N
+\]
+Flipping another spin adjacent to the first creates $6$ antiparallel links, with
+$\tilde g_6 = 2N$.
+
+It may seem that $g_n=\tilde g_n$: for all
+``islands'' of flipped spins, the antiparallel links cross the polygon enclosing
+the ``island''; this polygon lives on the \textit{dual lattice}\footnote{
+the lattice constructed by vertices associated to each lattice ``cell''. It
+does not have the same shape in general.} and has as many sides as there are
+antiparallel links: the degeneracy $\tilde g_l$ so is related to the degeneracy
+of these polygons $g_l$, and for the square lattice (which has the same form
+as its dual), indeed $g_l=\tilde g_l$.\\
+
+So for the 2D square lattice, the HT and LT expansion have the exact same
+coefficients
+\begin{gather*}
+    Z(K) = 2^N\cosh^{2N}(K)\sum_{l} g_l v^l,\; v=\tanh K\\
+    Z(\tilde K) = 2 e^{2\tilde K N}\sum_{l}^{}g_l \tilde v^l,\;
+    \tilde v = e^{-2\tilde K}
+\end{gather*} 
+Consider the value of $K,\tilde K$ that equate the series:
+\[
+    \tilde v = v \iff e^{-2\tilde K} =\tanh K \iff [...]
+    \sinh (2\tilde K) = \frac{1}{\sinh(2K)}
+\]
+This equation relates a weak coupling (HT limit, $2K<<1$) to a strong one
+(LT limit, $2\tilde K >>1$), which is remarkable and is called \textit{
+coupling duality}.
+
+So if the equation is satisfied,
+\[
+    \sum_{l}^{} g_l v^l = \sum_{l}^{} \tilde g_l \tilde v^l
+\]
+and a relation between the partition functions can be found:
+\[
+    Z(K) = \left(2\cosh K e^{-2\tilde K}\right)^2\frac{1}{2}Z(\tilde K)\iff 
+    \boxed{Z(K) = \sinh^N(2K)\frac{1}{2}Z(\tilde K)}
+\]
+this is called the Krammers-Wenier relation.
+
+The grand canonical free energy is
+\[
+    G(K)=-\frac{1}{\beta}\left(\ln Z(\tilde K)+ N\ln(\sinh(2K))-\ln2\right)\iff 
+    \boxed{G(K) = G(\tilde K)-\frac{N}{\beta}\ln(\sinh(2K)) - \frac{\ln2}{\beta}.}
+\]
+Since the extra factors are analytical, the \textit{irregular points of $G(K)$
+are the in one-to-one relation to those of $G(\tilde K)$}: phase
+transitions are related to these non-analyticity; some reasoning on this
+implies that the phase transition must happen at a single critical value of $K$,
+i.e.
+\[
+    K_c = \tilde K_c
+\]
+then, from the coupling duality equation, this means that
+\[
+    \sinh(2K_c) = 1 \iff e^{4K_c} -2e^{2K_c} -1 =0 \iff 
+    e^{2K_c} = -1+\sqrt{2} \iff \boxed{K_c = \frac{1}{2}\ln(1+\sqrt{2})}\approx
+    0.44
+\]
+This is a remarkable result: from two perturbative expansions the exact position
+of the transition was derived.

@@ -1,0 +1,223 @@
+\chapter{Theories of multiple fields}
+\lesson{14/12}
+\section{The mass of physical fields}
+Consider a scalar theory with Lagrangian
+\[
+    \mathcal{L} = \sum_{i=1}^{N} \frac{1}{2}\pd_\mu\phi^i\pd^\mu\phi^i - V(\phi^i)
+\]
+where the mass terms are included in the potentials.
+
+What are the particles of these theories? \textbf{The excitations of these fields
+around the vacuum}. What are their masses?
+
+The first goal is to find the vacuum, i.e. the state of minimal energy, which
+should be \textit{Poincaré invariant}.
+
+To do this, consider the Hamiltonian density
+\[
+    \mathcal{H} = \sum_{i=1}^{N} \frac{1}{2}\pi^i\pi^i + \frac{1}{2}\gradient
+    \phi^i\cdot \gradient\phi^i + V(\phi^i)
+\]
+to find the minimal energy configuration, the $\pi^i\pi^i$ term must vanish
+(so the vacuum should be constant with respect to time) and
+the rest of $\mathcal{H}$ is to be minimized \textit{under the constraint of
+Poincaré invariance}: to ensure this, the $\gradient \phi^i$ term must vanish,
+since it would be a preferential direction of the state (and this breaks
+Poincaré invariance) so one must find the \textit{constant values of $\phi^i$
+which minimize the potential}
+\[
+    \pdv{V}{\phi^i} = 0
+\]
+these constants are denoted as $\phi^{(0)}$ and are also called \textit{Vacuum
+Expectation Values of the fields} (VEVs), since they are
+\[
+    \phi_i^{(0)} = \bra{\Omega}\phi_i\ket{\Omega}.
+\]
+
+The Lagrangian is now to be expanded around this minimal configuration: this is
+equivalent to expanding the Lagrangian written in terms of
+\[
+    \varphi_i:=\phi_i-\phi_i^{(0)}
+\]
+around $\varphi(x) = 0$; \textbf{these are the quantum fields whose excitations
+are the particles.}
+
+Namely, the potential takes the form
+\[
+    V(\phi_i)= V(\phi^{(0)}_i) + \sum_{i=1}^{N} \eval{\pdv[]{V}{\phi_i}}_{
+    \phi_i^{(0)}}(\phi_i-\phi_i^{(0)}) + \frac{1}{2!}\sum_{ij}^{}
+    \eval{\pdv{V}{\phi_i}{\phi_j}}_{\phi_{i,j}^{(0)}}(\phi_1-\phi_1^{(0)})^2...
+    (\phi_N-\phi_N^{(0)})^2 + \frac{1}{3!}...
+\]
+So the Lagrangian takes the form
+\[
+    \mathcal{L} = \sum_{i=1}^{N} \frac{1}{2}\pd_\mu\varphi_i\pd^\mu\varphi_i
+    -\sum_{ij}^{} \eval{\pdv{V}{\phi_i}{\phi_j}}_{\phi_{i,j}^{(0)}}
+    \varphi_i\varphi_j +...
+\]
+The masses of the fields are the \textbf{eigenvalues of the Hessian of the
+potential}, and the fields associated to these masses are the \textbf{eigenfunctions
+of the Hessian}.
+
+For this reason, this Hessian is called the \textbf{mass matrix}
+\[
+    M^2_{ij}:=\eval{\pdv{V}{\phi_i}{\phi_j}}_{\phi_{i,j}^{(0)}}
+\]
+
+\textbf{Example 1: $\phi^4$}
+
+Given
+\[
+    \mathcal{L} = \frac{1}{2}\pd_\mu\phi\pd^\mu\phi\underbrace{-\frac{m^2}{2}
+    \phi^2 -\frac{\lambda}{4!}\phi^4}_{=V}
+\]
+the first derivative of the potential term is
+\[
+    V' = m^2\phi^2 + \frac{\lambda}{6}\phi^3 = 0 \iff \phi = 0 \lor \phi = 
+    \pm\sqrt{-\frac{6m^2}{\lambda}}
+\]
+the second and third solutions are purely imaginary and $\phi$ is real, so the
+vacuum is $\phi=0$ and the theory is solved exactly as it was, naively, done
+before, since the expansion of the Lagrangian around $\phi=0$ is exactly the
+starting one.
+
+This holds for $m^2>0$, what if it was negative? All three solutions would be
+admissible and there would be $3$ stationary states of the system, so the second
+derivative needs to be computed to find which of these are minima:
+\[
+    V'' = m^2 + \frac{\lambda}{2}\phi^2
+\]
+so the $\phi=0$ solution is a maximum (since $V(0)<0$) and the other two are
+\[
+    V''\left(\pm\sqrt{\frac{-6m^2}{\lambda}}\right) = -2m^2 > 0
+\]
+so they are minima.
+
+The new variable is $\varphi = \phi-\sqrt{\frac{-6m^2}{\lambda}}:=\phi-v$ and the
+potential becomes
+\[
+    V = \frac{m^2}{2}(\varphi+v)^2 + \frac{\lambda}{4!}(\varphi+v)^4 = 
+    \cancel{\frac{m^2}{2}v^2} + m^2v\varphi + \frac{m^2}{2}\varphi^2 +\frac{\lambda}
+    {4!}(\varphi^4 + 4\varphi^3v + 6 \varphi^2v^2 + 4\varphi v^3 + \cancel{v^4})
+\]
+discarding constant terms and after some algebra this is
+\[
+    V = \frac{1}{2}(-2m^2)\varphi^2 + \frac{\lambda v}{6}\varphi^3 +
+    \frac{\lambda}{4!}\varphi^4
+\]
+so if $m^2<0$, this Lagrangian hides a positive mass term $-2m^2$ and another kind
+of interaction $\propto\varphi^3$
+
+\textbf{Example 2: $\phi^4$ and Yukawa}
+
+Given
+\[
+    \mathcal{L} = \frac{1}{2}\pd_\mu\phi\pd^\mu\phi + \bar\psi(i\spd - M)\psi
+    \underbrace{-\frac{m^2}{2}
+    \phi^2 -\frac{\lambda}{4!}\phi^4-g\phi\bar\psi\psi}_{=V}
+\]
+There is a small problem: the vacuum \textbf{cannot include spin-$\frac{1}{2}$
+terms}, because it would break Poincaré symmetry, so the VEV of spinorial fields
+is \textit{imposed to be 0}.
+
+So the previous reasoning can be imported to this Lagrangian: the $m^2<0$ case
+applied to the Yukawa interaction term yields
+\[
+    -g(\varphi + v)\bar\psi\psi \implies \mathcal{L} = [\text{as before}]
+    + \bar\psi(i\spd -(M+gv))\psi - g\varphi\bar\psi\psi
+\]
+so the \textbf{mass of the fermion depends on the interactions it is subject to}:
+this is the foundation of the \textbf{Higgs mechanism.}
+
+
+Consider now a very generic Lagrangian
+\[
+    \mathcal{L} = \frac{1}{2}\sum_{i,j}^{N}h_{ij}\pd_\mu\phi^i\pd^\mu\phi^j
+    + \sum_{a,b}^{M}\bar\psi_a(i\spd - M_{ab})\psi_b + \sum_{a,b,i} g_{iab}
+    \phi^i\bar\psi_a\psi_b + ... - V(\phi)
+\]
+the vacuum will include only $\phi_i$'s and is denoted as $\phi_i^{0}=v_i$:
+denoting $\varphi_i = \phi_i-v_i$ the Lagrangian becomes
+\[
+    \mathcal{L}=\frac{1}{2}\sum_{ij}^{N} h_{ij}\pd_\mu\varphi^i\pd^\mu\varphi^j +
+    \sum_{a,b}^{M} \bar\psi_a(i\spd-M_{ab})\psi_b + \sum_{a,b,i}^{} g_{iab}
+    (\varphi_i+v_i)\bar\psi_a\psi_b + ... - \sum_{ij}^{N} \varphi_i
+    \eval{\pdv{V}{\varphi_i\varphi_j}}_{v}\varphi_j
+\]
+now the terms $\propto\varphi_j\varphi_i$ must be diagonalized and, in general
+also the ones $\propto \bar\psi_a(...)\psi_b$ (not in this case):
+\[
+    \det(\lambda h_{ij} - V''_{ij}) = 0.
+\]
+\section{Goldstone Theorem}
+[This section needs to be reorganized a bit]
+
+Consider now a complex scalar field $\phi$ with Lagrangian
+\[
+    \mathcal{L}= \pd_\mu\bar\phi\pd^\mu\phi - m^2\bar\phi\phi + \frac{\lambda}{2}
+    (\bar\phi\phi)+...
+\]
+this Lagrangian is invariant under global $U(1)$ symmetry, but the vacuum is
+\textbf{not guaranteed to be symmetric}:
+\[
+    \begin{dcases*}
+        \delta\phi^{(0)} = 0 &\to\text{ the symmetry is realized á la Wigner}\\
+        \delta\phi^{(0)} \neq 0 &\to\text{ the symmetry is realized á la
+        Nembu-Goldstone}
+    \end{dcases*}
+\]
+Consider a generic Lagrangian in the form
+\[
+    \mathcal{L} = \frac{1}{2}\pd_\mu\phi^T\pd^\mu\phi - V(\phi^T\phi)
+\]
+with $\phi$ denoting a vector of scalar fields, if $\mathcal{L}$ is invariant
+under $SO(3)$
+\[
+    \phi \to \Lambda\phi,\; \delta\phi_i = R_{ij}\phi_j
+\]
+then the kinetic and potential terms must be separately invariant, since
+they cannot cancel each other's variations, so
+\[
+    \delta V = 0 \implies  \pdv[]{V}{\phi_i}\delta\phi_i\equiv0
+\]
+so the derivative of this expression is identically null too
+\[
+    \pdv{V}{\phi_i}{\phi_j} \delta\phi_i + \pdv{V}{\phi_i}\pdv{\delta\phi_i}
+    {\phi_j}\equiv0
+\]
+this is true for all values of $\phi$, in particular for $\phi^{(0)}$, the vacuum,
+for which the first derivative is null, then
+\[
+    \eval{\pdv{V}{\phi_i}{\phi_j}}_{\phi^{(0)}}\delta\phi^{(0)}= 0.
+\]
+\textbf{If the symmetry is realized Wigner-style}, this is a equality,
+while \textbf{if the symmetry is realized á la Nembu-Goldstone}, this is
+\textit{a null-eigenvalue equation}: this means that the mass matrix admits
+eigenvectors with null eigenvalues, i.e. \textit{when expanding the theory around
+the vacuum, there will be massless scalar particles}, called \textbf{Goldstone
+Bosons}; symmetry is said to be \textit{spontaneously broken}, since the expanded
+Lagrangian is \textit{not} explicitely invariant under a transformation.
+
+Considering a $SO(N)$ symmetry, and a one-component vacuum, i.e.
+\[
+    \phi^{(0)}_i = \delta_{iN}v,
+\]
+there are a lot of transformations (namely, the $SO(N-1)$
+transformations around the non-null direction of the vacuum) that preserve the
+vacuum: the generators of these transformations are called \textit{broken
+generators} and to each of these correspond a Goldstone boson.
+
+In general consider a Lie group $G$ and a Lagrangian invariant under the
+action of $G$, let the set of generators of the corresponding Lie Algebra
+$\mathfrak{g}$ that preserve the vacuum, i.e.
+\[
+    T^a\in\mathfrak{g} \text{ s.t. }e^{iT^a}\phi^{(0)} = \phi^{(0)}
+\]
+generate the subgroup $H$: the \textit{coset} of $H$, $K$,
+is generated by the \textit{broken} generators and its dimension is the number
+of Goldstone bosons in the theory.
+
+\textbf{Note} When a theory is renormalized, the masses of the particles may
+change and even cease to be massless at different energy scales: this
+\textbf{is not the case} for Goldstone bosons, since their ''masslessness`` is
+guaranteed by this theorem.

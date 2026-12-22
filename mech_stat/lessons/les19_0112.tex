@@ -2,12 +2,12 @@
 \lesson{01/12}
 For a fermion gas it was found that
 \[
-    \bar\omega_F = -\frac{1}{\beta}\sum_{\varepsilon}^{} g(\varepsilon) \ln
+    \varpi_F = -\frac{1}{\beta}\sum_{\varepsilon}^{} g(\varepsilon) \ln
     \left(1+ze^{-\beta\varepsilon}\right)
 \]
 and
 \[
-    \left\langle N\right\rangle_F = -\beta z \eval{\pdv[]{\bar\omega_F}{z}}_{T,V}
+    \left\langle N\right\rangle_F = -\beta z \eval{\pdv[]{\varpi_F}{z}}_{T,V}
 \]
 So the \textbf{Fermi Dirac statistic} can be derived to be
 \[
@@ -85,14 +85,14 @@ If this is the case, the partition function is
 and the grand canonical potential, also considering degeneracy $g(\varepsilon)$,
 is
 \[
-    \bar\omega_B = -\frac{1}{\beta}\ln Q_B = \frac{1}{\beta}\sum_{\varepsilon}
+    \varpi_B = -\frac{1}{\beta}\ln Q_B = \frac{1}{\beta}\sum_{\varepsilon}
     g(\varepsilon)\ln\left(1-ze^{-\beta\varepsilon}\right)=
     \frac{1}{\beta}\sum_{\varepsilon}
     g(\varepsilon)\ln\left(1-e^{-\beta(\varepsilon-\mu)}\right)
 \]
 The bosonic statistic can be derived from
 \[
-    \left\langle N\right\rangle_B=-\beta z\pdv[]{\bar\omega_B}{z}=[...]=
+    \left\langle N\right\rangle_B=-\beta z\pdv[]{\varpi_B}{z}=[...]=
     \sum_{\varepsilon} g(\varepsilon)\frac{z}{e^{\beta\varepsilon}-z}=
     \sum_{\varepsilon} g(\varepsilon)\frac{1}{e^{\beta(\varepsilon-\mu)}-1},
 \]
@@ -152,18 +152,18 @@ for the spin-statistics theorem, is a semi-integer:
 \]
 So
 \[
-    \bar\omega_F = -\frac{g_s}{\beta}\sum_{n\in\mathbb{Z}^3} \ln\left(1+z
+    \varpi_F = -\frac{g_s}{\beta}\sum_{n\in\mathbb{Z}^3} \ln\left(1+z
     e^{-\beta\varepsilon(n)}\right) = 
     -\frac{g_s}{\beta}\sum_{n} \ln\left(1+z\exp\left[ -\pi\left(\frac{\lambda_T}
     {L}\right)^2n^2 \right]\right).
 \]
 In the TD limit, the sum can be substituted with an integral, so
 \[
-    \bar\omega_F\to-\frac{g_s}{\beta}\int_{}^{} \dd^3n\ln(...)
+    \varpi_F\to-\frac{g_s}{\beta}\int_{}^{} \dd^3n\ln(...)
 \]
 since the argument depends only on $|n|$, spherical coordinates can be used
 \[
-    \bar\omega_F\to -g_s\frac{4\pi}{\beta}\int_{0}^{\infty} \dd n n^2\ln\left(
+    \varpi_F\to -g_s\frac{4\pi}{\beta}\int_{0}^{\infty} \dd n n^2\ln\left(
     1+z\exp\left[ \pi\left(\frac{\lambda_T}{L}\right)^2n^2\right]\right)
 \]
 Consider the adimensional variable
@@ -173,7 +173,7 @@ Consider the adimensional variable
 \]
 the integral becomes
 \[
-    \bar\omega_F\to-\frac{g_s}{\beta}\frac{4\pi}{\pi^{3/2}}
+    \varpi_F\to-\frac{g_s}{\beta}\frac{4\pi}{\pi^{3/2}}
     \left(\frac{L}{\lambda_T}\right)^3\frac{1}{2}
     \int_{0}^{\infty} \dd x x^{1/2}\ln(1+ze^{-x})=
     -\frac{g_s}{\beta}\frac{V}{V_T}\underbrace{\frac{2}{\sqrt{\pi}}
@@ -186,7 +186,7 @@ the integral $I$ can be integrated by parts
 \]
 So
 \[
-    \bar\omega_F= -\frac{g_s}{\beta}\frac{V_T}{V}\underbrace{\frac{4}{3\sqrt{\pi}}}
+    \varpi_F= -\frac{g_s}{\beta}\frac{V_T}{V}\underbrace{\frac{4}{3\sqrt{\pi}}}
     _{=\frac{1}{\Gamma\left(\frac{5}{2}\right)}}
     \int_{0}^{\infty} \dd x x^{3/2}\frac{ze^{-x}}{1+ze^{-x}}=
     -\frac{g_s}{\beta}\frac{V_T}{V} \underbrace{
@@ -200,10 +200,10 @@ Where
 \]
 are called \textit{fermionic functions}.
 \[
-    \bar\omega_F = -\frac{g_s}{\beta}\frac{V}{V_T}f_{5/2}(z)
+    \varpi_F = -\frac{g_s}{\beta}\frac{V}{V_T}f_{5/2}(z)
 \]
 \subsubsection{Fermionic functions}
-Since all the TD can be derived from $\bar\omega$, which is written in terms of
+Since all the TD can be derived from $\varpi$, which is written in terms of
 the fermionic functions, some of their properties are presented:
 \begin{enumerate}
     \item Recurrence relation
@@ -259,11 +259,11 @@ the fermionic functions, some of their properties are presented:
 
 So going back to physics, the Grand-canonical potential is
 \[
-    \bar\omega_F = -\frac{g_s}{\beta}\frac{V}{V_T}f_{5/2}(z)
+    \varpi_F = -\frac{g_s}{\beta}\frac{V}{V_T}f_{5/2}(z)
 \]
 so the pressure is
 \[
-    P = -\frac{\bar\omega_F}{V} = g_s\frac{kT}{V_T}f_{5/2}(z).
+    P = -\frac{\varpi_F}{V} = g_s\frac{kT}{V_T}f_{5/2}(z).
 \]
 The particle density is
 \[
@@ -280,7 +280,7 @@ volume}, normalized by $g_s$,
 The internal energy is
 \[
     \left\langle E\right\rangle = E = \eval{\pdv[]{}{\beta}\left(\beta
-    \bar\omega_F\right)}_{V,z} = -g_s Vf_{5/2}(z)\pdv[]{}{\beta}\frac{1}{V_T}=
+    \varpi_F\right)}_{V,z} = -g_s Vf_{5/2}(z)\pdv[]{}{\beta}\frac{1}{V_T}=
     \frac{3}{2}kT g_s\frac{V}{V_T}f_{5/2}(z)
 \]
 So the classical relation

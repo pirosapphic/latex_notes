@@ -21,6 +21,7 @@
 \usepackage{simpler-wick}
 \usepackage{tensor}
 \usepackage{slashed}
+\usepackage{cancel}
 \usepackage{esint}
 \usepackage{amsfonts}
 \usepackage{mathtools}
@@ -75,28 +76,31 @@
     \fancyhead[R]{\small{\textbf{Foundations of QFT notes}\\ Prof. Angelantonj}}
     \fancyfoot[C]{\small{\thepage}}
 }
-
+%------------------------------------------------------------------------------
+%Defining the lesson "title", with a on/off switch
+\newif\ifshowlesson
+\showlessontrue     %shows lessons
+%\showlessonfalse   %does not show lessons
 
 \newcounter{Lessoncounter}
 \newcommand\showmycounterL{\addtocounter{Lessoncounter}{1}\themycounter}
 \newcommand{\lesson}[1] 
-{ {          
-    \addtocounter{Lessoncounter}{1}
-    \Large \underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}\newline
-
-} 
-    %\addcontentsline{toc}{section}{\underline{#1}}    
-\addcontentsline{toc}{section}{\underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}}    
+{
+    \ifshowlesson{
+    {          
+        \addtocounter{Lessoncounter}{1}
+        \Large \underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}\newline
+    } 
+    \addcontentsline{toc}{section}{\underline{\textbf{Lesson \arabic{Lessoncounter}, #1}}}
+    }
+    \else\fi
 }
+%------------------------------------------------------------------------------
 \newcommand\pd{\partial}
 \newcommand\spd{\slashed{\partial}}
 \newcommand\PD{\mathcal{D}}
 \newcommand\sPD{\slashed{\mathcal{D}}}
 \newcommand{\COMMENT}[1]{} %comment block
-% Source - https://tex.stackexchange.com/q/29179
-% Posted by PineApple
-% Retrieved 2026-11-12, License - CC BY-SA 3.0
-%\newcommand{\fdv}[3][]{\frac{\delta^{#1} #2}{\delta #3 ^{#1}}} 
 \begin{document}
 \pagestyle{empty}
 \begin{center}
@@ -135,4 +139,9 @@ notes by Paolo Rocchietti March\footnote{paolo.rocchiettimarc@edu.unito.it} \\
 \input{./lessons/les17_0912.tex}
 \input{./lessons/les18_1012.tex}
 \input{./lessons/les19_1112.tex}
+\input{./lessons/les20_1412.tex}
+\input{./lessons/les21_1512.tex}
+\input{./lessons/les22_1612.tex}
+\input{./lessons/les23_1712.tex}
+\input{./lessons/les24_1812.tex}
 \end{document}

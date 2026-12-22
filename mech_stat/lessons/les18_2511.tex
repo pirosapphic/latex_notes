@@ -126,40 +126,40 @@ Since
 \]
 the meaning of $Q$ can be found by inverting
 \[
-    -kT\ln Q = E-TS-\mu N:=\bar\omega
+    -kT\ln Q = E-TS-\mu N:=\varpi
 \]
 which is the grand-canonical potential, expressed as a Legendre transform
 \[
-    Q(T,V,\mu) = \exp(-\beta\bar\omega(T,V,\mu)),\;\bar\omega = -\frac{1}{\beta}
+    Q(T,V,\mu) = \exp(-\beta\varpi(T,V,\mu)),\;\varpi = -\frac{1}{\beta}
     \ln Q
 \]
 so $Q$ can be found from statistical mechanics and from it the grand-canonical
 potential can be determined, from which one can compute
 \begin{gather*}
-    S = - \eval{\pdv[]{\bar\omega}{T}}_{V,\mu},\\
-    \left\langle N\right\rangle = -\eval{\pdv[]{\bar\omega}{\mu}}_{T,V},\\
-    p = -\frac{\bar\omega}{V}.
+    S = - \eval{\pdv[]{\varpi}{T}}_{V,\mu},\\
+    \left\langle N\right\rangle = -\eval{\pdv[]{\varpi}{\mu}}_{T,V},\\
+    p = -\frac{\varpi}{V}.
 \end{gather*}
 The TD energy is
 \[
-    \left\langle E\right\rangle =\bar\omega + TS+\mu N=\bar\omega
-    -T\pdv[]{\bar\omega}{T}-\mu\pdv[]{\bar\omega}{\mu}=\bar\omega +\beta
-    \pdv[]{\bar\omega}{\beta} - \mu\pdv[]{\bar\omega}{\mu}=
-    \eval{\pdv[]{}{\beta} \left(\beta\bar\omega\right)}_{V,\mu} - \mu \eval{\pdv[]
-    {\bar\omega}{\mu}}_{T,V}
+    \left\langle E\right\rangle =\varpi + TS+\mu N=\varpi
+    -T\pdv[]{\varpi}{T}-\mu\pdv[]{\varpi}{\mu}=\varpi +\beta
+    \pdv[]{\varpi}{\beta} - \mu\pdv[]{\varpi}{\mu}=
+    \eval{\pdv[]{}{\beta} \left(\beta\varpi\right)}_{V,\mu} - \mu \eval{\pdv[]
+    {\varpi}{\mu}}_{T,V}
 \]
 By using the fugacity instead of $\mu$ this becomes even simpler
 \[
     \left\langle E\right\rangle = \sum_{\nu}^{} P(\nu)E_\nu = 
     \frac{1}{Q}\sum_{\nu}^{} z^{N_\nu}e^{-\beta E_\nu} E_\nu=\frac{1}{Q}
     \left(-\pdv[]{Q}{\beta}\right)_{V,z}=\eval{-\pdv[]{}{\beta}\ln Q}_{V,z}=
-    \eval{\pdv[]{}{\beta}\left(\beta\bar\omega\right)}_{V,z}.
+    \eval{\pdv[]{}{\beta}\left(\beta\varpi\right)}_{V,z}.
 \]
 Then
 \[
     \left\langle N\right\rangle = \sum_{\nu}^{} P(\nu)N_\nu = \frac{1}{Q}
     \sum_{\nu}^{} N_\nu z^{N_\nu}e^{-\beta E_\nu}= \eval{\frac{1}{Q} z \pdv[]
-    {Q}{z}}_{T,V}=-\beta z \eval{\pdv[]{\bar\omega}{z}}_{T,V}.
+    {Q}{z}}_{T,V}=-\beta z \eval{\pdv[]{\varpi}{z}}_{T,V}.
 \]
 As for the canonical ensemble, one can prove (see the notes) that the variances
 of $E$ and $N$
@@ -199,11 +199,11 @@ or, in the case of continuous energies, an integral.
 
 The grand-canonical potential is
 \[
-    \bar\omega=-\frac{1}{\beta}\ln Q = -\frac{z}{\beta}Z_1
+    \varpi=-\frac{1}{\beta}\ln Q = -\frac{z}{\beta}Z_1
 \]
 and from this, one gets
 \begin{gather*}
-    \left\langle N\right\rangle =-\beta z \eval{\pdv[]{\bar\omega}{z}}_{T,V} = 
+    \left\langle N\right\rangle =-\beta z \eval{\pdv[]{\varpi}{z}}_{T,V} = 
     zZ_1=\sum_{a}^{} \frac{z}{e^{\beta\varepsilon_a}}.
 \end{gather*}
 Recall that

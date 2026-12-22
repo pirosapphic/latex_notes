@@ -84,3 +84,18 @@
 \contentsline {subsection}{\numberline {29.7}Photon gas and black body radiation}{63}{subsection.29.7}%
 \contentsline {section}{\numberline {30}Interacting systems}{64}{section.30}%
 \contentsline {subsection}{\numberline {30.1}Classical interacting gas}{65}{subsection.30.1}%
+\contentsline {section}{\underline {\textbf {Lesson 22, 15/12}}}{65}{subsection.30.1}%
+\contentsline {section}{\numberline {31}Lee-Yang theory}{68}{section.31}%
+\contentsline {subsection}{\numberline {31.1}Lee-Yang Theorems}{69}{subsection.31.1}%
+\contentsline {section}{\underline {\textbf {Lesson 23, 16/12}}}{69}{subsection.31.1}%
+\contentsline {section}{\numberline {32}Ising model}{69}{section.32}%
+\contentsline {subsection}{\numberline {32.1}Continuous transitions and symmetry breaking}{69}{subsection.32.1}%
+\contentsline {subsection}{\numberline {32.2}The model}{70}{subsection.32.2}%
+\contentsline {section}{\underline {\textbf {Lesson 24, 21/12}}}{72}{subsection.32.2}%
+\contentsline {subsection}{\numberline {32.3}High-T expansion}{72}{subsection.32.3}%
+\contentsline {subsection}{\numberline {32.4}Low-T expansion}{74}{subsection.32.4}%
+\contentsline {section}{\underline {\textbf {Lesson 25, 22/12}}}{75}{subsection.32.4}%
+\contentsline {subsection}{\numberline {32.5}Onsagor solution}{75}{subsection.32.5}%
+\contentsline {subsection}{\numberline {32.6}Mean Field approximation}{76}{subsection.32.6}%
+\contentsline {section}{\numberline {33}Ideas: how to compute more observables}{78}{section.33}%
+\contentsline {subsection}{\numberline {33.1}Correlators}{78}{subsection.33.1}%
