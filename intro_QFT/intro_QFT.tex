@@ -84,6 +84,19 @@
     \else\fi
 }
 %------------------------------------------------------------------------------
+%----------------------------THEOREM-LIKE-ENVIRONMENTS-------------------------
+%------------------------------------------------------------------------------
+\newtheorem{thm}{Theorem}[chapter]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}[chapter]
+\newtheorem{ex}{Example}[chapter]
+\newtheorem*{rmk}{Remark}
+\newtheorem*{obs}{Observation}
+
+%------------------------------------------------------------------------------
 \newcommand\pd{\partial}
 \newcommand{\COMMENT}[1]{} %comment block
  

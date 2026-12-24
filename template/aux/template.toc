@@ -1,2 +1,4 @@
 \babel@toc {english}{}\relax 
-\contentsline {section}{\underline {\textbf {Lesson 1, 6/7}}}{1}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Title}{1}{chapter.1}%
+\contentsline {section}{\underline {\textbf {Lesson 1, date}}}{1}{section*.2}%
+\contentsline {section}{\numberline {1.1}Smaller title}{1}{section.1.1}%

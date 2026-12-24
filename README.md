@@ -12,4 +12,4 @@ The lecture notes of a single Bachelor's course, Quantum Mechanics II, are also 
 * Statistical Mechanics (M. Billò): a somewhat medium difficulty course, it starts with the bases of thermodynamic quantities and then formalizes the Statistical Mechanical approach in both classical and quantum frameworks;
 * Foundations of Quantum Field Theory (C. Angelantonj): an advanced course in QFT, it starts with path integral quantization, continues with LSZ reduction and uses these techniques to calculate scattering
   amplitudes of Yukawa theory and QED. The quantization of gauge theories is presented in both the Abelian and non-Abelian; finally, a brief introduction to the electroweak Standard Model is presented.
-* Template (P. Rocchietti): a LaTeX template
+* Template (P. Rocchietti): the LaTeX template I use for lecture notes.

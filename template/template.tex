@@ -26,6 +26,7 @@
 \usepackage{mathtools}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsthm}
 \usepackage{bbm}
 \usepackage{enumitem}
 \usepackage{setspace} %to set line spacing, see TOC for an example
@@ -45,13 +46,19 @@
 \usepackage{multicol,caption}
 % Package for removing paragraph identations
 \usepackage{parskip}
+
+
 \setlength\columnsep{18pt} 
 \setlocalecaption{english}{figure}{Fig.}
 \setlocalecaption{english}{table}{Tab.}
+
 \counterwithin{figure}{section} % comandi per numerazione interna di figure, tabelle ed equazioni
 \counterwithin{table}{section}
 \counterwithin{equation}{section}
 \setcounter{tocdepth}{2}
+%------------------------------------------------------------------------------
+%---------------------------PAGESTYLES-----------------------------------------
+%------------------------------------------------------------------------------
 
 \fancypagestyle{empty}{
     \fancyhead[C]{
@@ -76,6 +83,7 @@
     \fancyfoot[C]{\small{\thepage}}
 }
 %------------------------------------------------------------------------------
+%----------------------------LESSON-DEFINITION---------------------------------
 %------------------------------------------------------------------------------
 %Defining the lesson "title", with a on/off switch
 \newif\ifshowlesson
@@ -96,7 +104,27 @@
     \else\fi
 }
 %------------------------------------------------------------------------------
+%----------------------------THEOREM-LIKE-ENVIRONMENTS-------------------------
+%------------------------------------------------------------------------------
+\newtheorem{thm}{Theorem}[chapter]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}[chapter]
+\newtheorem{ex}{Example}[chapter]
+\newtheorem*{rmk}{Remark}
+\newtheorem*{obs}{Observation}
+
+
+
+%------------------------------------------------------------------------------
+%----------------------------CUSTOM-MATH-COMMANDS------------------------------
+%------------------------------------------------------------------------------
 \newcommand\pd{\partial}
+\newcommand\spd{\slashed{\partial}}
+\newcommand\PD{\mathcal{D}}
+\newcommand\sPD{\slashed{\mathcal{D}}}
 \newcommand{\COMMENT}[1]{} %comment block
  
 \begin{document}
