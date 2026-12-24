@@ -1,4 +1,4 @@
-\documentclass[a4paper,11pt]{article}
+\documentclass[a4paper,11pt]{report}
 % Package to make citations superscrit with brackets
 \usepackage[super,square]{natbib}
 % Package to change margin size
@@ -60,14 +60,14 @@
 }
 
 %Defining Chapter, a section bigger than \section
-\newcounter{Chapcounter}
-\newcommand\showmycounter{\addtocounter{Chapcounter}{1}\themycounter}
-\newcommand{\chapter}[1] 
-{ {\centering          
-    \addtocounter{Chapcounter}{1} \huge \underline{\textbf{#1}} } 
-    %\addcontentsline{toc}{section}{\underline{#1}}    
-    \addcontentsline{toc}{section}{\large \underline{#1}}    
-}
+%\newcounter{Chapcounter}
+%\newcommand\showmycounter{\addtocounter{Chapcounter}{1}\themycounter}
+%\newcommand{\chapter}[1] 
+%{ {\centering          
+%    \addtocounter{Chapcounter}{1} \huge \underline{\textbf{#1}} } 
+%    %\addcontentsline{toc}{section}{\underline{#1}}    
+%    \addcontentsline{toc}{section}{\large \underline{#1}}    
+%}
 %------------------------------------------------------------------------------
 %Defining the lesson "title", with a on/off switch
 \newif\ifshowlesson

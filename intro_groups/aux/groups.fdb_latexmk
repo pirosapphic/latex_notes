@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1797116172.95419 "groups.tex" "groups.pdf" "groups" 1797116177.01465 0
+["lualatex"] 1798110985.87916 "groups.tex" "groups.pdf" "groups" 1798110988.46769 0
   "/etc/texmf/tex/generic/config/language.dat" 1788356983.60566 2850 b86a6c5c7bf423c3902454d7e037ed0f ""
   "/home/paolo/.texlive/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.657pk" 1796831490.34067 7808 745b118f553bb6d5587d6ac89c2a08fd ""
   "/home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1785064381.88596 128397 dc8cded2bbafe8195c86cdaea92e40b2 ""
@@ -135,9 +135,9 @@
   "/usr/share/texmf-dist/tex/latex/amsmath/amsopn.sty" 1775415801 4474 c510a88aa5f51b8c773b50a7ee92befd ""
   "/usr/share/texmf-dist/tex/latex/amsmath/amstext.sty" 1775415801 2444 9983e1d0683f102e3b190c64a49313aa ""
   "/usr/share/texmf-dist/tex/latex/anysize/anysize.sty" 1775415801 2845 4794e03732d03b84e00d88467429dcc1 ""
-  "/usr/share/texmf-dist/tex/latex/base/bk11.clo" 1775415801 8303 2071da3acba2d0a95d86972f99c305b1 ""
-  "/usr/share/texmf-dist/tex/latex/base/book.cls" 1775415801 23268 0045640547c14751e547e94fe4a0e0a8 ""
   "/usr/share/texmf-dist/tex/latex/base/ltluatex.lua" 1775415801 24595 fec17c41a4fb5260392d99b075389427 ""
+  "/usr/share/texmf-dist/tex/latex/base/report.cls" 1775415801 23203 f495085ac76be4e20c5e1e88646a241e ""
+  "/usr/share/texmf-dist/tex/latex/base/size11.clo" 1775415801 8464 f339f4d5391fbe0425b2d94c90e6819e ""
   "/usr/share/texmf-dist/tex/latex/bbm-macros/bbm.sty" 1775415801 1644 1e0d54b051369c3f457872824cac219f ""
   "/usr/share/texmf-dist/tex/latex/bbm-macros/ubbm.fd" 1775415801 2132 62f898e14cad3357133b5cbf57b61c0a ""
   "/usr/share/texmf-dist/tex/latex/caption/caption.sty" 1775415801 56128 c2ccf1a29d78c33bc553880402e4fb9a ""
@@ -236,10 +236,10 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792593924 5385490 8673be925240dc2054d816ce847ba982 ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1792593917 5660320 6eb139e4aa32812856570795124dba69 ""
   "Reidemeister.png" 1791647825.68066 5559 51017103040b1c5757fe7df89b124946 ""
-  "aux/groups.aux" 1797116176.46896 7943 45ff15a482619bf8e364d9dadb27eb8a "lualatex"
-  "aux/groups.out" 1797116176.47096 8854 6a24b63fe4d8ae0402ca79fb7ae30d2a "lualatex"
-  "aux/groups.toc" 1797116176.47196 4838 285aeec1c44abe4ea0a90ffab50d80fe "lualatex"
-  "groups.tex" 1797116167.28896 3645 620873b27d095d66a27935e9bfc096ce ""
+  "aux/groups.aux" 1798110988.1124 7941 93ac35294545fcc09bc3e912195b0cfe "lualatex"
+  "aux/groups.out" 1798110988.1144 8854 6a24b63fe4d8ae0402ca79fb7ae30d2a "lualatex"
+  "aux/groups.toc" 1798110988.1144 4836 c9c524a08b9ac09862d1d5ad66bd2522 "lualatex"
+  "groups.tex" 1798110980.5474 3647 0b799e109ad4abb69b4078909c86176a ""
   "lessons/les01_2309.tex" 1796832854.99791 235 2209e92bc98dddc22e5b5f52aacaf1b5 ""
   "lessons/les02_2809.tex" 1796834159.63684 7846 5fa66d4d528e00807e9064737c68a944 ""
   "lessons/les03_3009.tex" 1796834207.69484 9740 6a91b55346ce1b4dc535d0196d37b272 ""

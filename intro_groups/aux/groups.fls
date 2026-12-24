@@ -61,8 +61,8 @@ INPUT /usr/share/texmf-dist/tex/luatex/luaotfload/luaotfload-case.lua
 INPUT /usr/share/texmf-dist/tex/luatex/luaotfload/luaotfload-bcp47.lua
 INPUT /usr/share/texmf-dist/tex/latex/l3kernel/expl3.lua
 INPUT /usr/share/texmf-dist/tex/luatex/lua-uni-algos/lua-uni-stage-tables.lua
-INPUT /usr/share/texmf-dist/tex/latex/base/book.cls
-INPUT /usr/share/texmf-dist/tex/latex/base/bk11.clo
+INPUT /usr/share/texmf-dist/tex/latex/base/report.cls
+INPUT /usr/share/texmf-dist/tex/latex/base/size11.clo
 INPUT /home/paolo/.texlive/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz
 INPUT /home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-regular.luc
 INPUT /usr/share/texmf-dist/tex/latex/natbib/natbib.sty

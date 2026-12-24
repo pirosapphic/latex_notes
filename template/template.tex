@@ -1,4 +1,4 @@
-\documentclass[a4paper,11pt]{article}
+\documentclass[a4paper,11pt]{report}
 % Package to make citations superscrit with brackets
 \usepackage[super,square]{natbib}
 % Package to change margin size
@@ -16,11 +16,17 @@
 \usepackage[]{graphicx}
 \usepackage{float}
 \usepackage{physics}
+\usepackage{tikz-feynman}
+\usepackage{simpler-wick}
+\usepackage{tensor}
+\usepackage{slashed}
+\usepackage{cancel}
 \usepackage{esint}
 \usepackage{amsfonts}
 \usepackage{mathtools}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{bbm}
 \usepackage{enumitem}
 \usepackage{setspace} %to set line spacing, see TOC for an example
 \usepackage[english]{babel}
@@ -47,16 +53,29 @@
 \counterwithin{equation}{section}
 \setcounter{tocdepth}{2}
 
-
-%Defining Chapter, a section bigger than \section
-\newcounter{Chapcounter}
-\newcommand\showmycounter{\addtocounter{Chapcounter}{1}\themycounter}
-\newcommand{\chapter}[1] 
-{ {\centering          
-    \addtocounter{Chapcounter}{1} \huge \underline{\textbf{#1}} } 
-    %\addcontentsline{toc}{section}{\underline{#1}}    
-    \addcontentsline{toc}{section}{\large \underline{#1}}    
+\fancypagestyle{empty}{
+    \fancyhead[C]{
+	%TESTEMPTY
+    }
+    \fancyhead[R]{
+	%TESTEMPTY
+    }
+    \fancyhead[L]{
+	%TESTEMPTY
+    }
+    \fancyfoot[C]{
+	%TESTEMPTY
+    }
+    \renewcommand{\headrulewidth}{0.0pt}
 }
+\fancypagestyle{body}{
+    \pagenumbering{arabic}
+
+    \fancyhead[L]{\small{\textbf{Università degli studi di Torino} \\ a.y. X/X+1}}
+    \fancyhead[R]{\small{\textbf{Course name notes}\\ Prof. X}}
+    \fancyfoot[C]{\small{\thepage}}
+}
+%------------------------------------------------------------------------------
 %------------------------------------------------------------------------------
 %Defining the lesson "title", with a on/off switch
 \newif\ifshowlesson
@@ -81,6 +100,7 @@
 \newcommand{\COMMENT}[1]{} %comment block
  
 \begin{document}
+\pagestyle{empty}
 \begin{center}
 \Large{\textbf{Course name}}
 \vspace{0.4cm}
@@ -103,14 +123,8 @@ notes by Paolo Rocchietti March\footnote{paolo.rocchiettimarc@edu.unito.it} \\
 \vfill\null
 %non mi convince, magari la cambierò
 \newpage
-\begin{spacing}{.9}
 \tableofcontents
-\end{spacing}
 \newpage
-\pagestyle{fancy}
-\thispagestyle{fancy}
-\fancyhead[L]{\small{\textbf{Università degli studi di Torino} \\ a.a. X/X+1}}
-\fancyhead[R]{\small{\textbf{Course notes}\\ Prof. X}}
-\fancyfoot[C]{\small{\thepage}}
+\pagestyle{body}
 \input{./lessons/les1_XXYY.tex}
 \end{document}
