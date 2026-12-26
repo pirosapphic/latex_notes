@@ -1,5 +1,5 @@
 \lesson{05/10}
-\section{Massive and massless particles representations}
+\subsection{Massive and massless particles representations}
 \textbf{Massive particles}\\
 It is known from SR that if a particle is massive, there exist a reference frame
 in which the particle is at rest, i.e.
@@ -22,7 +22,7 @@ which means
 $$W_\mu W^\mu = 0,$$
 and in general
 $$P_\mu W^\mu = 0:$$
-from these 3 conditions it can be shown\footnote{moodle?} that
+from these 3 conditions it can be shown\footnote{Maybe on Moodle?} that
 $$W^\mu = h P^\mu$$
 where $h = \pm 1$ is called \textbf{helicity} and represents the projection of the
 angular momentum on the direction of the momentum
@@ -32,7 +32,7 @@ in this case, they can only be parallel or anti-parallel: these states are calle
 
 This framework also allows a sector of the theory in which spin is continuous
 ($m=0$, $W^2<0$ states are like this, but they have not been observed in nature)
-and a sector in which some particles, tachyons can move at $v>c$.
+and a sector in which some particles, tachyons, can move at $v>c$.
 
 The key takeaway from this arguments is that
 
@@ -44,24 +44,29 @@ The key takeaway from this arguments is that
         of particles can exist in nature.}
     }%
 }
+
+This key concept is due to Wigner.
+
 \section{Non-finite representations of groups: field representations}
 Until this point, all the representations have been finite-dimensional, with
 generators represented as matrices, but a field is continuous.
 
-\textbf{Def.} A field is a well-behaved function of spacetime
-$$\phi_a(x^\mu) = \begin{pmatrix}
-    \phi_1(x^\mu)\\
-    \phi_2(x^\mu)\\
-    ...
-\end{pmatrix}
-$$
-matrices can transform a field into another with linear combinations of the old
+\begin{defn}[]
+    A field is a well-behaved function of spacetime
+    $$\phi_a(x^\mu) = \begin{pmatrix}
+        \phi_1(x^\mu)\\
+        \phi_2(x^\mu)\\
+        ...
+    \end{pmatrix}.
+    $$
+\end{defn}
+Matrices can transform a field into another with linear combinations of the old
 components as new components: these transformations are finite-dimensional, while
 the ones on the coordinates $x^\mu$ can also be infinite-dimensional.
 
 In QM the allowed transformations were unitary transformations, as they preserve
 squared norms, which are the observable part of the theory: these transformations
-are infinite-dimensional (think of the time evolution: its generator is the
+are infinite-dimensional (e.g. time evolution: its generator is the
 Hamiltonian $H$, which is a differential operator).
 
 In parallel to the definition of the angular momentum operator in QM, the Lorentz

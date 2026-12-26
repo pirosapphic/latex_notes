@@ -1,17 +1,20 @@
 \lesson{08/10}
-\textbf{Observation} The action is invariant under canonical transformations
-(because the E-L equation is), but the Lagrangian density is not: this produces
-an ambiguity in the Noether current $J^\mu$, which is invariant under transformations
-in the form
-$$J^\mu\rightarrow J'^\mu = J^\mu + \pd_\rho t\indices{^\rho^\mu}\text{, with }
-t^{\rho\mu} = - t^{\mu\rho}$$
+\begin{obs}
+    The action is invariant under canonical transformations
+    (because the E-L equation is), but the Lagrangian density is not: this produces
+    an ambiguity in the Noether current $J^\mu$, which is invariant under transformations
+    in the form
+    $$J^\mu\rightarrow J'^\mu = J^\mu + \pd_\rho t\indices{^\rho^\mu}\text{, with }
+    t^{\rho\mu} = - t^{\mu\rho}$$
+\end{obs}
 \subsection{Transformation parameters}
 It is convenient to drop the dependency on the parameters of the transformation:
+let \(\omega^A\) be the parameters of the symmetry transformation, with the set
+of indices \(A\), then
 \begin{gather*}
 \delta x^\rho = \pdv{\delta x^\rho}{\omega^A}\delta\omega^A\\
-\delta \phi = \pdv{\delta\phi}{\omega^A}\delta\omega^A
+\delta \phi = \pdv{\delta\phi}{\omega^A}\delta\omega^A:
 \end{gather*}
-where $\omega^A$ are the parameters of the symmetry and $A$ is a set of indices:
 in general the Noether current is in the form 
 $$J'^\mu = J\indices{^\mu_A}\delta\omega^A$$
 and, because the continuity equation holds $\forall \omega^A$,
@@ -65,7 +68,7 @@ $$Q^\mu:=P^\mu = \int_{}^{}\dd^3 x T\indices{^0_\mu}$$
 The 0-component is the total energy of the system, i.e. the Hamiltonian
 $$P^0 = H = \int_{}^{}\dd^3x T\indices{^0_0} = \int_{}^{}\dd^3x\mathcal{H}$$
 where $\mathcal{H}$ is the Hamiltonian density.\\
-This quantity can also be defined using the conjugated "coordinate" to $\phi$
+This quantity can also be defined using the conjugated field to $\phi$
 $$\pi(x^\mu) = \pdv{\mathcal{L}}{\pd_0\phi} = \pdv{\mathcal{L}}{\dot \phi}$$
 then
 $$\mathcal{H} = \pi\dot\phi-\mathcal{L}$$
@@ -76,11 +79,11 @@ $$\boxed{\mathcal{L} = \frac{1}{2}\pd_\mu\phi\pd^\mu\phi - V(\phi(x^\mu))}$$
 which includes a second derivative (since this is Lorentz-invariant) as a kinetic
 term and a potential term that depends only on $\phi$.
 
-The dimension of $\mathcal{L}$ turn out to be $[\mathcal{L}] = m^{-4}=kg^4$, so
-that of the field is $[\phi] = m^{-1} = kg$.
+The dimension of $\mathcal{L}$ turn out to be $[\mathcal{L}] = L^{-4}=M^4$, so
+that of the field is $[\phi] = L^{-1} = M$.
 
 Using these dimensionality considerations, the simplest Lagrangian is the \textbf{
-Lagrangian of a non-interacting system}
+Lagrangian of a non-interacting scalar system}
 $$\mathcal{L} = \frac{1}{2}\pd_\mu\phi\pd^\mu\phi - \frac{1}{2}m^2\phi^2.$$
 From this, the E-L equation is the equation of motion for the field
 \begin{gather*}
@@ -126,7 +129,7 @@ So the parameter-independent Noether currents are $J^{\mu\nu\rho}$: they can be
 written in terms of the energy-momentum tensor
 $$J^{\mu\nu\rho}=T^{\mu\nu}x^\rho - T^{\mu\rho}x^\nu.$$
 It can be shown that the corresponding charges are the generators of
-Lorentz transformations in its infinite representation (?):
+Lorentz transformations in its infinite-dimensional representation:
 $$Q^{\nu\rho}=\int_{}^{}\dd^3 x J^{0\nu\rho} = M^{\nu\rho}\rightarrow
 \dv{Q^{\nu\rho}}{t} = 0$$
 so the angular momenta are conserved, since

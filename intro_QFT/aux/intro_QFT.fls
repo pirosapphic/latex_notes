@@ -334,6 +334,7 @@ INPUT /usr/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 INPUT /usr/share/texmf-dist/tex/latex/mathtools/mathtools.sty
 INPUT /usr/share/texmf-dist/tex/latex/tools/calc.sty
 INPUT /usr/share/texmf-dist/tex/latex/mathtools/mhsetup.sty
+INPUT /usr/share/texmf-dist/tex/latex/bbm-macros/bbm.sty
 INPUT /usr/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
 INPUT /usr/share/texmf-dist/tex/latex/amscls/amsthm.sty
 INPUT /usr/share/texmf-dist/tex/latex/enumitem/enumitem.sty
@@ -411,7 +412,11 @@ INPUT ./aux/intro_QFT.toc
 INPUT /home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc
 OUTPUT aux/intro_QFT.toc
 INPUT ./lessons/les01_2309.tex
-INPUT ./lessons/les02_2409.tex
+INPUT /home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-italic.luc
+INPUT /usr/share/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+INPUT /usr/share/texmf-dist/fonts/tfm/public/bbm/bbm10.tfm
+INPUT /usr/share/texmf-dist/fonts/tfm/public/bbm/bbm8.tfm
+INPUT /usr/share/texmf-dist/fonts/tfm/public/bbm/bbm6.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm
@@ -421,8 +426,12 @@ INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib6.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy8.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm
-INPUT /home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-italic.luc
+INPUT ./lessons/les02_2409.tex
+INPUT /usr/share/texmf-dist/fonts/tfm/public/bbm/bbm5.tfm
 INPUT ./lessons/les03_2809.tex
+INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx9.tfm
+INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
+INPUT /usr/share/texmf-dist/fonts/tfm/public/bbm/bbm9.tfm
 INPUT /usr/share/texmf-dist/tex/latex/amsfonts/ueuf.fd
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm
@@ -430,8 +439,6 @@ INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm7.tfm
 INPUT ./lessons/les04_3009.tex
 INPUT ./lessons/les05_0110.tex
 INPUT ./lessons/les06_0510.tex
-INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx9.tfm
-INPUT /usr/share/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm5.tfm
 INPUT ./lessons/les07_0610.tex
@@ -464,11 +471,13 @@ INPUT /usr/share/texmf-dist/fonts/tfm/public/esint/esint10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/share/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm
+INPUT /usr/share/texmf-dist/fonts/tfm/public/bbm/bbm12.tfm
 INPUT ./lessons/les24_0411.tex
 INPUT ./lessons/les25_0511.tex
 INPUT ./lessons/les26_0611.tex
 INPUT ./aux/intro_QFT.aux
 INPUT ./aux/intro_QFT.out
+INPUT /home/paolo/.texlive/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.657pk
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb

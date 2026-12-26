@@ -1,3 +1,95 @@
 \chapter{Introduction: the need of a Field Theory}
 \lesson{23/09}
-\textbf{PRIMA LEZIONE SU TABLET}
+\section{What is a Quantum Field Theory?}
+The need of a Quantum Field Theory (QFT) arises from the unification of Quantum
+Mechanics (QM) with Einstein's theory of Special Relativity (SR): historically,
+the first approach to this problem was to try to make QM relativistic, i.e.
+consistent with the locality principle. It will be shown that this results in a
+quantum theory \textit{without} probability conservation, which is useless.
+
+The winning approach is to build a relativistic field theory (or classical field
+theory), and then quantizing it with a procedure called \textbf{canonical
+quantization} (also called second quantization).
+
+This approach does not come for free, as often happens with breakthroughs of
+this kind, since some intuitions that are taken for granted in QM and SR must be
+left behind.
+
+In classical mechanics (Newtonian, Lagrangian and Hamiltonian) there are two
+objects, fields and particles, and are described in very different ways: the
+particles have kinematics (represented by a term in the Lagrangian/Hamiltonian of
+the system), while the fields do not; in classical field theory the particles
+are \textit{described as fields}, but are still ontologically different from
+the ''force`` fields (e.g. the electromagnetic field). In QFT, this separation
+must be discarded: \textbf{all particles can be described with fields and
+vice-versa} (much like the wave-particle De Broglie duality),
+in the sense (that will be clearer going forward) that \textit{particles are
+ripples in the quantum fields that can be created and destroyed}.
+
+This brings another paradigmatic change: \textbf{the number of particles in
+a system may not be conserved}.
+
+All this mess, as said above, arises from the fundamentally relativistic
+prescription of \textbf{the preservation of causality}.
+
+\section{Review: Quantum Mechanics and Special Relativity}
+Quantum Mechanics can be constructed from $4$ axioms\footnote{See the notes on
+Quantum Mechanics II for a more detailed explanation.}:
+\begin{enumerate}
+    \item The state of a system is a ray vector in a rigged Hilbert space $
+        \mathcal{H}$;
+    \item The observables of a system are self-adjoint operators on
+        \(\mathcal{H}\);
+    \item The measurement of an observable collapses the state of the system into
+        an eigenstate of the observable and yields the corresponding eigenvalue;
+    \item The time evolution operator \(U(t_0,t)\) is the only operator that
+        solves Schrödinger's equation
+        \[
+            \begin{dcases*}
+                i\hbar \pdv[]{}{t}U(t_0,t) = H U(t_0,t)\\
+                U(t_0,t_0) = \mathbbm{1}
+            \end{dcases*}.
+        \]
+        Given the state of the system at a time \(t_0\), \(\ket{\psi(t_0)}\in
+        \mathcal{H}\), the state at the time \(t>t_0\) is
+        \[
+            \ket{\psi(t)} := U(t_0,t)\ket{\psi(t_0)}\in\mathcal{H}.
+        \]
+\end{enumerate}
+
+The fist attempt to make this theory relativistic is to start from the
+mass-shell relation
+\[
+    E^2 = p^2c^2 + m^2c^4
+\]
+and to quantize it, using
+\[
+    \begin{dcases*}
+        E\to H\\
+        p\to i\hbar\gradient 
+    \end{dcases*}
+\]
+Since in the mass-shell the energy appears squared, one can try taking the
+square root of both sides and discarding the \(-\) sign:
+\[
+    E = \sqrt{p^2c^2+m^2c^4}\implies i\hbar \pdv[]{}{t}\ket{\psi(t)}
+    =\sqrt{-\hbar^2c^2\laplacian +m^2c^4}\ket{\psi(t)}.
+\]
+Since the square root of operators is ill-defined, this expression can be used
+only in the regime \(p^2 << m^2c^2\), since
+\[
+    \sqrt{p^2c^2+m^2c^4} = mc^2\sqrt{1+\frac{p^2}{m^2c^2}}=mc^2\left(
+    1+ \frac{p^2}{2m^2c^2} + O\left(\frac{p^4}{m^4c^4}\right)\right)\sim
+    mc^2 + \frac{p^2}{2m}\to mc^2 -\frac{\hbar ^2}{2m}\laplacian.
+\]
+This approach has another problem: time and space are treated differently, since
+time is just a parameter of the equation, while the \(3D\) position is an
+operator; two strategies exist:
+\begin{enumerate}
+    \item Promoting time to an operator and using \textit{proper time} as
+        a parameter: this is difficult and leads to String Theories;
+    \item Demoting the position to a parameter: in this way, the state of the
+        system becomes \textit{a field operator, depending on the \(4\) spacetime
+        parameters.}
+\end{enumerate}
+The second strategy is better, while still unsatisfactory.

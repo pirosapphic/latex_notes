@@ -1,7 +1,7 @@
-\newpage
+
 \lesson{01/10}
-\section{More on the Lorentz group}
-The generic Lorentz transformation can also be written in terms of $J,K$:
+
+The generic Lorentz transformation can be written in terms of $J,K$:
 $$\Lambda = \exp\left[i\vartheta_iJ^i+i\eta_iK^i\right]$$
 where $\vartheta_i$ are the Euler angles (parameters of the rotation) and $\eta_i$
 are the rapidities (parameters of the boost).
@@ -14,11 +14,13 @@ $$-\frac{1}{4} \varepsilon^{\mu\nu\rho\sigma}M_{\mu\nu}M_{\rho\sigma} = J_iK^i =
 are Casimir operators for the representation: there exist only 2 linear independent
 Casimir operators and each and any linear combination of these two is valid, but
 these two are important because they are, respectively, symmetric and antisymmetric
-(how can they be?? They're scalar!).
+contractions of the \(M\)'s.
 
-\textbf{Theorem:} The algebra of the Lorentz Group can be factorized as the direct
-sum of two $SU(2)$ algebras
-$$\mathfrak{so}(1,3) = \mathfrak{su}(2)\oplus\mathfrak{su}(2).$$
+\begin{thm}[]
+    The algebra of the Lorentz Group can be factorized as the direct
+    sum of two $SU(2)$ algebras
+    $$\mathfrak{so}(1,3) = \mathfrak{su}(2)\oplus\mathfrak{su}(2).$$
+\end{thm}
 
 This suggests to find new generators that are suited to this decomposition
 \begin{gather*}
@@ -31,8 +33,10 @@ their algebra is
 &\left[N_i,N_j\right] = i\varepsilon_{ijk}N^k\\
 &\left[N_i^\dagger,N_j^\dagger\right] = i\varepsilon_{ijk}N^{k\dagger}
 \end{align*}
-\textbf{Observation:} These generators are convenient, since the algebra
-of the $N$'s and that of the $N^\dagger$'s are closed and disjoint.
+\begin{obs}
+    These generators are convenient, since the algebras
+    of the $N$'s and that of the $N^\dagger$'s are closed and disjoint.
+\end{obs}
 
 The Casimir operators are
 \begin{align*}
@@ -78,7 +82,7 @@ $$\begin{dcases*}
   \mathbf{J} = i\mathbf{K}
   \end{dcases*} \rightarrow
   \begin{dcases*}
-  \mathbf{J} = \frac{i}{2}\mathbf{\sigma}\\
+  \mathbf{J} = \frac{1}{2}\mathbf{\sigma}\\
   \mathbf{K} = -\frac{i}{2}\mathbf{\sigma}
   \end{dcases*}
 $$
@@ -91,8 +95,7 @@ i\eta_a\sigma^a\right)\right]$$
 These two spinorial fields will be united into a single, 4-component field called
 a \textit{Dirac Field}, (by taking the direct sum of the two components),
 which has some symmetry properties that these two do not possess singularly and
-describes \textbf{the electron}. Their direct product will yield a vector field
-that describes \textbf{the photon}.
+describes \textbf{the electron}.
 %
 %\newpage
 \section{Poincaré Group}

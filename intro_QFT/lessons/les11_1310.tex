@@ -9,20 +9,27 @@ $\psi_L$ and $\psi_R$, while the $\gamma^i$ are the $4\times 4$ extension of
 the Pauli matrices.
 
 They have an important property
-$$(\gamma^0)^2=\mathbb{I},\; \left(\gamma^i\right)^2 = -\mathbb{I}$$
+$$(\gamma^0)^2=\mathbbm{1},\; \left(\gamma^i\right)^2 = -\mathbbm{1}$$
 and their algebra satisfies
-$$\left\{\gamma^\mu,\gamma^\nu\right\} = 2 g^{\mu\nu}\mathbb{I}.$$
-\textbf{Note:} This is the first anti-commutation relation encountered in this
-course.
+$$\left\{\gamma^\mu,\gamma^\nu\right\} = 2 g^{\mu\nu}\mathbbm{1}.$$
+\begin{obs}
+    This is the first anti-commutation relation encountered in this
+    course.
+\end{obs}
 
 The gamma matrices form a structure called a \textbf{Clifford Algebra} and are
 not Hermitian matrices, since
 $$\left(\gamma^0\right)^\dagger = \gamma^0,\; \left(\gamma^i\right)^\dagger =
 -\gamma^i \longrightarrow \left(\gamma^\mu\right)^\dagger =
 \gamma^0\gamma^\mu\gamma^0$$
+\begin{obs}
+    All the properties listed above can be proven using the Clifford
+    Algebra\footnote{I think, unsure about the Hermiticity and anti-Hermiticity.
+    }.
+\end{obs}
 There is another matrix, called \textit{chirality matrix}
 $$\gamma_5 = i\gamma^0\gamma^1\gamma^2\gamma^3 \longrightarrow
-(\gamma^5)^2=\mathbb{I},\; \left\{\gamma_5,\gamma^\mu\right\} = 0,\;
+(\gamma^5)^2=\mathbbm{1},\; \left\{\gamma_5,\gamma^\mu\right\} = 0,\;
 \gamma_5^\dagger = \gamma_5$$
 \subsection{Action and Lagrangian for Spinor Fields}
 As seen before, the kinetic terms contain derivatives and an invariant is the
@@ -37,8 +44,8 @@ kinetic term explicitly is
 \mathcal{L}=i\begin{pmatrix}
     \psi_L^\dagger&\psi_R^\dagger
 \end{pmatrix}\begin{pmatrix}
-    \mathbb{O}&\mathbb{I}\\
-    \mathbb{I}&\mathbb{O}
+    \mathbb{O}&\mathbbm{1}\\
+    \mathbbm{1}&\mathbb{O}
 \end{pmatrix}\begin{pmatrix}
     \mathbb{O}&\sigma^\mu\\
     \bar\sigma^\mu&\mathbb{O}
@@ -64,18 +71,26 @@ $$\boxed{\mathcal{L}_D = \bar\psi\left(i\gamma^\mu\pd_\mu - m\right)\psi}$$
 with a quick dimensional check, $m$ is indeed the mass associated to the field,
 while the dimension of $\psi$ is $L^{-\flatfrac{3}{2}}$.
 
-\textbf{Note:} Another possible mass term is
-$$\mathcal{L}^m_5 = -im\bar\psi\gamma^5\psi:$$
-this will be explained later.
+\begin{obs}
+    Another possible mass term is
+    $$\mathcal{L}^m_5 = -im\bar\psi\gamma^5\psi:$$
+    this will be explained later\footnote{It was never explained, I think...}.
+\end{obs}
 
-\subsection{Dirac equation and Noether charges}
+\section{The Dirac equation}
+So the Dirac Lagrangian is
+\[
+    \mathcal{L}_\text{Dirac} = \bar\psi (i\gamma_\mu\pd^\mu -m)\psi
+\]
+
 Applying the E-L equation with respect to $\bar\psi,\psi$ yields the equations
 of motion
 $$\boxed{\left(i\gamma^\mu\pd_\mu-m\right)\psi = 0}$$
 $$\boxed{i\pd_\mu\bar\psi\gamma^\mu+m\bar\psi = 0.}$$
 The first of these equations is the \textbf{Dirac equation}.\\
-By construction, the Lagrangian is invariant under phase transformations ($U(1)$)
-of the fields:
+
+The Lagrangian is invariant under global phase transformations of the fields,
+i.e. the action of $U(1)$:
 $$\begin{dcases*}
   \psi\rightarrow\psi'=e^{i\alpha}\psi\to\delta\psi = i\alpha\psi\\
   \bar\psi\rightarrow\bar\psi'=e^{-i\alpha}\bar\psi\to\delta\bar\psi =
@@ -92,3 +107,4 @@ The Noether charge is
 $$Q = \int_{}^{}\dd x^3J^0 = \int_{}^{}\dd^3x \bar\psi\gamma^0\psi = \int_{}^{}
 \dd^3x\psi^\dagger\gamma^0\gamma^0\psi  =\int_{}^{}\dd^3x\psi^\dagger\psi=
 \int\dd^3x\left(\psi_L^\dagger\psi_L+\psi_R^\dagger\psi_R\right)$$
+

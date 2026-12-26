@@ -7,8 +7,8 @@ The fundamental quantity to build a Lagrangian theory is \textbf{the action}, de
 before as
 $$S = \int\dd^4x\mathcal{L}(\phi,\pd_\mu\phi):$$
 in classical mechanics the physical trajectory is the one on which the action (as a 
-functional) is minimal; in QM, even if no trajectory exists, this process can be still
-used in path integral formulation.
+functional of the trajectory) is minimal; in QM, even if no trajectory exists,
+this process can be still used in path integral formulation.
 
 As before stated, the Lagrangian density must be \textit{local}, to guarantee
 causality, \textit{real}, to preserve probability, \textit{Poincaré 
@@ -19,19 +19,19 @@ Other invariances are admitted (and usually present) and are called \textit{inte
 symmetries}: for example the invariance of a spinor under a global phase shift
 guarantees \textbf{charge conservation}.
 \COMMENT{
-\textbf{Example: The Return of Klein-Gordon}\footnote{probably useless,
-maybe take it out}\\
-The K-G equation can be interpreted as an eigenvalue equation for a field:
-$$(\Box+m^2)\phi(x)=0$$
-where the d'Alembert operator $\Box = -P_\mu P^\mu$ is a Casimir operator of
-eigenvalue $m^2$.
+    \textbf{Example: The Return of Klein-Gordon}\footnote{probably useless,
+    maybe take it out}\\
+    The K-G equation can be interpreted as an eigenvalue equation for a field:
+    $$(\Box+m^2)\phi(x)=0$$
+    where the d'Alembert operator $\Box = -P_\mu P^\mu$ is a Casimir operator of
+    eigenvalue $m^2$.
 }
-\section{Least action}
+\section{Least action and Euler Lagrange equations}
 The action in natural units is dimensionless, so the Lagrangian density must have
-units [m$^{-4}$]=[kg$^4$].
+units [L$^{-4}$]=[M$^4$].
 
 Consider an internal symmetry (i.e. a transformation that does not change the
-spacetime coordinates)\footnote{this is equivalent to the small variations of the
+spacetime coordinates)\footnote{This is equivalent to the small variations of the
 trajectory in Lagrangian Mechanics.}:
 $$\phi(x)\rightarrow \phi'(x')=\phi(x)+\delta\phi(x),$$
 the action
@@ -57,34 +57,39 @@ $$0=\int_{}^{}\dd^4x\left[\pdv[]{\mathcal{L}}{\phi}-\pd_\mu\pdv[]{\mathcal{L}}
 {(\pd_\mu\phi)}\delta \phi\right).$$
 If the variation of the fields $\delta\phi$ goes to zero at the boundary of the
 surface enclosing the dominion of integration (i.e. infinity)\footnote{
-this is the case for all physical fields.}, the second integral
+This is the case for all physical fields.}, the second integral
 is zero by the divergence theorem and the action is stationary if and only if
 $$\boxed{\pdv[]{\mathcal{L}}{\phi}-\pd_\mu\pdv[]{L}{(\pd_\mu\phi)}=0}$$
-which is called the \textbf{Euler-Lagrange equation} for fields.
+which is called the \textbf{Euler-Lagrange equation} for fields\footnote{A
+pedantic student may want to use functional derivatives in place of partial
+ones.}.
 
-\textbf{Note}: the E-L equation is invariant under transformations in the form
-$$\mathcal{L}'=\mathcal{L}+\pd_\mu\Lambda^\mu$$
-where $\Lambda^\mu$ is any 4-vector function: these are called \textit{canonical
-transformations}. A trivial example of these transformations are simple translations
-of $\mathcal{L}\rightarrow\mathcal{L}+C$.
+\begin{obs}
+    The E-L equation is invariant under transformations in the form
+    $$\mathcal{L}'=\mathcal{L}+\pd_\mu\Lambda^\mu(x^\nu)$$
+    where $\Lambda^\mu$ is any 4-vector function: these are called \textit{canonical
+    transformations}. A trivial example of these transformations are simple translations
+    of $\mathcal{L}\rightarrow\mathcal{L}+C$.
+\end{obs}
 
 \section{Noether's Theorem}
 This is one of the pivotal theorems of QFT and all of theoretical physics and it
 states
 
-\noindent\fbox{%
-    \parbox{\textwidth}{%
-    \textit{To each symmetry of a system corresponds a 4-current satisfying a
-    continuity equation and a conserved quantity, called Noether charge.}
-    }%
-}
+\begin{thm}[Noether]
+    To each symmetry of a system corresponds a 4-current satisfying a
+    continuity equation and a conserved quantity, called Noether charge.
+\end{thm}
 
-Consider a transformation that acts both on the coordinates and a field
+\begin{proof}
+Given a Lagrangian density \(\mathcal{L}\), consider a symmetry,
+i.e. a transformation that acts both on the coordinates and a field
 $$\begin{dcases*}
   x'^\mu = x^\mu + \delta x^\mu\\
   \phi'(x')=\phi(x)+\Delta\phi(x)
   \end{dcases*}$$
-which does not change the action $S$\footnote{This is the definition of symmetry}.
+which does not change the action $S$.
+
 Staring with $\phi$ as a solution to the E-L equation, the action is invariant under
 the transformation if and only if
 $$\Delta S =0=\int_{}^{}\dd^4x\Delta\mathcal{L}+\int_{}^{}\delta(\dd^4x)\mathcal{L}$$
@@ -136,7 +141,9 @@ $$0=\int_{}^{}\dd^3x \pd_\mu J^\mu = \int_{}^{}\dd^3x \pd_0J^0+
 \underbrace{\int_{}^{}\dd^3x\pd_i J^i}_{=0\text{ by div thm}}=
 \int_{}^{}d^3x\pdv[]{J^0}{t} = \dv[]{}{t}\int_{}^{}\dd^3xJ^0:=\dv[]{Q}{t}=0$$
 so the Noether charge which is conserved is
-$$\boxed{Q = \int_{}^{}d^3xJ^0(x^\mu).}$$
+$$\boxed{Q = \int_{}^{}d^3xJ^0(x^\mu).} \qedhere$$
+\end{proof}
+
 It is useful to rewrite the Noether current in terms of $\Delta\phi$:
 recalling that
 $$\delta\phi = \Delta\phi - \pd_\nu\phi\delta x^\nu$$

@@ -11,11 +11,11 @@ Combining, in the Weyl basis
 $$\gamma_5\sigma^{\mu\nu} = \frac{i}{2}\varepsilon^{\mu\nu\rho\sigma}
 \sigma_{\sigma\rho}$$
 and, recalling the Pauli-Lubanski vector, it is true that
-$$W^\mu = \frac{1}{2}\varepsilon^{\mu\nu\rho\sigma}P_\nu M_{\rho\sigma}=
--\frac{i}{2}\gamma_5\sigma^{\mu\nu}P_\nu.$$
+$$W^\mu = \frac{1}{2}\varepsilon^{\mu\nu\rho\sigma}p_\nu M_{\rho\sigma}=
+-\frac{i}{2}\gamma_5\sigma^{\mu\nu}p_\nu.$$
 In the rest frame of the particle, the 4-vectors have value
 \begin{gather*}
-P^\nu = (m,\mathbf{0}),\; W^\mu = (0, -mS^i)
+p^\nu = (m,\mathbf{0}),\; W^\mu = (0, -mS^i)
 \end{gather*}
 and the spin operator is defined to be
 $$\Sigma^i = \frac{-2}{m}W^i=\begin{pmatrix}
@@ -24,23 +24,26 @@ $$\Sigma^i = \frac{-2}{m}W^i=\begin{pmatrix}
 \end{pmatrix}
 $$
 With this definition, helicity is
-$$h = \frac{\Sigma_iP^i}{|\mathbf{P}|} = \sigma_i\hat P^i$$
+$$h = \frac{\Sigma_iP^i}{|\mathbf{p}|} = \sigma_i\hat p^i$$
 and, \textbf{for massless particles only}, chirality is
-$$\gamma_5 = \frac{\Sigma_iP^i}{|\mathbf{P}|}$$
+$$\gamma_5 = \frac{\Sigma_ip^i}{|\mathbf{p}|}$$
 
-\subsection{Solution to the Dirac Equation}
+\section{Solution to the Dirac Equation}
 Before solving the equation, it is necessary to introduce the
 \textbf{Dirac representation} of the spinor, in which $\gamma^0$ and
 $\gamma_5$ have different forms:
 $$\gamma^0 = \begin{pmatrix}
-    \mathbb{I}&\mathbb{O}\\
-    \mathbb{O}&-\mathbb{I}
+    \mathbbm{1}&\mathbb{O}\\
+    \mathbb{O}&-\mathbbm{1}
 \end{pmatrix},\; \gamma_5=\begin{pmatrix}
-    \mathbb{O}&\mathbb{I}\\
-    \mathbb{I}&\mathbb{O}
+    \mathbb{O}&\mathbbm{1}\\
+    \mathbbm{1}&\mathbb{O}
 \end{pmatrix}.
 $$
-And the spinor is interpreted as having the first two components representing
+This is an alternative to the Weyl representation and it too satisfies the
+Clifford algebra of the \(\gamma\) matrices.
+
+The spinor is interpreted as having the first two components representing
 \textit{positive energy solutions, particles} and the last two representing
 \textit{negative energy solutions, antiparticles}.
 
@@ -48,106 +51,133 @@ Consider now the Dirac equation
 $$i\gamma^\mu\pd_\mu\psi(x^\mu) = m\psi(x^\mu)$$
 this is clearly a plane wave equation, with solutions in the form
 $$\begin{dcases*}
-    \psi_1(x^\mu) = u_s(P^i) e^{-iP_\mu x^\mu}\\
-    \psi_2(x^\mu) = v_s(P^i) e^{iP_\mu x^\mu}
+    \psi_1(x^\mu) = u_s(p^i) e^{-ipx}\\
+    \psi_2(x^\mu) = v_s(p^i) e^{ipx}
 \end{dcases*}
 $$
-where $u_s,v_s$ are 4-component spinors that depend only on the $3-$momentum, since
+where \(px = p_\mu x^\mu\) and
+$u_s,v_s$ are 4-component spinors that depend only on the $3-$momentum, since
 the 0-component is fixed by the dispersion relation
-$$E^2 = P_iP^i+m^2$$
+$$E^2 = p_ip^i+m^2$$
 which will become important later.
 
+The solution has this form because, as proven earlier, each component of the Dirac
+spinor obeys the Klein-Gordon equation.
+
+The general solution is
+$$\psi(x^\mu) = Au_s(P^i)e^{-iP_\mu x^\mu}+ Bv_s(P^i)e^{iP_\mu x^\mu}$$
 The $\psi_1$ solution is an inbound plane wave with positive energy,
 representing a \textbf{particle}, while the other is an outbound
 plane wave with negative energy, representing an \textbf{antiparticle}.
 
-The general solution is
-$$\psi(x^\mu) = Au_s(P^i)e^{-iP_\mu x^\mu}+ Bv_s(P^i)e^{iP_\mu x^\mu}$$
-substituting $\psi_1$ and $\psi_2$ respectively into the equation yields
-$$(i\gamma^\mu P_\mu -m)u_s(P^i) = 0 \to (i\slashed{P}-m)u_s(P^i)=0$$
-$$(i\gamma^\mu P_\mu +m)v_s(P^i) = 0 \to (i\slashed{P}+m)v_s(P^i)=0$$
-Rewriting these equations in the rest frame of the particle, 
-$\slashed{P} = \gamma^0P_0 = \gamma^0m$
+Substituting $\psi_1$ and $\psi_2$ respectively into the Dirac equation yields
+\begin{align*}
+    (i\gamma^\mu \pd_\mu -m)u_s(p^i)e^{-ipx} = 0 &\iff (\slashed{p}-m)u_s(p^i)=0\\
+    (i\gamma^\mu \pd_\mu -m)v_s(p^i)e^{ipx} = 0 &\iff (\slashed{p}+m)v_s(p^i)=0,
+\end{align*}
+which are called the \textit{momentum-space Dirac Equations}.
+
+Since the expression of the solution field is covariant, these can be rewritten
+in the rest frame of the particle, i.e. a frame of reference in which
+\(p_i\equiv0\), so 
+$\slashed{p} = \gamma^0p_0 = \gamma^0m$:
 \begin{gather*}
-m(\gamma^0-\mathbb{I})u_s = 0
+m(\gamma^0-\mathbbm{1})u_s = 0
 \iff m\begin{pmatrix}
     \mathbb{O}&\mathbb{O}\\
-    \mathbb{O}&-2\mathbb{I}
+    \mathbb{O}&-2\mathbbm{1}
 \end{pmatrix}\begin{pmatrix}
 u\\\tilde u
 \end{pmatrix} = 0\\
-m(\gamma^0+\mathbb{I})v_s = 0
+m(\gamma^0+\mathbbm{1})v_s = 0
 \iff m\begin{pmatrix}
-    \mathbb{O}&\mathbb{O}\\
-    \mathbb{O}&2\mathbb{I}
-\end{pmatrix}\begin{pmatrix}
+    2\mathbbm{1}&\mathbb{O}\\
+    \mathbb{O}&\mathbb{O}
+    \end{pmatrix}\begin{pmatrix}
 v\\\tilde v
-\end{pmatrix} = 0\\
+\end{pmatrix} = 0
 \end{gather*}
 The first equation yields the fact that $\tilde u(0)$ is the $\begin{pmatrix}0\\0
 \end{pmatrix}$ vector, and that $u(0)$ is free: so it is chosen to be either
-$\begin{pmatrix}1\\0\end{pmatrix}$ or$\begin{pmatrix}0\\1\end{pmatrix}$;
-the other equation tells a similar tale, so the $u,v$ are
+$\begin{pmatrix}1\\0\end{pmatrix}$ or $\begin{pmatrix}0\\1\end{pmatrix}$;
+the other equation tells a similar tale, so the $u,v$'s are
 $$
 u_1(0) = \begin{pmatrix}1\\0\\0\\0\end{pmatrix},\;
 u_2(0) = \begin{pmatrix}0\\1\\0\\0\end{pmatrix},\;
-v_1(0) = \begin{pmatrix}0\\0\\1\\0\end{pmatrix},\;
-v_2(0) = \begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+v_1(0) = \begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+v_2(0) = \begin{pmatrix}0\\0\\1\\0\end{pmatrix},\;
 $$
 Defining
-$$\chi_1 = \begin{pmatrix}1\\0\end{pmatrix},\;
-\chi_2 = \begin{pmatrix}0\\1\end{pmatrix}$$
+$$
+\chi_1 = \begin{pmatrix}1\\0\end{pmatrix},\;
+\chi_2 = \begin{pmatrix}0\\1\end{pmatrix},\;
+\varphi_1 = \begin{pmatrix}0\\1\end{pmatrix},\;
+\varphi_2 = \begin{pmatrix}1\\0\end{pmatrix}
+$$
 they can be expressed as
 $$u_s(0)=\begin{pmatrix}\chi_s\\\mathbf{0}\end{pmatrix},\;
 v_s(0)=\begin{pmatrix}\mathbf{0}\\\varphi_s\end{pmatrix}.$$
-The normalization is $\bar u u =2m$.
+The normalization is set so that $\bar u u =2m$.
 
 To find the general solution from the rest frame solution, one can perform a
-boost to a generic reference frame and get the general solution\footnote{see prof.
+boost to a generic reference frame and get the general solution\footnote{See prof.
 Boglione handwritten notes for the explicit calculations.}, but it can also
 be found by using the properties of the Clifford Algebra.
 
 Recalling the properties of the Clifford algebra,
-$$(\slashed{P}-m)(\slashed{P}+m)=(P_\nu P_\mu\gamma^\mu\gamma^\nu - m^2) = 
-(P_\mu P_\nu\frac{1}{2}\underbrace{\left\{\gamma^\mu,\gamma^\nu\right\}}_{
-=2g^{\mu\nu}}-m^2)=(P_\mu P^\mu-m^2)=0,$$
+$$(\slashed{p}-m)(\slashed{p}+m)=(p_\nu p_\mu\gamma^\mu\gamma^\nu - m^2) = 
+(p_\mu p_\nu\frac{1}{2}\underbrace{\left\{\gamma^\mu,\gamma^\nu\right\}}_{
+=2g^{\mu\nu}}-m^2)=(p_\mu p^\mu-m^2)=0,$$
 so this operator applied to one of the spinors yields again $0$:
 \begin{gather*}
-(\slashed{P}-m)\underbrace{(\slashed{P}+m)u_s(0)}_{:=u_s(P^i)}=0\to
-u_s(P^i)=(\slashed{P}+m)u_s(0)\\
-(\slashed{P}+m)\underbrace{(-\slashed{P}+m)v_s(0)}_{:=v_s(P^i)}=0\to
-v_s(P^i)=(-\slashed{P}+m)v_s(0).
+(\slashed{p}-m)\underbrace{(\slashed{p}+m)u_s(0)}_{:=u_s(p^i)}=0\to
+u_s(p^i)=(\slashed{p}+m)u_s(0)\\
+(\slashed{p}+m)\underbrace{(-\slashed{p}+m)v_s(0)}_{:=v_s(p^i)}=0\to
+v_s(p^i)=(-\slashed{p}+m)v_s(0).
 \end{gather*}
 Expressing the parentheses explicitely:
 \begin{gather*}
-u_s(P^i)=(\slashed{P}+m)u_s(0) = \begin{pmatrix}
-    (E+m)\mathbb{I}&\sigma_i P^i\\
-    -\sigma_iP^i& -(E-m)\mathbb{I}
+u_s(p^i)=(\slashed{p}+m)u_s(0) = \begin{pmatrix}
+    (E+m)\mathbbm{1}&-\sigma_i p^i\\
+    \sigma_ip^i& -(E-m)\mathbbm{1}
 \end{pmatrix}\begin{pmatrix}\chi_s\\0\end{pmatrix}=
 (E+m)\begin{pmatrix}
 \chi_s \\
-\frac{-\sigma_iP^i}{E+m}\chi_s
+\frac{\sigma_ip^i}{E+m}\chi_s
 \end{pmatrix}\\
-    v_s(P^i) = (E+m)\begin{pmatrix}
-    \frac{-\sigma_iP^i}{(E+m)}\\\varphi_s
+    v_s(p^i) = (E+m)\begin{pmatrix}
+    \frac{\sigma_ip^i}{(E+m)}\varphi_s\\\varphi_s
     \end{pmatrix}. 
 \end{gather*}
-The orthonormalization relations are
+From the normalization of \(u(0),v(0)\), the orthonormalization relations are
 \begin{gather*}
-\bar u_s(P^i) u_r(P^i) = 2m\delta_{sr},\\
-u^\dagger_s(P^i)u_r(P^i) = 2E\delta_{sr},\\
-\bar v_s(P^i)v_r(P^i) = -2m\delta_{sr},\\
-v^\dagger_s(P^i)v_r(P^i) = 2E\delta_{sr}.
+\bar u_s(p^i) u_r(p^i) = 2m\delta_{sr},\\
+u^\dagger_s(p^i)u_r(p^i) = 2E\delta_{sr},\\
+\bar v_s(p^i)v_r(p^i) = -2m\delta_{sr},\\
+v^\dagger_s(p^i)v_r(p^i) = 2E\delta_{sr}.
 \end{gather*}
 and the spin sums are
 \begin{gather*}
-    \sum_{s=1}^{2}u_s\bar u_s =\slashed{P}+m,\;
-    \sum_{s=1}^{2}v_s\bar v_s =\slashed{P}-m.
+    \sum_{s=1}^{2}u_s\bar u_s =\slashed{p}+m,\;
+    \sum_{s=1}^{2}v_s\bar v_s =\slashed{p}-m.
 \end{gather*}
 The energy projectors (useful for something) are
 \begin{gather*}
-    \left[\Lambda_+(P^i)\right]_{\alpha\beta} =
-    \sum_{2=1}^{2} \frac{u^s_\alpha\bar u^s_\beta}{2m}
+    \left[\Lambda_+(p^i)\right]_{\alpha\beta} =
+    \sum_{2=1}^{2} \frac{u^s_\alpha(p)\bar u^s_\beta(p)}{2m}\\
+    \left[\Lambda_-(p^i)\right]_{\alpha\beta} = -\sum_{s}^{} \frac{v^s_\alpha(p)\bar
+    v^s_\beta(p)}{2m}
 \end{gather*}
-and act like [... anche lambda- vedi foto]
+and act like
+\begin{gather*}
+    \begin{dcases*}
+        \Lambda_+(p) u^{s}(p) = u^s(p)\\
+        \Lambda_+(p) v^{s}(p) = 0
+    \end{dcases*}\\
+    \begin{dcases*}
+        \Lambda_-(p) v^{s}(p) = v^s(p)\\
+        \Lambda_-(p) u^{s}(p) = 0
+    \end{dcases*}\\ 
+\end{gather*}
+
 

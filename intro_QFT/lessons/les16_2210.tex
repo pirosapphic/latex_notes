@@ -1,17 +1,17 @@
 
 \lesson{22/10}
 The momentum operator can be derived in a similar fashion to the Hamiltonian:
-$$\hat P^i = \int \dd^3x \hat T\indices{^i_0} = \int \dd ^3x\hat\pi\pd^i\hat\phi$$
-substituting in the F.Ts of the two fields and using the commutation relations;
-using the normal ordering this yields
-$$:\hat P^i: = \int \dd^3k k^i\hat a^\dagger_k \hat a_k$$
+$$\hat p^i = \int \dd^3x \hat T\indices{^i_0} = \int \dd ^3x\hat\pi\pd^i\hat\phi$$
+substituting in the Fourier Transforms of the two fields and using the commutation
+relations; using the normal ordering this yields
+$$N(\hat P^i) = \int \dd^3k k^i\hat a^\dagger_k \hat a_k$$
 which is similar in form to $\hat H$, since $\omega_k=k^0$.
 \subsection{Fock Space}
 The space of the states on which the operators are defined is 
-a "reordered" Hilbert Space:
+a ``reordered'' Hilbert Space:
 $$\mathcal{H}_\text{Fock} = \mathcal{H}_1\oplus\mathcal{H}_2\oplus...$$
 where $\mathcal{H}_1$ is the Hilbert subspace in which the basis is made
-by all the stated with $1$ particle and
+by all the states with $1$ particle and
 $$\mathcal{H}_i = \underbrace{\mathcal{H}_1\otimes\mathcal{H}_1\otimes...}_
 {i \text{ times}}.$$
 The $\mathcal{H}_0$ space is trivial, as it contains only the vacuum state
@@ -35,7 +35,7 @@ $$\hat n(\mathbf{k})\ket{n(\mathbf{k})}=n\ket{n(\mathbf{k})}.$$
 The orthogonality condition
 $$\bra{\mathbf{k}}\ket{\mathbf{k'}}=\delta^3(\mathbf{k-k'})$$
 is not Lorentz invariant, so the normalization is set to be
-$$\int \dd^3k\frac{1}{(2\pi)^32\omega_k}\ket{k}\bra{k}=\mathbb{I}$$
+$$\int \dd^3k\frac{1}{(2\pi)^32\omega_k}\ket{k}\bra{k}=\mathbbm{1}$$
 where $\ket{k}$ is the state with 4-momentum $k$ and differs
 from $\ket{\mathbf{k}}$ only by a normalization
 $$\ket{k} = (2\pi)^{\frac{3}{2}}\sqrt{2\omega_k}\ket{\mathbf{k}}.$$
@@ -62,7 +62,7 @@ for the Dirac Field). Moreover the commutation relation does not forbid the
 successive creation of $n$ particles with the same momentum $k^i$:
 $$\forall n,\; (a^\dagger(k))^n\ket{0}\neq0$$
 effectively resembling the Bose-Einstein statistic.
-\subsection{Canonical Quantization of the charged scalar field}
+\section{Canonical Quantization of the charged scalar field}
 The Lagrangian of the charged scalar field is
 $$\mathcal{L}=\pd_\mu\phi^\dagger\pd^\mu\phi - m^2\phi\phi^\dagger;$$
 the conjugated fields are two:
@@ -85,9 +85,10 @@ The Fourier transforms of the two fields are
     \phi^\dagger(x^\mu) = \int \frac{\dd^3k}{(2\pi)^{\frac{3}{2}}\sqrt{2\omega_k}}
     \left[a^\dagger_ke^{ikx}+b_k e^{-ikx}\right]\\
 \end{gather*}
-\textbf{Note} There are two sets of operators because the charged scalar field
-is composed of two different real scalar fields.
-
+\begin{obs}
+    There are two sets of operators because the charged scalar field
+    is composed of two different real scalar fields.
+\end{obs}
 And so, $a$ are associated to particles, while $b$ to antiparticles.
 
 The canonical commutation relations yield
@@ -97,9 +98,9 @@ and all others are zero: this is the algebraic structure of two decoupled
 harmonic oscillators.
 
 With a big ugly calculation, the normal ordered Hamiltonian turns out to be
-$$:H: = \int \dd ^3k\omega_k\left(a_k^\dagger a_k+b^\dagger_k b_k\right)=
+$$N(H) = \int \dd ^3k\omega_k\left(a_k^\dagger a_k+b^\dagger_k b_k\right)=
 \int \dd ^3x \omega_k\left(n^a(\mathbf{k})+n^b(\mathbf{k})\right).$$
-\subsubsection{Noether currents and charges}
+\subsection{Noether currents and charges}
 Recall that the charged scalar field Lagrangian is invariant under the
 transformation
 $$\phi\to\phi'=e^{i\alpha}\phi:$$
@@ -107,14 +108,15 @@ the Noether current associated to this symmetry is an operator and it is
 $$J^\mu = \phi^\dagger\pd_\mu\phi - \pd_\mu\phi^\dagger \phi$$
 and the conserved charge is
 $$Q = \int \dd^3x J^0 = \int \dd^3x (\phi^\dagger\dot\phi-\dot\phi^\dagger\phi)$$
-replacing the fields' F.Ts in this expression yields
+replacing the fields' Fourier Transforms in this expression yields
 $$Q=\int \dd^3k \left(a^\dagger_ka_k - b^\dagger_kb_k\right) = 
 \int \dd^3k \left(n^a(\mathbf{k})-n^b(\mathbf{k})\right).$$
-This can be interpreted as the \textit{total charge} of the system, with the "a"
-particles have positive charge, while the "b" particles have negative charge:
-the conserved quantity is then the total (Abelian) charge and this conservation
-means that creating an "a" particle implies creating a "b" particle.
-\subsection{Canonical Quantization of the Dirac Field}
+This can be interpreted as the \textit{total charge} of the system, with the 
+``a" particles have positive charge, while the ``b" particles have negative
+charge: the conserved quantity is then the total (Abelian) charge and this
+conservation
+means that creating an ``a" particle implies creating a ``b" particle.
+\section{Canonical Quantization of the Dirac Field}
 The Lagrangian for the spinorial field is
 $$\mathcal{L}=\bar\psi(i\gamma^\mu\pd_\mu-m)\psi$$
 The conjugated fields are
@@ -135,5 +137,7 @@ $$
 \left\{\psi_s(t,x),\psi_r^\dagger(t,y)\right\}=\delta^3(\mathbf{x-y})\delta_{rs},
 \;\text{with }r,s=1,2.
 $$
-\textbf{Note} Since the fields are spinors, these anticommutation relations also
-depend on the spin of the field.
+\begin{obs}
+    Since the fields are spinors, these anticommutation relations also
+    depend on the spin of the field.
+\end{obs}

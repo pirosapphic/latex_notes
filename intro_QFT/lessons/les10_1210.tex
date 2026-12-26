@@ -1,7 +1,8 @@
 \lesson{12/10}
 \subsection{Charged scalar field}
-For the simple scalar field considered earlier, no internal symmetries can be
-found (?): to generalize the concept, one must consider a complex field, which has
+For the simple scalar field Lagrangian considered earlier, no internal symmetries,
+i.e. transformations that do not affect coordinates,
+can be found: to generalize the concept, one must consider a complex field, which has
 multiple components while retaining the fact that it is scalar:
 consider two independent real scalar fields $\phi_1,\phi_2$ and their linear
 combinations
@@ -23,7 +24,7 @@ Consider the internal transformation that gives an arbitrary phase shift to the 
 \phi\rightarrow{\phi^\dagger}'=e^{i\alpha}\phi\rightarrow{\phi^\dagger}'=\phi^\dagger
 + i\alpha\phi^\dagger
 \end{gather*}
-this is a symmetry with respect to the group $U(1)$.
+this is a global symmetry with respect to the group $U(1)$.
 
 The Noether current is
 $$J^\mu = \pdv[]{\mathcal{L}}{\pd_\mu\phi}\delta\phi + \pdv{\mathcal{L}}
@@ -35,8 +36,10 @@ Noether's theorem states that the quantity
 $$Q = \int_{}^{}\dd^3 x J^0 = i\int_{}^{}\dd^3x \left(\phi^\dagger\dot\phi-
 \phi\dot\phi^\dagger\right)$$
 is conserved: in classical field theory, this does not seem like much, but with
-canonical quantization it will be clear that this $Q$ is \textbf{the total charge of
+canonical quantization it will be clear that this $Q$ is \textbf{the total
+(Abelian) charge of
 the system}.
+\newpage
 \section{Spinor Field}
 In this section the spinor field will be defined and its invariances will be studied.
 \subsection{Spinor representations of the Lorentz Group}
@@ -68,14 +71,23 @@ K^i = \mp i \frac{\sigma^i}{2}\rightarrow \exp\left[\mp\frac{1}{2}\eta_i\sigma^i
 \end{gather*}
 Where the $\mp$ sign distinguishes
 $$K_L^i = -i\frac{\sigma^i}{2},\,K_R^i = +i\frac{\sigma^i}{2}.$$
+This is the difference between left and right-handed Weyl spinors.
+
+These realizations satisfy the algebras of the \(J\)'s and \(K\)'s and come from
+the definition of the \(\left(\frac12,0\right)\) and \(\left(0,\frac12\right)\)
+representations (they can be found expressing \(N,N^\dagger\) in terms of
+\(J,K\)).  
+
 So the Lorentz transformations are 
 \begin{gather*}
 \Lambda_L = \exp\left[\frac{1}{2}\sigma^i\left(i\omega_i-\eta_i\right)\right]\\
 \Lambda_R = \exp\left[\frac{1}{2}\sigma^i\left(i\omega_i+\eta_i\right)\right].
 \end{gather*}
 These transformation are related:
-$$\Lambda_L^{-1} = \Lambda_R^\dagger,\; \sigma^2\Lambda_L\sigma^2,\;
-\Lambda_L^T\sigma^2\Lambda_L =\sigma^2,\;\Lambda_L^T=\sigma^2 \Lambda_L^{-1}\sigma_2$$
+$$\Lambda_L^{-1} = \Lambda_R^\dagger,\quad
+\sigma^2\Lambda_L\sigma^2 = \Lambda^*_R,\quad
+\Lambda_L^T\sigma^2\Lambda_L =\sigma^2,\quad
+\Lambda_L^T=\sigma^2 \Lambda_L^{-1}\sigma_2$$
 and the relations hold switching $R$ and $L$; these properties produce an interesting
 result
 $$\sigma^2\psi^*_L\underset{\text{L.T.}}\rightarrow\sigma^2\Lambda_L^*\psi^*_L = 
@@ -114,8 +126,8 @@ $$\psi_L^\dagger\psi_R.$$\\
 
 Another way to determine invariants uses the 4D extension of the Pauli matrices
 \begin{gather*}
-\sigma^\mu = (\mathbb{I},\sigma^i), \\
-\bar\sigma^\mu = (\mathbb{I}, -\sigma^i)
+\sigma^\mu = (\mathbbm{1},\sigma^i), \\
+\bar\sigma^\mu = (\mathbbm{1}, -\sigma^i)
 \end{gather*}
 to build 4-vectors like
 \begin{gather*}
@@ -157,7 +169,7 @@ proper and improper orthochronous Lorentz transformations
 $$L^\uparrow = L^\uparrow_+\cup L^\uparrow_-,$$
 which contains parity operators.
 In this group, the sum of the two representations of the restricted Lorentz group
-is \textit{an irreducible representation}: the generators are the $4$ Dirac
+is \textit{an irreducible representation of} \(L^\uparrow\): the generators are the $4$ Dirac
 $\gamma^\mu$ matrices, which in the Weyl representations are
 \begin{gather*}
 \gamma^\mu =\begin{pmatrix}
@@ -165,8 +177,8 @@ $\gamma^\mu$ matrices, which in the Weyl representations are
     \bar\sigma^\mu&\mathbb{O}
 \end{pmatrix}\longrightarrow
 \gamma_0 = \begin{pmatrix}
-    \mathbb{O}&\mathbb{I}\\
-    \mathbb{I}&\mathbb{O}
+    \mathbb{O}&\mathbbm{1}\\
+    \mathbbm{1}&\mathbb{O}
 \end{pmatrix},\,\gamma^i = \begin{pmatrix}
     \mathbb{O}&\sigma^i\\
     \sigma^i&\mathbb{O}

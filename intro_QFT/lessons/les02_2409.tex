@@ -4,11 +4,13 @@
 \section{Natural units}
 From this point onwards, natural units will be used:
 $$\hbar = c = 1$$
-\textbf{Note:} this messes up dimensionality, but, conveniently, forces mass and energy to have
-the same units
-$$E=mc^2\underset{c=1}\rightarrow E=m,$$
-and length and time to have the same dimensionality
-$$x=ct\underset{c=1}\rightarrow[x]=[t].$$
+\begin{obs}
+    This messes up dimensionality, but, conveniently, forces mass and energy to have 
+    the same units
+    $$E=mc^2\underset{c=1}\rightarrow [E]=[m],$$
+    and length and time to have the same dimensionality
+    $$x=ct\underset{c=1}\rightarrow[x]=[t].$$
+\end{obs}
 To convert back into more familiar units the constants are, respectively,
 $$c=299.792.458\text{ m/s}$$
 $$\hbar c \approx 0.97 \text{ GeV$\cdot$fm}$$
@@ -51,17 +53,19 @@ the probabilistic approach.
 
 Paul Dirac used another approach, he wanted to decrease the order of space derivative (instead of
 increasing the time derivative order, like K-G): this result was better, but for free particles
-it yielded a double solution with $E<0$ states, violating a fundamental QM theorem!\\
+it yielded a double solution with $E<0$ states, violating a fundamental QM theorem!
+
 For this reason, he devised the concept of the \textit{Dirac sea}:
 these $E<0$ states must all be occupied (because they cannot be observed), and a uniform charge
 can be factored out of Maxwell's equations with proper boundary conditions; when one of these
-particles in the sea is excited, the "hole" left behind can be perceived as a "positive electron":
+particles in the sea is excited, the ``hole" left behind can be perceived as a ``positive electron":
 he predicted the existence of \textit{antiparticles}.
 
 This interpretation is still classical, but it begins to convey the concept that a finite number
 of particles is \textit{not} possible for relativistic QM, so the concept of wavefunctions must be
 left behind in favour of field theories.
-\section{Symmetries and conservations}
+\chapter{Elements of Group Theory}
+
 To build a theory, it is necessary to start with principles and symmetry:
 \textbf{Lorentz-invariance} to guarantee the conservation of distance between points (this is also
 useful to define a metric topology!).
@@ -70,7 +74,8 @@ Why symmetry? Noether theorem states that for every 4-current that respects a co
 $$\partial_\mu J^\mu=0$$
 there is a conserved Noether charge
 $$Q:=\int_{}^{}\dd^3xJ^0\text{, so that }\dv[]{Q}{t}=0$$
-\subsection{Lorentz-Poincaré group}
+this will be explored in more detail.
+\section{Lorentz-Poincaré group}
 The Lorentz invariant is
 $$s^2=t^2-x_ix^i = t'^2-x_i'x'^i = x_\mu x^\mu:$$
 the Lorentz group is the set of all transformations $x^\mu\rightarrow x'^\mu$ over the Minkowski
@@ -80,9 +85,11 @@ the invariant is conserved \textbf{if and only if}
 $$\boxed{g_{\mu\nu}\Lambda\indices{^\mu_\rho}\Lambda\indices{^\nu_\sigma} = g_{\rho\sigma}.}$$
 The covariant quantities transform with the inverse matrix
 $$x'_\mu = \Lambda\indices{_\nu^\mu} x'_\nu$$
-\textbf{Observation 1} Since $g_{\mu\nu}$ is a symmetric matrix, this equation encompasses $10$
-constraints on $\Lambda\indices{^\mu_\nu}$, leaving $3$ degrees of freedom for rotations and $3$ for
-boosts.
+\begin{obs}
+    Since $g_{\mu\nu}$ is a symmetric matrix, this equation encompasses $10$
+    constraints on $\Lambda\indices{^\mu_\nu}$, leaving $3$ degrees of freedom for rotations and $3$ for
+    boosts.
+\end{obs}
 
 \textbf{Naming convention} Consider the determinant of the invariance condition:
 $$\det(\Lambda^Tg\Lambda)=\det(g)\iff\det(\Lambda)^2=1\iff\det(\Lambda)=\pm1$$
@@ -106,4 +113,4 @@ These 2 divisions split the Lorentz group into 4 parts
     \item Improper and non-orthochronous $L^{\downarrow}_-$: total inversion of spacetime.
 \end{itemize}
 \textbf{Note} The only subgroup is $L^\uparrow_+$, as it is the only one that contains the identity
-matrix $\mathbb{I}$.
+matrix $\mathbbm{1}$.

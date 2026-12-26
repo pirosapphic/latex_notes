@@ -33,7 +33,7 @@ where $U_I$ is the \textbf{time evolution operator in the interacting picture}.
 The derivative of $U_I$ is
 $$i\pdv[]{}{t}U_I = e^{iH_0(t-t_0)}(H-H_0)e^{-iH(t-t_0)}$$
 recalling $H-H_0=H_\text{int}$ and inserting
-$\mathbb{I}=e^{=iH_0(t-t_0)}e^{iH_0(t-t_0)}$ yields
+$\mathbbm{1}=e^{=iH_0(t-t_0)}e^{iH_0(t-t_0)}$ yields
 $$i\pdv[]{}{t}U_I(t,t_0) = \underbrace{e^{iH_0(t-t_0)}H_\text{int}
 e^{-iH_0(t-t_0)}}_{H_I(t)}\underbrace{e^{iH_0(t-t_0)}e^{-iH(t-t_0)}}_
 {U_I(t,t_0)}$$
@@ -47,7 +47,7 @@ is here needed.
 
 The QM form of the solution is still correct:
 $$U_I(t,t_0) = T\exp\left[-i\int_{t_0}^t \dd t' H_I(t')\right]=
-\mathbb{I} + (-i)\int_{t_0}^t \dd t' H_I(t') + \frac{(-i)^2}{2!}\int_{t_0}^t
+\mathbbm{1} + (-i)\int_{t_0}^t \dd t' H_I(t') + \frac{(-i)^2}{2!}\int_{t_0}^t
 \dd t_1\int_{t_0}^{t}\dd t_2 T\left[H_I(t_1)H_I(t_2)\right]+...
 $$
 but a problem arises with $\pdv[]{}{t}U_I(t,t_0)$, since the double (and higher
@@ -78,7 +78,7 @@ $$H\ket{\Omega}=E_0\ket{\Omega}$$
 with, in general, $E_0\neq 0$.
 
 Consider the complete set of eigenstates of the full Hamiltonian
-$$\ket{n}\to\sum_{n}^{}\ket{n}\bra{n}=\mathbb{I}$$
+$$\ket{n}\to\sum_{n}^{}\ket{n}\bra{n}=\mathbbm{1}$$
 and evolve the vacuum state up to a time $T>0$
 $$e^{-iHT}\ket{0} = e^{-iHT}\sum_{n}^{}\ket{n}\bra{n}\ket{0}=
 \sum_{n}^{}e^{-iE_nT}\ket{n}\bra{n}\ket{0}

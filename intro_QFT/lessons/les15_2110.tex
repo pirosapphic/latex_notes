@@ -9,7 +9,7 @@ There are several ways to do so, but the simplest to approach is
 \textbf{Canonical Quantization}, while the better and more difficult approach,
 \textbf{Path Integral Quantization} will be employed for interacting theories
 in the Foundations of QFT course.
-\section{Canonical Quantization: general idea}
+
 The core idea is to promote the classical fields to \textit{field operators}
 $$\phi(x^\mu) \longrightarrow \hat \phi(x^\mu),$$
 specify its commutation relations with other fields and then express
@@ -25,7 +25,7 @@ Schematically, the process can be divided in
     \item Expand the field(s) as Fourier Transforms;
     \item Solve for the eigenvalues and eigenstates of the Hamiltonian.
 \end{itemize}
-\subsection{Canonical Quantization of the Scalar Field}
+\section{Canonical Quantization of the Scalar Field}
 The Lagrangian of the scalar field is
 $$\mathcal{L}(\phi(x^\mu),\pd_\mu\phi(x^\mu)) =
 \frac{1}{2}\pd_\mu\phi\pd^\mu\phi - \frac{1}{2}m^2\phi^2:$$
@@ -36,11 +36,14 @@ $$\pi(x^\mu):=\pdv{\mathcal{L}}{\pd_0\phi}=\pdv[]{\mathcal{L}}{\dot\phi}=
 Again in analogy with Hamiltonian Mechanics, the Hamiltonian of the system is
 $$\mathcal{H} := \pi\dot\phi-\mathcal{L} = \frac{1}{2}\dot\phi^2 - \frac{1}{2}
 \pd_i\phi\pd^i\phi+\frac{1}{2}m^2\phi^2$$
-\textbf{Note 1} The Hamiltonian formulation \textit{loses} the manifest Lorentz
-covariance.\\
-\textbf{Note 2} This Hamiltonian is definite positive, as is expected from a
-non-interacting theory.
-
+\begin{obs}
+    The Hamiltonian formulation \textit{loses} the manifest Lorentz
+    covariance.
+\end{obs}
+\begin{obs}
+    This Hamiltonian is definite positive, as is expected from a
+    non-interacting theory.
+\end{obs}
 Now $\phi$ and $\pi$ are promoted to operators, and their commutator is
 \textbf{defined at fixed time and different space}:
 $$\left[\hat \phi(t,\mathbf{x}),\hat \pi(t,\mathbf{y})\right]=
@@ -62,19 +65,20 @@ $$\hat\phi(x^\mu) = \frac{1}{(2\pi)^\frac{3}{2}}\int \dd ^4k \delta(k^2-m^2)
 \vartheta(k^0)\left[\hat A(\mathbf{k})e^{-ikx}+\hat A^\dagger(\mathbf{k})e^{ikx}\right]
 $$
 where $k^2=k_\mu k^\mu$ and $kx = k_\mu x^\mu$\\
-\textbf{Notes}
-\begin{itemize}
-    \item The measure of integration is Lorentz-invariant;
-    \item $k^\mu$ plays the role of the 4-momentum, so $k^0=E_k$;
-    \item The Heaviside $\vartheta$ guarantees $k^0=E_k\geq0$;
-    \item The Dirac $\delta$ guarantees the mass-shell dispersion
-        relations and fixes one of the components of $k^\mu$: for
-        convention, $k^0$ is used.
-\end{itemize}
+\begin{obs}\phantom{miao}
+    \begin{itemize}
+        \item The measure of integration is Lorentz-invariant;
+        \item $k^\mu$ plays the role of the 4-momentum, so $k^0=E_k$;
+        \item The Heaviside $\vartheta$ guarantees $k^0=E_k\geq0$;
+        \item The Dirac $\delta$ guarantees the mass-shell dispersion
+            relations and fixes one of the components of $k^\mu$: for
+            convention, $k^0$ is used.
+    \end{itemize}
+\end{obs}
 Using the $\delta$, an integration over $k^0$ is performed, recalling
 $$\delta(f(k))=\sum_{a}^{}\frac{\delta(k-a)}{|f'(a)|}$$
 where $a$ are the simple zeroes of $f(k)$, the argument of the $\delta$
-in the F.T. has poles at
+in the Fourier Transform has poles at
 $$k^2=m^2\iff k^0 =\pm\sqrt{\mathbf{k}^2+m^2}$$
 and so
 $$\delta(k^2-m^2) = \frac{\delta(k^0-\sqrt{\mathbf{k}^2+m^2})}{2k_0} +
@@ -83,11 +87,11 @@ the second contribution is not admissible, since the $\vartheta$ filters out
 the $k^0<0$ values:
 $$\delta(k^2-m^2)\vartheta(k^0) = \frac{\delta(k^0-\omega_k)}{2\omega_k},\;
 \text{with }\omega_k=+\sqrt{\mathbf{k}^2+m^2}$$
-The F.T. becomes
+The Fourier Transform becomes
 $$\hat\phi(x^\mu) = \int \frac{\dd^3k}{(2\pi)^\frac{3}{2}}\frac{1}{2\omega_k}
 \left[\hat A(\mathbf{k})e^{-ikx}+\hat A^\dagger(\mathbf{k})e^{ikx}\right]$$
 and, defining
-$$\hat a^{(+)} = \frac{\hat A^{(+)}}{\sqrt{2\omega_k}}$$
+$$\hat a^{(\dagger)} = \frac{\hat A^{(\dagger)}}{\sqrt{2\omega_k}}$$
 one gets
 $$\boxed{\hat\phi(x^\mu) = \int \frac{\dd^3k}{(2\pi)^\frac{3}{2}}\frac{1}
 {\sqrt{2\omega_k}}\left[\hat a(\mathbf{k})e^{-ikx}+\hat a^\dagger(\mathbf{k})e^{ikx}
@@ -98,7 +102,7 @@ $$\boxed{\hat\pi(x^\mu) = \hat{\dot\phi} =
 {\sqrt{2\omega_k}}i\omega_k\left[-\hat a(\mathbf{k})e^{-ikx}+\hat a^\dagger(\mathbf{k})
 e^{ikx}\right].}$$
 
-Since now all the information on the field is encoded in $\hat a^{(+)}$, it is
+Since now all the information on the field is encoded in $\hat a^{(\dagger)}$, it is
 necessary to find out what are these operators: consider the commutation relation
 $$\left[\hat\phi(t,\mathbf{x}),\hat\pi(t,\mathbf{y})\right] = 
 \int \frac{\dd^3k}{(2\pi)^{\flatfrac{3}{2}}(2\omega_k)^{\flatfrac{1}{2}}}
@@ -117,7 +121,7 @@ operators for the quantum harmonic oscillator} and they are interpreted
 as operators that \textbf{create and destroy local ripples in the fields}, which
 are \textbf{the particles we see.}
 
-Now, the Hamiltonian is computed with the F.Ts of the fields
+Now, the Hamiltonian is computed with the Fourier Transforms of the fields
 \begin{gather*}
 H =\int \dd ^3x \mathcal{H} =  \frac{1}{2}\int \dd ^3x \left(
 \hat\pi^2 +\pd_i\hat\phi\pd^i\hat\phi + m^2\hat\phi^2\right)=\\
@@ -149,6 +153,6 @@ This problem with the $\delta$ can be resolved by setting the \textbf{0-point
 energy to 0}, since this is always allowed in physics; to do so, the Hamiltonian
 must be redefined so that the annihilation operators are on the right: this is
 called \textbf{normal ordering}
-$$N(H) = :H: =\int \dd^3k \omega_k \hat a^\dagger_k\hat a_k$$
+$$N(H) := \int \dd^3k \omega_k \hat a^\dagger_k\hat a_k$$
 and it consists in putting the annihilation operators, $\hat a_k$ in this case,
 on the right side of the Hamiltonian density $\mathcal{H}$.
