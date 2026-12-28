@@ -36,7 +36,7 @@
     linkcolor=black,
     citecolor=CadetBlue,
     filecolor=CadetBlue,      
-    urlcolor=CadetBlue,
+    urlcolor=Blue,
 }
 % Package for lorem ipsum
 \usepackage{lipsum}
@@ -49,10 +49,33 @@
 \setlength\columnsep{18pt} 
 \setlocalecaption{english}{figure}{Fig.}
 \setlocalecaption{english}{table}{Tab.}
-\counterwithin{figure}{section} % comandi per numerazione interna di figure, tabelle ed equazioni
+\counterwithin{figure}{chapter} % comandi per numerazione interna di figure, tabelle ed equazioni
 \counterwithin{table}{section}
-\counterwithin{equation}{section}
+\counterwithin{equation}{chapter}
 \setcounter{tocdepth}{2}
+\fancypagestyle{empty}{
+    \fancyhead[C]{
+	%TESTEMPTY
+    }
+    \fancyhead[R]{
+	%TESTEMPTY
+    }
+    \fancyhead[L]{
+	%TESTEMPTY
+    }
+    \fancyfoot[C]{
+	%TESTEMPTY
+    }
+    \renewcommand{\headrulewidth}{0.0pt}
+}
+\fancypagestyle{body}{
+    \pagenumbering{arabic}
+
+    \fancyhead[L]{\small{\textbf{Università degli studi di Torino} \\ a.y. 2026/2027}}
+    \fancyhead[R]{\small{\textbf{Introduction to QFT notes}\\ Prof. Boglione}}
+    \fancyfoot[C]{\small{\thepage}}
+}
+%------------------------------------------------------------------------------
 
 %------------------------------------------------------------------------------
 %Defining the lesson "title", with a on/off switch
@@ -83,14 +106,16 @@
 \theoremstyle{definition}
 \newtheorem{defn}{Definition}[chapter]
 \newtheorem{ex}{Example}[chapter]
-\newtheorem*{rmk}{Remark}
-\newtheorem*{obs}{Observation}
+\newtheorem{obs}{Observation}[chapter]
+\newtheorem{rmk}[obs]{Remark}
 
 %------------------------------------------------------------------------------
 \newcommand\pd{\partial}
+\newcommand\spd{\slashed{\partial}}
 \newcommand{\COMMENT}[1]{} %comment block
  
 \begin{document}
+\pagestyle{empty}
 \begin{center}
 \Large{\textbf{Introduction to Quantum Field Theory,\\ Lecture notes}}
 \vspace{0.4cm}
@@ -106,22 +131,25 @@ notes by Paolo Rocchietti March\footnote{paolo.rocchiettimarc@edu.unito.it} \\
 \vspace{0.4cm}
 {\color{gray}\hrule}
 \null\vfill
-%\begin{figure}[H]
-%    \centering
-%\includegraphics[width = 0.8\linewidth]{./frontpage.png}
-%\end{figure}
+\begin{figure}[H]
+    \centering
+\includegraphics[width = 0.8\linewidth]{./frontpage.png}
+\end{figure}
 \vfill\null
 %non mi convince, magari la cambierò
+\newpage
+\input{./preface.tex}
 \newpage
 \begin{spacing}{.9}
 \tableofcontents
 \end{spacing}
 \newpage
-\pagestyle{fancy}
-\thispagestyle{fancy}
-\fancyhead[L]{\small{\textbf{Università degli studi di Torino} \\ a.y. 2026/2027}}
-\fancyhead[R]{\small{\textbf{Introduction to QFT notes}\\ Prof. M. Boglione}}
-\fancyfoot[C]{\small{\thepage}}
+%\pagestyle{fancy}
+%\thispagestyle{fancy}
+%\fancyhead[L]{\small{\textbf{Università degli studi di Torino} \\ a.y. 2026/2027}}
+%\fancyhead[R]{\small{\textbf{Introduction to QFT notes}\\ Prof. M. Boglione}}
+%\fancyfoot[C]{\small{\thepage}}
+\pagestyle{body}
 %\input{./somefile.tex}
 \input{./lessons/les01_2309.tex}
 \input{./lessons/les02_2409.tex}

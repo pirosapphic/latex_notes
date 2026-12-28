@@ -17,17 +17,17 @@ $$T\psi(x)\chi(y) = \begin{dcases}
     \pm\chi(y)\psi(y) &\text{if }y^0>x^0\\
 \end{dcases}
 $$
-where the $+$ is used for scalar fields, while the $-$ for Dirac fields.
+where the \(-\) sign arises from the anticommuting nature of Dirac fields.
 
 This also has a graphical interpretation
 \begin{figure}[H]
     \centering
     \includegraphics[width = \linewidth]{./F_prop.png}
-    \caption{From Prof. Boglione's notes}
+    \caption{\footnotesize From Prof. Boglione's notes.}
 \end{figure}
 \subsection{Propagator for the scalar field}
 The goal is to find the explicit form of the propagator for the
-scalar field
+scalar field: recall the Fourier expansion of the field
 $$\phi(x^\mu) = \int \frac{\dd^3p}{(2\pi)^{\flatfrac{3}{2}} \sqrt{2E_p}}\left[
     a_pe^{-ipx}+a^\dagger_pe^{ipx}\right]. $$
 Since the field is real, the propagator becomes
@@ -48,12 +48,15 @@ Similarly, the second term is
 $$D(y-x) = \bra{0}\phi(y)\phi(x)\ket{0} =
 \int\frac{\dd^3p}{(2\pi)^32E_p}e^{-ip(y-x)}.$$
 and so
-$$i\Delta_F = \int \frac{\dd^3p}{(2\pi)^32E_p}\left[\vartheta(x^0-y^0)
+\begin{equation}
+i\Delta_F = \int \frac{\dd^3p}{(2\pi)^32E_p}\left[\vartheta(x^0-y^0)
     e^{-ip(x-y)} + \vartheta(y^0-x^0)e^{ip(x-y)}
-\right]$$
+\right]
+\label{eq:fey_prop_theta}
+\end{equation}
 Letting $z^\mu = x^\mu-y^\mu$, the needed functions this is
 $$i\Delta_F = \int \frac{\dd^3p}{(2\pi)^32E_p}\left[\vartheta(z^0)
-    e^{-ipz} + \vartheta(y^0-x^0)e^{ipz}
+    e^{-ipz} + \vartheta(-z^0)e^{ipz}
 \right]$$
 To compute the integral explicitely, the theta function integral representation
 is needed.
@@ -74,47 +77,115 @@ $$I(z^0)=\lim\limits_{\varepsilon\to0^+}\frac{1}{2\pi i}\int_{-\infty}^\infty
 $$
 can be computed using Jordan's lemma,
 depending on the sign of $z^0$: if it is positive the contour is closed in
-$\Im(\tau)>0$ and the residue is included in the contour and the integral is
-nonzero, while if $z^0$ is negative, the contour must be closed in $\Im(\tau)<0$
-and the integral is zero, so
+$\Im(\tau)>0$ and the residue is included in the contour
+\[
+    I(z^0) = \lim\limits_{\varepsilon\to0^+}\frac{1}{2\pi i}2\pi i
+    \text{Res}\left(\frac{e^{i\tau z^0}}{\tau-
+    i\varepsilon}\right)_{\tau=i\varepsilon} = 1,
+\]
+while if $z^0$ is negative, the contour must be closed in $\Im(\tau)<0$
+and the integral is zero (since the integrand is analytical inside the contour),
+so
 $$I(z^0) = \vartheta(z^0) =\begin{dcases}
-    1&\text{if }z^0\geq0\\
-    0&\text{if }z^0\leq0
+    1&\text{if }z^0>0\\
+    0&\text{if }z^0<0
 \end{dcases}.
 $$\\
 
-Inserting this representation and returning to the full Lorentz-invariant
-measure of integration yields
+Returning to a manifestly covariant integration measure
+\[
+    \frac{\dd^3p}{2E_p} = \dd^4p\vartheta(p^0)\delta(p^2-m^2)
+\]
+and inserting this representation yields
 \begin{gather*}
-i\Delta_F = \frac{1}{(2\pi)^3}\int d^4p\vartheta(p^0)\delta(p^2-m^2)\left[
+i\Delta_F = \frac{1}{(2\pi)^3}\int \dd^4p\vartheta(p^0)\delta(p^2-m^2)\left[
 \vartheta(z^0) e^{-ipz} + \vartheta(-z^0)e^{ipz}\right]=\\
 =\lim\limits_{\varepsilon\to0^+}
 \frac{1}{i(2\pi)^4}\int \dd^4p\int_{-\infty}^\infty \dd\tau \vartheta(p^0)
 \delta(p^2-m^2)\left\{\frac{e^{-i(pz-\tau z^0)}}{\tau-i\varepsilon}
 + \frac{e^{i(pz-\tau z^0)}}{\tau-i\varepsilon}\right\}
 \end{gather*}
-The strategy here is to find a new variable so that the second exponential
-has the same sign as the first.
+From now on, the limit will be omitted.
+
+The integral over the \(4-\)momentum can be split into a sum and
+in the second term, since this does not change the integration measure,
+one can send \(p^\mu\to-p^\mu,\;\tau\to-\tau\) and have
+\[
+    i\Delta_F = \frac{1}{i(2\pi)^4}\int\dd^4p\delta(p^2-m^2)
+    \int_{-\infty}^{\infty} \dd\tau\exp\left[ -i(pz-\tau z^0) \right]
+    \left\{
+    \frac{\vartheta(p^0)}{\tau-i\varepsilon}+\frac{
+    \vartheta(-p^0)}{-\tau-i\varepsilon}
+    \right\}    
+\]
 Letting
-$$p'^0 = p^0-\tau,\;\mathbf{p'=p},\;\omega_{p'}^2:=\mathbf{p'}^2+m^2\implies
-\omega_{p'}^2-(p'^0)^2 = m^2 - (p')^2$$
-modifies the mass-shell:
-$$\delta(p^2-m^2)=\delta((p'^0+\tau)^2-\omega_{p'}^2) = \frac{\delta(p'^0+\tau+
-\omega_{p'})}{2\omega_{p'}} + \frac{\delta(p'^0+\tau-\omega_{p'})}{2\omega_{p'}}$$
-[something with the product with $\vartheta(p^0)$]
+$$p'^0 = p^0-\tau,\;p'^i=p^i,\;\omega_{p'}^2:=\mathbf{p'^2}+m^2$$
+modifies the mass-shell
+$$\delta(p^2-m^2)=\delta((p'^0+\tau)^2-\omega_{p'}^2) =
+\delta\left((p'^0+\tau+\omega_{p'})(p'^0+\tau-\omega_{p'})\right)
+$$
+and, recalling the expression of \(\delta(f(x))\),
+$$
+=\frac{\delta(p'^0+\tau+
+\omega_{p'})}{2\omega_{p'}} + \frac{\delta(p'^0+\tau-\omega_{p'})}{2\omega_{p'}}.
+$$
+Inserting this into the propagator yields
 $$i\Delta_F = \frac{1}{i(2\pi)^4}\int \dd^4p'\int_{-\infty}^\infty \dd\tau
 e^{-ip'z}\left\{\frac{\delta(p'^0+\tau+\omega_{p'})}{2\omega_{p'}} +
 \frac{\delta(p'^0+\tau-\omega_{p'})}{2\omega_{p'}}\right\}\left\{
-\frac{\vartheta(p'^0+\tau)}{\tau-i\varepsilon}+\frac{\vartheta(p'^0-\tau)}
-{\tau-i\varepsilon}\right\}
+\frac{\vartheta(p'^0+\tau)}{\tau-i\varepsilon}+\frac{\vartheta(-p'^0-\tau)}
+{-\tau-i\varepsilon}\right\}
 $$
-2 out of the 4 products contain incompatible products of $\delta$ and $\vartheta$\\
-\{vedi foto per il continuo dei conti + note boglione\}
-\\
-The final result is
+since \(\omega_{p'}>0\), two of the products are null
+\begin{gather*}
+    \delta(p'^0+\tau+\omega_{p'})\vartheta(p'^0+\tau)\equiv0\\
+    \delta(p'^0+\tau-\omega_{p'})\vartheta(-p'^0-\tau)\equiv0
+\end{gather*}
+and in the other two the \(\vartheta\)'s are \(1\):
+\[
+    i\Delta_F = 
+    \frac{1}{i(2\pi)^4}\int\dd^4p' e^{-ip'z}\frac{1}{2\omega_{p'}}
+    \int_{-\infty}^{\infty} \dd\tau
+    \left(\frac{\delta(p'^0+\tau+\omega_{p'})}{-\tau-i\varepsilon} +
+    \frac{\delta(p'^0+\tau-\omega_{p'})}{\tau-i\varepsilon}\right).
+\]
+Now the \(\delta\)'s can be used to integrate over \(\tau\):
+\begin{align*}
+    i\Delta_F &= \frac{1}{i(2\pi)^4}\int\dd^4p'\frac{e^{-ip'z}}{2\omega_{p'}}
+\left(\frac{1}{\omega_{p'}-i\varepsilon+p'^0} + \frac{1}{\omega_{p'}
+-i\varepsilon-p'^0}\right)=\\&=
+\frac{1}{i(2\pi)^4}\int\dd^4p'\frac{e^{-ip'z}}{2\omega_{p'}}\frac{2\omega_{p'}
+-2i\varepsilon}{(\omega_{p'}-i\varepsilon)^2-(p'^0)^2}
+\end{align*}
+The limit was dropped, but is still there, so in the denominator the
+\(O(\varepsilon^2)\) terms can be neglected
+\[
+    \left(\omega_{p'}-i\varepsilon\right)^2 = 
+    \omega_{p'}^2 -i2\omega_{p'}\varepsilon+O(\varepsilon^2)
+\]
+and since \(2\omega_{p'}>0\) it can be reabsorbed into \(\varepsilon\) in the limit
+\[
+    \omega_{p'}^2 -i2\omega_{p'}\varepsilon+O(\varepsilon^2)\sim\omega_{p'}^2-
+    i\varepsilon;
+\]
+moreover, the \(O(\varepsilon)\) term in the numerator can be neglected in the limit
+(as it does not produce divergences):
+\[
+    i\Delta_F = \frac{1}{i(2\pi)^4}\int_{}^{} \dd^4p\frac{e^{-ipz}}{\omega^2_{p'}-
+    (p'^0)^2-i\varepsilon}
+\]
+Recalling
+\[
+    \omega_{p'}^2 = \mathbf{p'}^2 +m^2 \implies \omega_{p'}^2 - (p'^0)^2 =
+    m^2-p'^2
+\] and the definition of \(z=x-y\),
+the final result is
 $$\boxed{\Delta_F(x-y) = \lim\limits_{\varepsilon\to0^+}\frac{1}{(2\pi)^4}
 \int \dd^4p \frac{e^{-ip(x-y)}}{p^2-m^2+i\varepsilon}}$$
 Its Fourier transform in the momentum space is manifest
-$$\Delta_F(p) = \lim\limits_{\varepsilon\to0^+}\frac{1}{p^2-m^2+i\varepsilon}$$
-\textbf{Note} The $i\varepsilon$ at the denominators come from the $\vartheta$, so
-they guarantee causality.
+$$\tilde\Delta_F(p) =
+\frac{1}{p^2-m^2+i\varepsilon}$$
+\begin{obs}
+    The $i\varepsilon$ at the denominator come from the $\vartheta$, so
+    they guarantee causality.
+\end{obs}

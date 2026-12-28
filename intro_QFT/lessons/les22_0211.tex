@@ -1,25 +1,58 @@
 
-\lesson{02/11}\footnote{
-most of this lesson was a review of the previous online lesson
-}
-\textbf{Note} The contraction of two fields is a \textit{complex number}, for the
-commutation relations of $a,a^\dagger$ (show it!), so
+\lesson{02/11}
+%\footnote{
+%most of this lesson was a review of the previous online lesson
+%}
+\begin{obs}
+    The contraction of two fields is a \textit{complex number}, for the
+    commutation relations of $a,a^\dagger$ (show it!), so
 $$\boxed{T\left\{\phi(x)\phi(y)\right\} = N\left\{\phi(x)\phi(y)+
-\overline{\phi(x)\phi(y)}\right\}}$$
+\wick{
+    \c{\phi(x)}\c{\phi(y)}
+}
+\right\}}$$
+\end{obs}
 
 With this result, the free propagator's expression greatly simplifies to
-$$\bra{0}T\left\{\phi(x)\phi(y)\right\}\ket{0}=
+$$i\Delta_F(x-y):=\bra{0}T\left\{\phi(x)\phi(y)\right\}\ket{0}=
 \underbrace{\bra{0}N\left\{\phi(x)\phi(y)\right\}\ket{0}}_{:=0}+
-\bra{0}\overline{\phi(x)\phi(y)}\ket{0} = \overline{\phi(x)\phi(y)}=
-i\Delta_F(x-y)$$
+\bra{0}\wick{\c{\phi(x)}\c{\phi(y)}}\ket{0} = \wick{\c{\phi(x)}\c{\phi(y)}}.
+$$
+So the contraction of the same field with itself evaluated at another point of
+spacetime \textit{is the propagator between the two points!}
 
-The generalization of this result is called \textbf{Wick's theorem}:\\
-\textbf{Wick's theorem}: \textit{The time ordered product of fields is
-equal to the sum of the normal ordering of the product with all possible
-contractions between the fields:}
-$$T\left\{\prod_{i}\phi(x_i)\right\} = N\left\{\prod\phi_i(x_i)\right\}+
-\sum_{ij}\overline{\phi(x_i)\phi(x_j)}$$
-
-
-\textbf{Note} The contractions, as seen before, are all the possible Feynman
-free propagators of the fields.
+The generalization of this result is called \textbf{Wick's theorem}.
+\begin{thm}[Wick]
+    The time ordered product of fields is
+    equal to the normal ordering of the sum of the product of the fields with
+    all possible contractions between the fields:
+    \[
+        T\left\{\prod_{i=1}^{n}\phi(x_i)\right\} = N\left\{\prod_{i=1}^{n}
+        \phi(x_i)+
+    \sum\text{\normalfont all contractions}\right\}
+    \]
+\end{thm}
+\begin{obs}
+    The contractions contain both terms with all fields contracted, e.g.
+    for \(n=4\)
+    \[
+        \wick{\c1{\phi(x_1)}\c2{\phi(x_2)}\c1{\phi(x_3)}\c2{\phi(x_4)}}
+    \]
+    and terms that are not ``completely'' contracted
+    \[
+        \wick{\c{\phi(x_1)}\phi(x_2)\phi(x_3)\c{\phi(x_4)}}=
+        \wick{\c{\phi(x_1)}\c{\phi(x_4)}\phi(x_2)\phi(x_3)}:
+    \]
+    when calculating vacuum expectation values, the second kind of contributions
+    give \(0\), since
+    \[
+        \bra{0}N(\wick{\c{\phi(x_1)}\c{\phi(x_4)}\phi(x_2)\phi(x_3)})\ket{0} = 
+        \wick{\c{\phi(x_1)}\c{\phi(x_4)}}\underbrace{\bra{0}N(\phi(x_2)\phi(x_3))
+        \ket{0}}_{=0}=0.
+    \]
+\end{obs}
+\begin{obs}
+    The vacuum expectation values of the contractions, as seen before,
+    are all the possible Feynman
+    free propagators of the fields.
+\end{obs}

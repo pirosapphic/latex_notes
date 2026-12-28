@@ -1,10 +1,11 @@
 
 \lesson{03/11}
-\textbf{Proof of Wick's theorem (by induction)}\\
-The base case is with two fields and it is easily proven by brute force.
+\begin{proof}[Proof of Wick's theorem]\phantom{miao}\\
+It can be proven by induction:
+the base case is with two fields and it is easily proven by brute force.
 
 Supposing the theorem holds for $n$ fields, consider the time-ordered product
-of $n+1$ fields: without losing generality, consider $x^0_{n+1}<x_i^0$, then
+of $n+1$ fields: without loss of generality, consider $x^0_{n+1}<x_i^0$, then
 $$T\left\{\phi(x_1)...\phi(x_{n+1})\right\}=T\left\{\phi(x_1)...\phi(x_n)
 \right\}\phi(x_{n+1})$$
 from the hypothesis, Wick's theorem can be used
@@ -33,25 +34,36 @@ N\left\{\phi(x_1)...\phi(x_{n+1})\right\} + \sum_{A,B}^{}\prod_{i\in A}\phi^+(x_
 \prod_{j\neq k \in B} \phi^-(x_j)\overline{\phi(x_k)\phi(x_{n+1})}
 \end{gather*}
 So the contractions sum with the others and the normal-ordered product now
-includes $\phi(x_{n+1})$ \qed
-
-\textbf{Example: four fields}\\
-Denoting $\phi_i = \phi(x_i)$, consider
-$$T\left\{\phi_1\phi_2\phi_3\phi_4\right\} = N\left\{
-    \overline{\phi_1\phi_2}\phi_3\phi_4 + \overline{\phi_2\phi_3}\phi_1\phi_4 +
-    \overline{\phi_3\phi_4}\phi_1\phi_2 + \overline{\phi_1\phi_4}\phi_2\phi_3+
-    \overline{\phi_1\phi_2}\;\overline{\phi_3\phi_4}+
-    \overline{\phi_1\phi_4}\;\overline{\phi_2\phi_3}+
-    \overline{\phi_1\phi_3}\;\overline{\phi_2\phi_4}
-\right\}$$
-When taking the vacuum expectation value the first 4 terms vanish because of $N$:
-$$\bra{0}T\left\{\phi_1\phi_2\phi_3\phi_4\right\}\ket{0}=
-i\Delta_F(x_1-x_2)i\Delta_F(x_3-x_4)+
-i\Delta_F(x_1-x_4)i\Delta_F(x_2-x_3)+
-i\Delta_F(x_1-x_3)i\Delta_F(x_2-x_4)
-$$
-\textbf{Note} The proof for Dirac fields is similar, save a $(-1)^p$ sign, given
-by the fact that $p$ anticommutation relations need to be used.
+includes $\phi(x_{n+1})$.
+\end{proof}
+\begin{ex}[Four Fields]
+    Denoting $\phi_i = \phi(x_i)$, consider
+    \begin{align*}
+        T\left\{\phi_1\phi_2\phi_3\phi_4\right\} = N&\left\{
+        \wick{\c{\phi_1}\c{\phi_2}\phi_3\phi_4}+
+        \wick{\c{\phi_1}\phi_2\c{\phi_3}\phi_4}+
+        \wick{\c{\phi_1}\phi_2\phi_3\c{\phi_4}}+
+        \wick{\phi_1\c{\phi_2}\c{\phi_3}\phi_4}+
+        \wick{\phi_1\c{\phi_2}\phi_3\c{\phi_4}}+
+        \wick{\phi_1\phi_2\c{\phi_3}\c{\phi_4}}\right.+\\
+        +&\left.
+        \wick{\c{\phi_1}\c{\phi_2}\c{\phi_3}\c{\phi_4}}+
+        \wick{\c1{\phi_1}\c2{\phi_2}\c1{\phi_3}\c2{\phi_4}}+
+        \wick{\c1{\phi_1}\c2{\phi_2}\c2{\phi_3}\c1{\phi_4}}
+        \right\}
+    \end{align*}
+    When taking the vacuum expectation value the first \(6\) terms vanish because
+    of the normal ordering:
+    $$\bra{0}T\left\{\phi_1\phi_2\phi_3\phi_4\right\}\ket{0}=
+    i\Delta_F(x_1-x_2)i\Delta_F(x_3-x_4)+
+    i\Delta_F(x_1-x_4)i\Delta_F(x_2-x_3)+
+    i\Delta_F(x_1-x_3)i\Delta_F(x_2-x_4)
+    $$
+\end{ex}
+\begin{obs}
+    The proof for Dirac fields is similar, save a $(-1)^p$ sign, given
+    by the fact that $p$ anticommutation relations need to be used.
+\end{obs}
 \subsection{The S-matrix}
 This is the greatest success of Quantum Field Theory: the predictive part
 of the Standard Model has passed with flying colours every test yet devised;
@@ -79,10 +91,12 @@ amplitude of this happening is
 $$A=\bra{\text{final}}S\ket{\text{initial}}:$$
 the convenient thing is that the $S$-matrix can be computed perturbatively using
 the exponential series.\\
-\textbf{Note} The order of the series is the \textit{number of vertices} in a
-\textbf{Feynman Diagram}.
-\subsection{The $\phi^4$ self-interaction}
+\begin{rmk}
+    The order of the series is the \textit{number of vertices} in a
+    \textbf{Feynman Diagram}.
+\end{rmk}
+\section{The $\phi^4$ self-interaction}
 The simplest interaction Hamiltonian density is
 $$\mathcal{H}_I = \frac{\Lambda}{4!}\phi^4(x)$$
-where $\Lambda$ is a parameter.
+where $\Lambda$ is a dimensionless parameter.
 
