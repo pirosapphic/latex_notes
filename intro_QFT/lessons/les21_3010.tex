@@ -27,7 +27,7 @@ long before the interaction happens, so \(\phi_I(t_0,\mathbf{x})=
 \]
 Similarly, the \textit{interaction Hamiltonian} evolves like
 \[
-    H_I(t)=e^{iH_0(t-t_0)}H_\text{int}e^{-iH_0(t-t_0)}
+    H_I(t):=e^{iH_0(t-t_0)}H_\text{int}e^{-iH_0(t-t_0)}
 \]
 where $H_\text{int}$ is built with the fields $\phi(t_0,\mathbf{x})$.
 
@@ -222,14 +222,16 @@ U_I(T,x^0)\phi_I(x)U_I(x^0,y^0)\phi_I(y)U_I(y^0,-T)\ket{0}
 \]
 the \(U_I\)'s at numerator are each time ordered-exponentials in intervals
 which are time-ordered (since it was supposed \(x^0>y^0>t_0\)) so they can
-be combined to form \(U_I(-T,T)\)\footnote{I did not understand how to deal with
+be combined to form \(U_I(T,-T)\)\footnote{I did not understand how to deal with
 the fact that there are fields in the middle of the exponentials...}.
 
 Supposing \(y^0>x^0\) yields the same denominator and the same numerator,
 but time-ordered accordingly, so
 the final expression, also called the \textit{reduction formula}, is
 $$\boxed{\bra{\Omega}T\left\{\phi(x)\phi(y)\right\}\ket{\Omega} = 
-\lim\limits_{T\to\infty(1-i\varepsilon)}\frac{\bra{0}T\left\{\phi_I(x)\phi_I(y)
+\lim\limits_{T\to\infty(1-i\varepsilon)}
+\frac
+{\bra{0}T\left\{\phi_I(x)\phi_I(y)
 \exp\left[-i\int_{-T}^T \dd t H_I(t)\right]\right\}\ket{0}}
 {\bra{0}T\left\{\exp\left[-i\int_{-T}^T \dd t H_I(t)\right]\right\}\ket{0}}}
 $$
@@ -241,7 +243,7 @@ $$\boxed{\bra{\Omega}T\left\{\phi(x)\phi(y)\right\}\ket{\Omega} =
 \frac{\bra{0}T\{\phi_I(x)\phi_I(y)S\}\ket{0}}{\bra{0}S\ket{0}}}$$
 \subsection{Wick's Theorem}
 This theorem is very important, because it relates \textit{time ordering}
-with \textit{normal ordering} (which is easier to compute on the vacuum state).
+with \textit{normal ordering} (which is easier to compute on the vacuum).
 
 The first step is to define two separate parts of a scalar field
 $$\phi(x)=\phi^+(x)+\phi^-(x)$$

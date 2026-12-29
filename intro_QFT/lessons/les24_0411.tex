@@ -19,7 +19,8 @@ with $q$.
 
 The first example is the scattering of a single particle, so the initial state
 is $a_p^\dagger\ket{0}$ and the final state is $\bra{0}a_q$ (with a normalization
-due to the choice of the 4-momenta over the 3-momenta):
+due to the choice of the 4-momenta over the 3-momenta\footnote{
+This is the same normalization used for the \(\dd^4p\) integral measure.}):
 $$A = (2\pi)^32(E_pE_q)^{\frac{1}{2}}\bra{0}a_q S a_p^\dagger\ket{0}.$$
 The $0$-th order of $S$ is simply $\mathbbm{1}$:
 $$A = (2\pi)^32(E_pE_q)^{\frac{1}{2}}\bra{0}a_q\mathbbm{1}a_p^\dagger\ket{0} =
@@ -46,38 +47,79 @@ with a $\phi$ and two $\phi$'s between them (minding again the combinatorics,
 there are $12$ ways to do so).
 \begin{itemize}
     \item The first kind of contractions yield 3 terms in the form
-        $$\bra{0}aa^\dagger\ket{0}\overline{\phi(x)\phi(x)}\;\overline{\phi(x)
-        \phi(x)} \propto \delta^3(\mathbf{q-p})i\Delta_F^2(0),$$
+        $$\bra{0}aa^\dagger\ket{0}
+        \wick{\c{\phi(x)}\c{\phi(x)}\c{\phi(x)}\c{\phi(x)}}
+        \propto \delta^3(\mathbf{q-p})i\Delta_F^2(0),$$
         each consisting of a line and of a ``double'' loop:
         they represent, respectively, the case of a non-interacting particle and
         \textbf{the vacuum creating and reabsorbing a particle and an
         antiparticle} and they will simplify with the denominator in the
         Gell-Mann-Low formula. The diagrams in this first class are called
-        \textit{disconnected}.\\
+        \textit{disconnected}.
+        Graphically, these are represented as
+        \begin{figure}[!h]
+            \centering
+        \begin{tikzpicture}
+        \begin{feynman}
+          \path (16, 2) edge [plain, out=225, in=135, distance=2.828cm] (16, 2);
+          \path (16, 2) edge [plain, out=45, in=315, distance=2.828cm] (16, 2);
+          \vertex[dot] (v0) at (16, 2) {};
+          \vertex (v1) at (14.5, 0.5) {};
+          \vertex (v2) at (17.5, 0.5) {};
+          \diagram* {
+            (v1) -- [plain] (v2)
+          };
+        \end{feynman}
+        \end{tikzpicture}
+        \caption{\footnotesize The double loop diagram.}
+        \end{figure}
         \begin{obs}
             The double loop integral is delicate, since
-            $$\overline{\phi(x)\phi(x)}\;\overline{\phi(x)\phi(x)} =
+            $$\wick{\c{\phi(x)}\c{\phi(x)}\c{\phi(x)}\c{\phi(x)}} =
             \int \frac{\dd^4k\dd^4k'}{(2\pi)^8}\frac{i}{k^2-m^2+i\varepsilon}
             \frac{i}{k'^2-m^2+i\varepsilon}$$
             will be integrated over $\dd^4x$, which yields the infinite volume
             of spacetime.
         \end{obs}
     \item The second kind of contractions yield 12 terms in the form
-        $$\overline{\phi(x)a^\dagger_p}\;\overline{\phi(x)\phi(x)}\;
-        \overline{a_q\phi(x)}$$
+        $$\wick{\c{\phi(x)}\c{a^\dagger_p}\c{\phi(x)}\c{\phi(x)}
+        \c{a_q}\c{\phi(x)}}$$
         each consisting, respectively, of a line \textit{coming from infinity to
         the interaction point $x$}, a loop and a line \textit{exiting from
         the interaction point $x$ to infinity}. These loops are the
         self-interaction, which has the effect of modifying the mass of the
         particle by moving the poles in the propagators (this is renormalization,
         it will be treated in the Advanced QFT course).
-        $$\overline{\phi(x)a^\dagger_p} =\mathcal{N}\int_{}^{} \dd^3k
-        \bra{0}(a_ke^{-ikx}+a^\dagger_ke^{ikx})a^\dagger_p\ket{0} = [...]
-        = \frac{e^{-ipx}}{(2\pi)^{\frac{3}{2}}2E_p}$$
+        $$\wick{\c{\phi(x)}\c{a^\dagger_p}} =\mathcal{N}\int_{}^{} \dd^3k
+        \bra{0}(a_ke^{-ikx}+a^\dagger_ke^{ikx})a^\dagger_p\ket{0} =
+        \int_{}^{} \frac{\dd^3k}{(2\pi)^\frac{3}{2}\sqrt{2E_k}}
+        \underbrace{\bra{0}a_ka_p^\dagger\ket{0}}_{=\delta^3(\mathbf{k-p})}
+        e^{-ikx}
+        = \frac{e^{-ipx}}{(2\pi)^{\frac{3}{2}}\sqrt{2E_p}}$$
         and similarly
-        $$\overline{a_q\phi(x)} = \frac{e^{iqx}}{(2\pi)^\frac{3}{2}2E_q}.$$
+        $$\wick{\c{a_q}\c{\phi(x)}}=\frac{e^{iqx}}{(2\pi)^\frac{3}{2}\sqrt{2E_q}}.
+        $$
         The loop integral is a bit more delicate for the same reasons as the
         double loop.
+
+        Graphically this is
+        \begin{figure}[h!]
+        \centering
+        \begin{tikzpicture}
+\begin{feynman}
+  \path (10.5, 0.5) edge [plain, out=45, in=135, distance=3.771cm] (10.5, 0.5);
+  \vertex (v0) at (9, 0.5) {};
+  \vertex[dot] (v1) at (10.5, 0.5) {};
+  \vertex (v2) at (12, 0.5) {};
+  \diagram* {
+    (v0) -- [plain] (v1),
+    (v1) -- [plain] (v2)
+  };
+\end{feynman}
+\end{tikzpicture}
+\caption{\footnotesize The self interaction loop diagram.}
+        \end{figure}
+        
 \end{itemize}
 
 The amplitude up to first order is in the form $A = A^{(0)}+A^{(1)}$. The
@@ -91,6 +133,12 @@ $$A_b^{(1)} = \left(-\frac{i\Lambda}{2}\right)\int_{}^{} \frac{\dd^4k}{2\pi^4}
 (2\pi)^4\delta^4(q-p)}=
 \left(-\frac{i\Lambda}{2}\right)\int_{}^{}
 \dd^4k\frac{i}{k^2-m^2+i\varepsilon}\delta^4(q-p).$$
+In total, this is
+\[
+    A = A^{(0)}+3A^{(1)}_a+12A^{(1)}_b
+\]
+
+
 \subsection{Feynman Rules for self interaction}
 All these explicit calculations are \textit{very difficult} (since this is
 the \textbf{simplest} interaction possible!), but there are rules by Feynman
@@ -101,8 +149,8 @@ These are related to spacetime representation.
         general, $-i$[coupling constant]);
     \item Each internal line between $x,y$ is a propagator and corresponds to
         a factor $i\Delta_F(x-y)$;
-    \item Each external line (i.e. a line with one vertex) is associated to a
-        plane wave, a factor $e^{\pm ipx}$ ($+$ for outgoing and $-$ for
+    \item Each external line (i.e. a line with one vertex \(x\)) is associated
+        to a plane wave, a factor $e^{\pm ipx}$ ($+$ for outgoing and $-$ for
         incoming; for antiparticles it is the opposite);
     \item Integrate the position of the vertices over all space-time;
     \item Divide by the symmetry factor (the combinatorics from before).
@@ -114,7 +162,7 @@ actually used}, since they are more convenient.
         general, $-i$[coupling constant]);
     \item Each internal line is a propagator and corresponds to
         a factor $i\tilde{\Delta}_F(k) = \frac{i}{k^2-m^2+i\varepsilon}$, denoted
-        only by $k$;
+        only by $k$ on the diagram;
     \item Each external line (i.e. a line with one vertex) is associated to a
         factor $1$;
     \item To each vertex corresponds a $\delta^4$ for $4-$momentum conservation

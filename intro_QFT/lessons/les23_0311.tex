@@ -2,7 +2,8 @@
 \lesson{03/11}
 \begin{proof}[Proof of Wick's theorem]\phantom{miao}\\
 It can be proven by induction:
-the base case is with two fields and it is easily proven by brute force.
+the base case is with two fields and it was proven with the explicit computation
+above.
 
 Supposing the theorem holds for $n$ fields, consider the time-ordered product
 of $n+1$ fields: without loss of generality, consider $x^0_{n+1}<x_i^0$, then
@@ -14,7 +15,7 @@ $$T\left\{\phi(x_1)...\phi(x_{n+1})\right\} =\left( N\left\{\phi(x_1)...\phi(x_n
 Consider now
 $$N\left\{\phi(x_1)...\phi(x_n)\right\}\left(\phi(x_{n+1})^++\phi(x_{n+1})^-
 \right).$$
-Noting that the normal-ordered product can be written as
+Noticing that the normal-ordered product can be written as
 $$N\left\{\phi(x_1)...\phi(x_n)\right\} = \sum_{A,B}\prod_{i\in A}\phi^+(x_i)
 \prod_{j\in B}\phi^-(x_j)$$
 (where $A,B$ are partitions of the set of indexes) yields
@@ -44,9 +45,9 @@ includes $\phi(x_{n+1})$.
         \wick{\c{\phi_1}\phi_2\c{\phi_3}\phi_4}+
         \wick{\c{\phi_1}\phi_2\phi_3\c{\phi_4}}+
         \wick{\phi_1\c{\phi_2}\c{\phi_3}\phi_4}+
-        \wick{\phi_1\c{\phi_2}\phi_3\c{\phi_4}}+
-        \wick{\phi_1\phi_2\c{\phi_3}\c{\phi_4}}\right.+\\
+        \wick{\phi_1\c{\phi_2}\phi_3\c{\phi_4}}\right.+\\
         +&\left.
+        \wick{\phi_1\phi_2\c{\phi_3}\c{\phi_4}}+
         \wick{\c{\phi_1}\c{\phi_2}\c{\phi_3}\c{\phi_4}}+
         \wick{\c1{\phi_1}\c2{\phi_2}\c1{\phi_3}\c2{\phi_4}}+
         \wick{\c1{\phi_1}\c2{\phi_2}\c2{\phi_3}\c1{\phi_4}}
@@ -76,9 +77,9 @@ T\left\{\exp\left[-i\int_{-T}^{T} \dd t H_I(t) \right]\right\}
 Since the exponential is just notation for its series, the $S$-matrix can also
 be written as
 $$S = T\left\{\mathbbm{1} -i\int \dd^4x \mathcal{H}_I(x^\mu) + \frac{(-i)^2}
-{2!}\int\dd^4y\int_{}^{} \dd^4w \mathcal{H}_I(y^\mu)\mathcal{H}_I(w^\mu) 
+{2!}\int\dd^4y\int_{}^{} \dd^4w \mathcal{H}_I(y^\mu)\mathcal{H}_I(w^\mu)+...
 \right\}$$
-where $\mathcal{H}_I$ is the interacting picture Hamiltonian density.\\
+where $\mathcal{H}_I$ is the interacting picture \textit{Hamiltonian density}.\\
 The reason behind the $T\to\pm\infty$ is to study \textbf{scattering processes}
 by considering the particles as non-interacting in the initial and final state:
 e.g. the initial state may be
