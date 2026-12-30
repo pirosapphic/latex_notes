@@ -7,30 +7,29 @@
 \contentsline {chapter}{\numberline {2}Elements of Group Theory}{5}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Lorentz-Poincaré group}{5}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Symmetries and Group Theory}{6}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Zoology}{6}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.1}Zoology}{7}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Examples of groups}{7}{subsection.2.2.2}%
 \contentsline {section}{\numberline {2.3}Lie Groups}{7}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Example: algebra of SO(3)}{7}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Example: algebra of SU(2)}{8}{subsection.2.3.2}%
 \contentsline {section}{\numberline {2.4}Group representations}{8}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Example: angular momentum as a representation}{9}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Example: reducible representation}{9}{section.2.6}%
-\contentsline {section}{\numberline {2.7}The Lorentz Group Representation}{10}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Poincaré Group}{13}{section.2.8}%
-\contentsline {subsection}{\numberline {2.8.1}Massive and massless particles representations}{14}{subsection.2.8.1}%
-\contentsline {section}{\numberline {2.9}Non-finite representations of groups: field representations}{15}{section.2.9}%
+\contentsline {subsection}{\numberline {2.4.1}Example: angular momentum as a representation}{9}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Example: reducible representation}{9}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}The Lorentz Group Representation}{10}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Poincaré Group}{13}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Massive and massless particles representations}{14}{subsection.2.6.1}%
+\contentsline {section}{\numberline {2.7}Non-finite representations of groups: field representations}{15}{section.2.7}%
 \contentsline {chapter}{\numberline {3}Classical Field Theory}{16}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Fields}{16}{section.3.1}%
 \contentsline {subsection}{\numberline {3.1.1}Lagrangian density and locality}{17}{subsection.3.1.1}%
 \contentsline {subsection}{\numberline {3.1.2}Transformations of fields}{17}{subsection.3.1.2}%
 \contentsline {section}{\numberline {3.2}Constructing a Lagrangian}{20}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Least action and Euler Lagrange equations}{21}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Noether's Theorem}{22}{section.3.4}%
+\contentsline {section}{\numberline {3.3}Least action and Euler Lagrange equations}{20}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Noether's Theorem}{21}{section.3.4}%
 \contentsline {subsection}{\numberline {3.4.1}Transformation parameters}{23}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Examples}{24}{subsection.3.4.2}%
-\contentsline {section}{\numberline {3.5}The action of a scalar field}{25}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Symmetries: translations}{25}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.4.2}Examples}{23}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}The action of a scalar field}{24}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Symmetries: translations}{24}{subsection.3.5.1}%
 \contentsline {subsection}{\numberline {3.5.2}Symmetries: Lorentz invariance}{25}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Charged scalar field}{26}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.3}Charged scalar field}{25}{subsection.3.5.3}%
 \contentsline {section}{\numberline {3.6}Spinor Field}{27}{section.3.6}%
 \contentsline {subsection}{\numberline {3.6.1}Spinor representations of the Lorentz Group}{27}{subsection.3.6.1}%
 \contentsline {subsection}{\numberline {3.6.2}Invariants built from spinors}{27}{subsection.3.6.2}%
@@ -64,14 +63,14 @@
 \contentsline {subsection}{\numberline {4.4.3}Propagator as a Green function}{49}{subsection.4.4.3}%
 \contentsline {subsection}{\numberline {4.4.4}The propagator and Causality}{50}{subsection.4.4.4}%
 \contentsline {subsection}{\numberline {4.4.5}The Dirac Field Propagator}{51}{subsection.4.4.5}%
-\contentsline {chapter}{\numberline {5}Interacting theories}{52}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Perturbation in Quantum Mechanics}{52}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Perturbation in QFT}{53}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Ground state and vacuum}{56}{subsection.5.2.1}%
-\contentsline {section}{\numberline {5.3}Gell-Mann-Low Formula}{57}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Wick's Theorem}{58}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}The S-matrix}{60}{subsection.5.3.2}%
-\contentsline {section}{\numberline {5.4}The $\phi ^4$ self-interaction}{60}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Feynman Rules for self interaction}{63}{subsection.5.4.1}%
-\contentsline {section}{\numberline {5.5}Final remarks}{64}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Counting divergences}{64}{subsection.5.5.1}%
+\contentsline {chapter}{\numberline {5}Interacting theories}{53}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Perturbation in Quantum Mechanics}{53}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Perturbation in QFT}{54}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Ground state and vacuum}{57}{subsection.5.2.1}%
+\contentsline {section}{\numberline {5.3}Gell-Mann-Low Formula}{58}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Wick's Theorem}{59}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}The S-matrix}{61}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}The $\phi ^4$ self-interaction}{61}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Feynman Rules for self interaction}{64}{subsection.5.4.1}%
+\contentsline {section}{\numberline {5.5}Final remarks}{65}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Counting divergences}{65}{subsection.5.5.1}%

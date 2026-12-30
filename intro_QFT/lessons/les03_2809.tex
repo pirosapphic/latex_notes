@@ -32,8 +32,7 @@ introduction to groups is needed.
     \item $O$ meaning "orthogonal" means $OO^T=\mathbbm{1}$, for real valued matrices
     \item $S$ meaning "special" means $\det(S)=1$.
 \end{itemize}
-\newpage
-\textbf{Examples}
+\subsection{Examples of groups}
 \begin{itemize}
     \item $U(1)$ is the group of phase rotations in $\mathbb{C}$;
     \item $SU(2)$ is the group of spin;
@@ -61,12 +60,12 @@ it is useful to work with generators as their number is small and they are opera
 The operation of the groups can be used to construct the operation between the
 generators, by the BCH formula:
 $$g_1\cdot g_2 \rightarrow e^X\cdot e^Y := \exp\left(X+Y+\frac{1}{2}[X,Y]+
-\frac{1}{12}[X,[X,Y]]\right)$$
+\frac{1}{12}[X,[X,Y]]+...\right)$$
 where $[\cdot,\cdot]$ is the \textit{Lie commutator}.
 
 \begin{defn}
     The vector space of the generators equipped with a commutator
-    (bilinear, anti-commutative, Jacobi Identity)
+    (bilinear, anti-commutative operation that satisfies the Jacobi Identity)
     is called a \textbf{Lie Algebra} $\mathfrak{g}$.
 \end{defn}
 
@@ -77,58 +76,60 @@ where $[\cdot,\cdot]$ is the \textit{Lie commutator}.
     constants} and are not independent, since they must satisfy the properties
     of a Lie Bracket.
 \end{obs}
-
-\subsection{Example: algebra of SO(3)}
-The rotation matrix about the \(x\) axis of an angle $\vartheta_1$ is
-$$R_1(\vartheta_1)=\begin{pmatrix}
-    1&0&0\\
-    0&\cos(\vartheta_1)&-\sin(\vartheta_1)\\
-    0&\sin(\vartheta_1)&\cos(\vartheta_1)
-\end{pmatrix}= \begin{pmatrix}
-    1&0&0\\
-    0&1&-\vartheta_1\\
-    0&\vartheta_1&1
-\end{pmatrix} + O(\vartheta_1^2) = 
-\mathbbm{1} + \vartheta_1\begin{pmatrix}
-    0&0&0\\
-    0&0&-1\\
-    0&1&0
-\end{pmatrix}+O(\vartheta_1^2)
-$$
-the first generator is then
-$$J_1 = \eval{-i\dv[]{R_1}{\vartheta_1}}_{\vartheta_1=0} = \begin{pmatrix}
-    0&0&0\\
+\newpage
+\begin{ex}[Algebra of \(SO(3)\)]
+    The rotation matrix about the \(x\) axis of an angle $\vartheta_1$ is
+    $$R_1(\vartheta_1)=\begin{pmatrix}
+        1&0&0\\
+        0&\cos(\vartheta_1)&-\sin(\vartheta_1)\\
+        0&\sin(\vartheta_1)&\cos(\vartheta_1)
+    \end{pmatrix}= \begin{pmatrix}
+        1&0&0\\
+        0&1&-\vartheta_1\\
+        0&\vartheta_1&1
+    \end{pmatrix} + O(\vartheta_1^2) = 
+    \mathbbm{1} + \vartheta_1\begin{pmatrix}
+        0&0&0\\
+        0&0&-1\\
+        0&1&0
+    \end{pmatrix}+O(\vartheta_1^2)
+    $$
+    the first generator is then
+    $$J_1 = \eval{-i\dv[]{R_1}{\vartheta_1}}_{\vartheta_1=0} = \begin{pmatrix}
+        0&0&0\\
+        0&0&i\\
+        0&-i&0
+    \end{pmatrix}.
+    $$
+    The other 2 matrices can be obtained similarly:
+    $$J_2 = 
+    \begin{pmatrix}
     0&0&i\\
-    0&-i&0
-\end{pmatrix}.
-$$
-The other 2 matrices can be obtained similarly:
-$$J_2 = 
-\begin{pmatrix}
-0&0&i\\
-0&0&0\\
--i&0&0
-\end{pmatrix}\qquad J_3=
-\begin{pmatrix}
-0&i&0\\
--i&0&0\\
-0&0&0
-\end{pmatrix}.
-$$
-The commutation relations turn out to be
-$$[J^i,J^j] = i\varepsilon_{ijk}J^k.$$
-From the generators, the $J^\pm$ operators are constructed.
+    0&0&0\\
+    -i&0&0
+    \end{pmatrix}\qquad J_3=
+    \begin{pmatrix}
+    0&i&0\\
+    -i&0&0\\
+    0&0&0
+    \end{pmatrix}.
+    $$
+    The commutation relations turn out to be
+    $$[J^i,J^j] = i\varepsilon_{ijk}J^k.$$
+    From the generators, the $J^\pm$ operators are constructed.
+\end{ex}
 
-\subsection{Example: algebra of SU(2)}
-The definition states $SU(2) = \{\text{2x2 unitary matrices with}\det(U)=1\}$: the
-conditions imply, by the BCH formula:
-\begin{gather*}
-    U^\dagger U  =\mathbbm{1}\rightarrow J_i^\dagger=J_i\\
-    \det(U)=\det(e^{J_i})=1=\exp[\Tr(J_i)] \rightarrow \Tr(J_i)=0
-\end{gather*}
-the traceless, hermitian matrix vector space has base $\sigma^ii$, the Pauli matrices,
-which have commutation relations
-$$[\sigma^i,\sigma^j] = i\varepsilon_{ijk}\sigma^k$$
+\begin{ex}[Algebra of \(SU(2)\)]
+    The definition states $SU(2) = \{\text{2x2 unitary matrices with}\det(U)=1\}$: the
+    conditions imply, by the BCH formula:
+    \begin{gather*}
+        U^\dagger U  =\mathbbm{1}\rightarrow J_i^\dagger=J_i\\
+        \det(U)=\det(e^{J_i})=1=\exp[\Tr(J_i)] \rightarrow \Tr(J_i)=0
+    \end{gather*}
+    the traceless, hermitian matrix vector space has base $\sigma^ii$, the Pauli matrices,
+    which have commutation relations
+    $$[\sigma^i,\sigma^j] = i\varepsilon_{ijk}\sigma^k$$
+\end{ex}
 \section{Group representations}
 \begin{defn}
     A representation of a group $G$ is a map 
@@ -138,8 +139,11 @@ $$[\sigma^i,\sigma^j] = i\varepsilon_{ijk}\sigma^k$$
     \end{align*}
     so that
     $$r(g_1\cdot g_2) = r(g_1)\cdot	r(g_2)$$
-    where the second $\cdot$ is the matrix multiplication.\\
+    where the second $\cdot$ is the matrix multiplication;
     $\dim(V) = n$ is the dimension of the representation.
+
+    A map between groups that preserves the group structure is called a
+    \textit{group homomorphism}.
 \end{defn}
 
 \begin{defn}

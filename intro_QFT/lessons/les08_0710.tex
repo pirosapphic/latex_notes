@@ -28,10 +28,10 @@ guarantees \textbf{charge conservation}.
 }
 \section{Least action and Euler Lagrange equations}
 The action in natural units is dimensionless, so the Lagrangian density must have
-units [L$^{-4}$]=[M$^4$].
+units $L^{-4}=M^4$.
 
 Consider an internal symmetry (i.e. a transformation that does not change the
-spacetime coordinates)\footnote{This is equivalent to the small variations of the
+space-time coordinates)\footnote{This is equivalent to the small variations of the
 trajectory in Lagrangian Mechanics.}:
 $$\phi(x)\rightarrow \phi'(x')=\phi(x)+\delta\phi(x),$$
 the action
@@ -59,7 +59,7 @@ If the variation of the fields $\delta\phi$ goes to zero at the boundary of the
 surface enclosing the dominion of integration (i.e. infinity)\footnote{
 This is the case for all physical fields.}, the second integral
 is zero by the divergence theorem and the action is stationary if and only if
-$$\boxed{\pdv[]{\mathcal{L}}{\phi}-\pd_\mu\pdv[]{L}{(\pd_\mu\phi)}=0}$$
+$$\boxed{\pdv[]{\mathcal{L}}{\phi}-\pd_\mu\pdv[]{\mathcal{L}}{(\pd_\mu\phi)}=0}$$
 which is called the \textbf{Euler-Lagrange equation} for fields\footnote{A
 pedantic student may want to use functional derivatives in place of partial
 ones.}.
@@ -109,7 +109,7 @@ $$
 \delta(\dd^4x)=\dd^4x'-\dd^4x\approx \pd_\mu\delta x^\mu\dd^4x,
 $$
 since
-$$\pdv{x'^\mu}{x^\mu} = \pdv{(x^\mu+\delta x^\mu)}{x^\nu} = g\indices{^\mu_\nu}+
+$$\pdv{x'^\mu}{x^\mu} = \pdv{(x^\mu+\delta x^\mu)}{x^\nu} = \eta\indices{^\mu_\nu}+
 \pd_\nu\delta x^\mu,$$
 the property $\det A=e^{\Tr(\ln A)}$ yields
 $$\det J(x) \underset{\delta x^\mu\to0}\approx\exp\left[\Tr\pd_\nu\delta x^\mu\right]
@@ -141,7 +141,7 @@ $$0=\int_{}^{}\dd^3x \pd_\mu J^\mu = \int_{}^{}\dd^3x \pd_0J^0+
 \underbrace{\int_{}^{}\dd^3x\pd_i J^i}_{=0\text{ by div thm}}=
 \int_{}^{}d^3x\pdv[]{J^0}{t} = \dv[]{}{t}\int_{}^{}\dd^3xJ^0:=\dv[]{Q}{t}=0$$
 so the Noether charge which is conserved is
-$$\boxed{Q = \int_{}^{}d^3xJ^0(x^\mu).} \qedhere$$
+$$\boxed{Q = \int_{}^{}d^3xJ^0(x^\mu).}$$
 \end{proof}
 
 It is useful to rewrite the Noether current in terms of $\Delta\phi$:

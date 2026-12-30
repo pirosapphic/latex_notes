@@ -64,9 +64,9 @@ g\indices{^\mu_\nu}-\pdv{\mathcal{L}}{\pd_\mu\phi^\alpha}\pd_\nu\phi^\alpha\righ
 as seen before, the continuity equation must hold $\forall \varepsilon^\nu$, so
 $$\pd_\mu T\indices{^\mu_\nu} = 0.$$
 The Noether charges are
-$$Q^\mu:=P^\mu = \int_{}^{}\dd^3 x T\indices{^0_\mu}$$
+$$Q^\mu:=p^\mu = \int_{}^{}\dd^3 x T\indices{^0_\mu}$$
 The 0-component is the total energy of the system, i.e. the Hamiltonian
-$$P^0 = H = \int_{}^{}\dd^3x T\indices{^0_0} = \int_{}^{}\dd^3x\mathcal{H}$$
+$$p^0 = H = \int_{}^{}\dd^3x T\indices{^0_0} = \int_{}^{}\dd^3x\mathcal{H}$$
 where $\mathcal{H}$ is the Hamiltonian density.\\
 This quantity can also be defined using the conjugated field to $\phi$
 $$\pi(x^\mu) = \pdv{\mathcal{L}}{\pd_0\phi} = \pdv{\mathcal{L}}{\dot \phi}$$
@@ -92,16 +92,16 @@ From this, the E-L equation is the equation of motion for the field
 (\pd_\mu\pd^\mu + m^2)\phi(x^\mu)=0
 \end{gather*}
 this is the K-G equation! This can also be interpreted as an eigenvalue equation for
-the Casimir operator $\Box=-P^2$, which implies
-$$(-P^2+m^2)\phi=0\iff P^2=m^2:$$
+the Casimir operator $\Box=-p^2$, which implies
+$$(-p^2+m^2)\phi=0\iff p^2=m^2:$$
 this means that the dimensional parameter $m$ in $\mathcal{L}$ is indeed the mass
 associated with the field.
 \subsection{Symmetries: translations}
 The Noether current for translations, the stress-energy tensor, in this case comes
 out to be
-$$J_{\mu\nu}=T\indices{_\mu_\nu} = -g^{\mu\nu}\mathcal{L}+ \pd_\mu\phi\pd_\nu\phi$$
+$$J_{\mu\nu}=T\indices{_\mu_\nu} = -\eta_{\mu\nu}\mathcal{L}+ \pd_\mu\phi\pd_\nu\phi$$
 and the charges, the momenta, are
-$$P_\mu = \int_{}^{}\dd^3x J_{\mu0} = \int_{}^{}\dd^3x (-g_{\mu0}\mathcal{L} +
+$$p_\mu = \int_{}^{}\dd^3x J_{\mu0} = \int_{}^{}\dd^3x (-\eta_{\mu0}\mathcal{L} +
 \pd_\mu\phi\pd_0\phi).$$
 The $T_{00}$ component is
 $$T_{00}=-\mathcal{L} + \pd_0\phi\pd_0\phi = \frac{1}{2}\dot\phi^2 + \frac{1}{2}\pd_i
@@ -110,17 +110,17 @@ $$T_{00}=-\mathcal{L} + \pd_0\phi\pd_0\phi = \frac{1}{2}\dot\phi^2 + \frac{1}{2}
 Here $\delta x^\mu = \varepsilon^{\mu\nu}x_\nu$ and, by definition,
 $\Delta\phi=0$, so $\delta\phi = -\varepsilon^{\mu\nu}x_\nu\pd_\mu\phi$:
 the Noether current is
-$$J^\mu = \left(\mathcal{L}g\indices{^\mu_\nu}-\pdv{\mathcal{L}}{\pd_\mu\phi}
+$$J^\mu = \left(\mathcal{L}\eta\indices{^\mu_\nu}-\pdv{\mathcal{L}}{\pd_\mu\phi}
 \pd_\nu\phi\right)\delta x^\nu,$$   
 some boring calculations yield
 $$J^\mu = -\varepsilon^{\nu\rho}\left(\pd^\mu\phi\pd_\nu\phi x_\rho-\mathcal{L}
-g\indices{^\mu_\nu}x_\rho\right);$$
+\eta\indices{^\mu_\nu}x_\rho\right);$$
 before eliminating the parameters $\varepsilon^{\nu\rho}$, it is necessary to
 antisymmetrize the parenthesis, the result is
 \begin{gather*}
     J^\mu = -\frac{1}{2}\varepsilon^{\nu\rho}\underbrace{
     \left[\left(\pd^\mu\phi\pd_\nu\phi-\mathcal{L}g\indices{^\mu_\nu}\right)x_\rho -
-    \left(\pd^\mu\phi\pd_\rho\phi-\mathcal{L}g\indices{^\mu_\rho}\right)\right]}_
+    \left(\pd^\mu\phi\pd_\rho\phi-\mathcal{L}\eta\indices{^\mu_\rho}\right)\right]}_
     {:=J\indices{^\mu_\nu_\rho}}.\\
     \pd_\mu J^\mu = 0 \iff \pd_\mu J\indices{^\mu_\nu_\rho}=0
     \iff \pd_\mu J^{\mu\nu\rho}=0

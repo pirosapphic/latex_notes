@@ -99,12 +99,12 @@ describes \textbf{the electron}.
 %
 %\newpage
 \section{Poincaré Group}
-The QFT must also be invariant over spacetime \textit{translations}: the Poincaré
+The QFT must also be invariant over space-time \textit{translations}: the Poincaré
 group includes Lorentz transformations \textit{and} translations
 $$x^\mu\rightarrow x'^\mu:=\Lambda\indices{^\mu_\nu}x^\nu + a^\mu$$
 the group parameters are $6+4=10$. The generators of the 4-translations,
 similarly to QM, are the 4-momenta
-$$P^\mu = (H,P^i);$$
+$$p^\mu = (H,p^i);$$
 moreover, in QM1 the time evolution operator was found to be
 $$U=e^{-iH}$$
 which, in hindsight, is an exponential map, in which $H$ is the generator and $t$ is
@@ -122,30 +122,30 @@ $$x^\mu\rightarrow x'^\mu={(\Lambda_{(1)})}\indices{^\mu_\nu}x^\nu+a_1^\mu\right
 it is clear that they do not commute.\\
 The commutation relations are
 \begin{align*}
-&\left[P^\mu,P^\nu\right]=0\\
-&\left[M_{\mu\nu},P_\rho\right] = -ig_{\rho\sigma}P_\nu+ig_{\nu\rho}P_\mu\\
+&\left[p^\mu,p^\nu\right]=0\\
+&\left[M_{\mu\nu},p_\rho\right] = -i\eta_{\rho\sigma}p_\nu+i\eta_{\nu\rho}p_\mu\\
 \end{align*}
 They are clearer when time and space indexes are expressed separately
 \begin{align*}
-&\left[P^i,P^j\right]=0\quad
-\left[P^i,H\right]=0\quad
-\left[K^i,P^j\right]=i\delta^{ij}H\\
+&\left[p^i,p^j\right]=0\quad
+\left[p^i,H\right]=0\quad
+\left[K^i,p^j\right]=i\delta^{ij}H\\
 &\left[J^i,J^j\right]=i\varepsilon\indices{^i^j_k}J^k\quad
-\left[K^i,H\right]=iP^i\quad
-\left[J^i,P^j\right]=i\varepsilon\indices{^i^j_k}P^k\\
+\left[K^i,H\right]=ip^i\quad
+\left[J^i,p^j\right]=i\varepsilon\indices{^i^j_k}p^k\\
 &\left[J^i,H\right]=0\quad
 \left[K^i,K^j\right]=i\varepsilon\indices{^i^j_k}J^k\quad
 \left[J^i,K^i\right]=i\varepsilon\indices{^i^j_k}K^k
 \end{align*}
 Next, the Casimir operators: the expected number is 2, as there are only
 2 commuting generators, a natural choice is
-$$P^2 = P_\mu P^\mu\underset{\text{eigenvalue}}\longrightarrow m^2,$$
+$$p^2 = p_\mu p^\mu\underset{\text{eigenvalue}}\longrightarrow m^2,$$
 where $m$ is the mass of the particle (as the mass-shell dictates);
 a not so natural choice is the \textit{Pauli-Lubanski vector} squared:
-$$W^\mu = \frac{1}{2}\varepsilon^{\mu\nu\rho\sigma}P_\nu M_{\rho\sigma}\rightarrow
+$$W^\mu = \frac{1}{2}\varepsilon^{\mu\nu\rho\sigma}p_\nu M_{\rho\sigma}\rightarrow
 W^2 = W_\mu
 W^\mu.$$
 A nice relation is
-$$P_\mu W^\mu = 0$$
+$$p_\mu W^\mu = 0$$
 for antisymmetry reasons, and one can show that
-$$\left[W^\mu,P^\nu\right]=0$$
+$$\left[W^\mu,p^\nu\right]=0$$

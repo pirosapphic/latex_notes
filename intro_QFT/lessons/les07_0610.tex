@@ -36,18 +36,18 @@ and solve for the equations of motion.
     $$\pdv[2]{\phi}{x} - \frac{\mu}{Y}\pdv[2]{\phi}{t} = 0.$$\\
 \end{ex}
 \subsection{Lagrangian density and locality}
-In general, the Lagrangian density is a function of the spacetime coordinates $x^\mu$
+In general, the Lagrangian density is a function of the space-time coordinates $x^\mu$
 through the dependency on a field and its derivatives
-$$\mathcal{L}(x^\mu) = \mathcal{L}(\phi,\pd_mu\phi)$$
+$$\mathcal{L}(x^\mu) = \mathcal{L}(\phi,\pd_\mu\phi)$$
 and the Lagrangian is its integral on the physical space
 $$L(t) = \int_{}^{}\dd^3 x \mathcal{L}(\phi,\pd_\mu\phi);$$
-another important quantity is the action, i.e. the integral over spacetime of the
+another important quantity is the action, i.e. the integral over space-time of the
 density:
 $$S = \int_{}^{}\dd^4x \mathcal{L}(\phi,\pd_\mu\phi).$$
 All the theories constructed must be \textit{local}, i.e. they must obey causality,
 so in the Lagrangian density $\mathcal{L}$ will never present terms like
 $$\phi(x^\mu)\phi(y^\mu),\;\text{with }x^\mu\neq y^\mu$$
-which represents an instantaneous interaction between two points of spacetime.
+which represents an instantaneous interaction between two points of space-time.
 
 \begin{defn}
     A field theory is local when the dependency con $x^\mu$ is
@@ -58,7 +58,7 @@ which represents an instantaneous interaction between two points of spacetime.
 
 \subsection{Transformations of fields}
 Since the theory must be covariant, it is pivotal to understand how fields
-behave under Poincaré transformations: consider a point in spacetime expressed in
+behave under Poincaré transformations: consider a point in space-time expressed in
 coordinates as $x^\mu$ and the value of a field at that point $f(x^\mu)$; consider
 then an infinitesimal transformation $x'^\mu = x^\mu+\delta x^\mu$ so that
 \begin{gather*}
@@ -150,23 +150,25 @@ $$\phi'(x'^\mu) = \exp\left[-\frac{i}{2}\varepsilon^{\mu\rho}L_{\rho\mu}\right]
     \varepsilon^{\nu\rho}x_\rho\pd_\mu\pd_\nu\phi - \varepsilon^{\nu\rho}(\pd_\mu x_\rho)
     \pd_\nu\phi$$
     the first two terms are zero, because $\varepsilon^{\nu\rho}\left(x_\rho\pd_\nu\pd_\mu
-    - x_\rho\pd_\mu\pd_\nu\right)=0$, and $\pd_\mu x_\rho = g_{\mu\rho}$, so
-    $$\Delta\pd_\mu\phi = -\varepsilon^{\nu\rho}g_{\mu\rho}\pd_\nu\phi =
-    \varepsilon^{\rho\nu}g_{\mu\rho}\pd_\nu\phi.$$
+    - x_\rho\pd_\mu\pd_\nu\right)=0$, and $\pd_\mu x_\rho = \eta_{\mu\rho}$, so
+    $$\Delta\pd_\mu\phi = -\varepsilon^{\nu\rho}\eta_{\mu\rho}\pd_\nu\phi =
+    \varepsilon^{\rho\nu}\eta_{\mu\rho}\pd_\nu\phi.$$
     So finally
     \begin{align*}
     \delta(\pd_\mu\phi) + \varepsilon^{\rho\sigma}x_\rho\pd_\sigma\pd_\mu\phi = 
-    \varepsilon\indices{^\rho^\nu}g_{\rho\mu}\pd_\nu\phi\\
-    \delta(\pd_\mu\phi) = \varepsilon\indices{^\rho^\sigma}g_{\mu\rho}
-    g\indices{^\nu_\sigma}(\pd_\nu\phi)-\varepsilon^{\rho\sigma}x_\rho\pd_\sigma
+    \varepsilon\indices{^\rho^\nu}\eta_{\rho\mu}\pd_\nu\phi\\
+    \delta(\pd_\mu\phi) = \varepsilon\indices{^\rho^\sigma}\eta_{\mu\rho}
+    \eta\indices{^\nu_\sigma}(\pd_\nu\phi)-\varepsilon^{\rho\sigma}x_\rho\pd_\sigma
     (\pd_\mu\phi)
     \end{align*}
     antisymmetrizing both addends with respect to the indices of $\varepsilon$ yields
     $$\delta(\pd_\mu\phi) = \frac{1}{2}\varepsilon^{\rho\sigma}\left[
-    \underbrace{\left(g_{\mu\rho}g\indices{^\nu_\sigma} - g_{\mu\sigma}
-    g\indices{^\nu_\rho}\right)}_\text{Independent of $x^\mu$}
+    \phantom{\frac{1}{2}}
+    \right.
+    \underbrace{\left(\eta_{\mu\rho}g\indices{^\nu_\sigma} - \eta_{\mu\sigma}
+    \eta\indices{^\nu_\rho}\right)}_\text{Independent of $x^\mu$}
     (\pd_\nu\phi) - \underbrace{\left(x_\rho\pd_\sigma - x_\sigma\pd_\rho\right)}_\text{
-    $x^\mu$-dependent}(\pd_\mu\phi)\right].$$
+    $x^\mu$-dependent}\left.(\pd_\mu\phi)\phantom{\frac{1}{2}}\right].$$
     This form is convenient, because it is clear that the transformation of the field has
     both a $x^\mu$-dependent generator, which is proportional to the generalized angular
     momentum $L_{\rho\sigma}$, and a generator that does not depend from $x^\mu$,

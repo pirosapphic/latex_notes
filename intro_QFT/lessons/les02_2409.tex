@@ -7,9 +7,17 @@ $$\hbar = c = 1$$
 \begin{obs}
     This messes up dimensionality, but, conveniently, forces mass and energy to have 
     the same units
-    $$E=mc^2\underset{c=1}\rightarrow [E]=[m],$$
+    $$E=mc^2\underset{c=1}\rightarrow [E]=[m]=M,$$
     and length and time to have the same dimensionality
-    $$x=ct\underset{c=1}\rightarrow[x]=[t].$$
+    $$x=ct\underset{c=1}\rightarrow[x]=[t]=L.$$
+    These strange units turn out to be related: consider Plank's relation
+    \[
+        E=\hbar\omega \underset{\hbar=1}\to [E] = [\omega] = [t]^{-1} \iff
+        M=L^{-1}
+    \]
+    So, in these ``god-given'' units, all the units useful for this course can be
+    expressed as powers of either \(M\) or \(L\).
+
 \end{obs}
 To convert back into more familiar units the constants are, respectively,
 $$c=299.792.458\text{ m/s}$$
@@ -66,14 +74,21 @@ of particles is \textit{not} possible for relativistic QM, so the concept of wav
 left behind in favour of field theories.
 \chapter{Elements of Group Theory}
 \thispagestyle{empty}
+This chapter is a crash-course in group theory, for a somewhat deeper discussion
+on the topic, see the ``Introduction to Group Theory'' course notes in the
+repository linked in the Preface.
 
-To build a theory, it is necessary to start with principles and symmetry:
-\textbf{Lorentz-invariance} to guarantee the conservation of distance between points (this is also
-useful to define a metric topology!).
+To build a theory, it is necessary to start with principles and symmetry: the
+first and foremost is
+\textbf{Lorentz-invariance}, that guarantees the conservation of
+distance\footnote{This is also useful to define a metric topology.} between
+points in space-time, i.e. causality.
 
-Why symmetry? Noether theorem states that for every 4-current that respects a continuity equation
+Why symmetry? Noether theorem states that 
+to each continuous symmetry of a physical system corresponds a
+4-current that respects a continuity equation
 $$\partial_\mu J^\mu=0$$
-there is a conserved Noether charge
+and there is a conserved quantity, called \textit{Noether charge}
 $$Q:=\int_{}^{}\dd^3xJ^0\text{, so that }\dv[]{Q}{t}=0$$
 this will be explored in more detail.
 \section{Lorentz-Poincaré group}
@@ -83,23 +98,24 @@ the Lorentz group is the set of all transformations $x^\mu\rightarrow x'^\mu$ ov
 space that conserve $s^2$; in matrix representation the elements are
 $$x'^\mu = \Lambda\indices{^\mu_\nu} x^\nu$$
 the invariant is conserved \textbf{if and only if}
-$$\boxed{g_{\mu\nu}\Lambda\indices{^\mu_\rho}\Lambda\indices{^\nu_\sigma} = g_{\rho\sigma}.}$$
+$$\boxed{\eta_{\mu\nu}\Lambda\indices{^\mu_\rho}\Lambda\indices{^\nu_\sigma} =
+\eta_{\rho\sigma}.}$$
 The covariant quantities transform with the inverse matrix
 $$x'_\mu = \Lambda\indices{_\nu^\mu} x'_\nu$$
 \begin{obs}
-    Since $g_{\mu\nu}$ is a symmetric matrix, this equation encompasses $10$
+    Since $\eta_{\mu\nu}$ is a symmetric matrix, this equation encompasses $10$
     constraints on $\Lambda\indices{^\mu_\nu}$, leaving $3$ degrees of freedom for rotations and $3$ for
     boosts.
 \end{obs}
 
 \textbf{Naming convention} Consider the determinant of the invariance condition:
-$$\det(\Lambda^Tg\Lambda)=\det(g)\iff\det(\Lambda)^2=1\iff\det(\Lambda)=\pm1$$
+$$\det(\Lambda^T\eta\Lambda)=\det(\eta)\iff\det(\Lambda)^2=1\iff\det(\Lambda)=\pm1$$
 Transformations with $\det(\Lambda) = 1$ are called \textit{proper Lorentz transformations}.\\
 Transformations with $\det(\Lambda)=-1$ are called \textit{improper Lorentz transformations}.
 
 \textbf{Naming convention} Consider the (0,0) component of the invariance condition:
-$$g_{\mu\nu}{\Lambda^\mu}_0{\Lambda^\nu}_0 = 1 \iff (\Lambda_{00})^2 - \Lambda\indices{^i_0}
-g_{ii}{\Lambda^i}_0=1\iff |{\Lambda^0}_{0}|^2\geq1$$
+$$\eta_{\mu\nu}{\Lambda^\mu}_0{\Lambda^\nu}_0 = 1 \iff (\Lambda_{00})^2 - \Lambda\indices{^i_0}
+\eta_{ii}{\Lambda^i}_0=1\iff |{\Lambda^0}_{0}|^2\geq1$$
 Because this term regulates how the transformation relates $x^0$ and $x'^0$,
 transformations with $\Lambda\indices{^0_0}\geq1$ are called
 \textit{orthochronous Lorentz transformations}, while those with $\Lambda\indices{^0_0}\leq1$ are
@@ -108,10 +124,12 @@ called \textit{non-orthochronous Lorentz transformations}.
 These 2 divisions split the Lorentz group into 4 parts
 \begin{itemize}
     \item Proper and orthochronous $L^{\uparrow}_{+}$: restricted Lorentz group, sometimes referred to
-	as "Lorentz Group";
+	as ``Lorentz Group";
     \item Improper and orthochronous $L^{\uparrow}_-$: spacial inversion;
     \item Proper and non-orthochronous $L^{\downarrow}_+$ : time inversion;
-    \item Improper and non-orthochronous $L^{\downarrow}_-$: total inversion of spacetime.
+    \item Improper and non-orthochronous $L^{\downarrow}_-$: total inversion of space-time.
 \end{itemize}
-\textbf{Note} The only subgroup is $L^\uparrow_+$, as it is the only one that contains the identity
-matrix $\mathbbm{1}$.
+\begin{obs}
+    The only subgroup is $L^\uparrow_+$, as it is the only one that contains the identity
+    matrix $\mathbbm{1}$.
+\end{obs}
