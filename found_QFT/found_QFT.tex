@@ -29,6 +29,9 @@
 \usepackage{amssymb}
 \usepackage{bbm}
 \usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{mdframed}
+\usepackage[svgnames,dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{setspace} %to set line spacing, see TOC for an example
 \usepackage[english]{babel}
@@ -96,18 +99,109 @@
     \else\fi
 }
 %------------------------------------------------------------------------------
-%----------------------------THEOREM-LIKE-ENVIRONMENTS-------------------------
+%----------------------THEOREM-LIKE-ENVIRONMENTS-------------------------------
 %------------------------------------------------------------------------------
-\newtheorem{thm}{Theorem}[chapter]
-\newtheorem{lem}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
 
-\theoremstyle{definition}
-\newtheorem{defn}{Definition}[chapter]
-\newtheorem{ex}{Example}[chapter]
-\newtheorem*{rmk}{Remark}
-\newtheorem*{obs}{Observation}
+%first I define the boxes
+%----------------------------full-boxes----------------------------------------
+\mdfdefinestyle{mdbluebox}{%
+	linewidth=0.75pt,
+	skipabove=8pt,
+	innerbottommargin=8pt,
+	innertopmargin=8pt,
+	skipbelow=8pt,
+	nobreak=true,
+	linecolor=MidnightBlue,
+	backgroundcolor=TealBlue!5,
+}
+\mdfdefinestyle{mdredbox}{%
+	linewidth=1pt,
+	skipabove=8pt,
+	innerbottommargin=8pt,
+	innertopmargin=8pt,
+	skipbelow=8pt,
+	nobreak=true,
+	linecolor=RawSienna,
+	backgroundcolor=Salmon!5,
+}
 
+%--------------------------side-line-boxes-------------------------------------
+\mdfdefinestyle{mdgreenbox}{%
+	linewidth=2pt,
+	skipabove=8pt,
+	rightline=false,
+	leftline=true,
+	topline=false,
+	bottomline=false,
+	innerbottommargin=9pt,
+	innertopmargin=9pt,
+	skipbelow=8pt,
+	nobreak=true,
+	linecolor=ForestGreen,
+	backgroundcolor=ForestGreen!5,
+}
+
+\mdfdefinestyle{mdblackbox}{%
+	linewidth=2pt,
+	skipabove=8pt,
+	rightline=false,
+	leftline=true,
+	topline=false,
+	bottomline=false,
+	innerbottommargin=9pt,
+	innertopmargin=9pt,
+	skipbelow=8pt,
+	nobreak=true,
+    linecolor=black,
+	backgroundcolor=RedViolet!5!gray!5,
+}
+%------------------------------THEOREM-STYLES----------------------------------
+%then i define the theorem styles using the boxes
+\declaretheoremstyle[
+	headfont=\bfseries\color{MidnightBlue},
+	mdframed={style=mdbluebox},
+	headpunct={\\[3pt]},
+	postheadspace={0pt}
+]{thmbluebox}
+
+\declaretheoremstyle[
+	headfont=\bfseries\color{RawSienna},
+ 	%bodyfont=\normalfont\small,
+	mdframed={style=mdredbox},
+	headpunct={\\[3pt]},
+	postheadspace={0pt},
+]{thmredbox}
+
+\declaretheoremstyle[
+	headfont=\bfseries\color{ForestGreen!70!black},
+	bodyfont=\normalfont,
+	spaceabove=2pt,
+	spacebelow=1pt,
+	mdframed={style=mdgreenbox},
+	headpunct={.},
+]{thmgreenbox}
+
+\declaretheoremstyle[
+	headfont=\bfseries,
+	bodyfont=\normalfont,
+	spaceabove=2pt,
+	spacebelow=1pt,
+	mdframed={style=mdblackbox}
+]{thmblackbox}
+%------------------------------THEOREMS----------------------------------------
+%finally I declare the theorems
+\declaretheorem[style=thmbluebox,name=Theorem,numberwithin=chapter]{thm}
+\declaretheorem[style=thmbluebox,name=Lemma,sibling=thm]{lem}
+\declaretheorem[style=thmbluebox,name=Proposition,sibling=thm]{prop}
+\declaretheorem[style=thmbluebox,name=Corollary,sibling=thm]{cor}
+
+\declaretheorem[style=thmredbox,name=Example,numberwithin=chapter]{ex}
+
+\declaretheorem[style=thmgreenbox,name=Definition,numberwithin=chapter]{defn}
+
+\declaretheorem[style=thmblackbox,name=Observation,numberwithin=chapter]{obs}
+\declaretheorem[style=thmblackbox,name=Remark,sibling=obs]{rmk}
+%------------------------------------------------------------------------------
 %------------------------------------------------------------------------------
 \newcommand\pd{\partial}
 \newcommand\spd{\slashed{\partial}}

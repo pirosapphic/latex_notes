@@ -4,74 +4,74 @@
 \contentsline {section}{\numberline {1.2}Review: Quantum Mechanics and Special Relativity}{1}{section.1.2}%
 \contentsline {section}{\numberline {1.3}Natural units}{2}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Klein-Gordon Equation}{3}{section.1.4}%
-\contentsline {chapter}{\numberline {2}Elements of Group Theory}{4}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Lorentz-Poincaré group}{4}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Symmetries and Group Theory}{5}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Zoology}{5}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3}Lie Groups}{6}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Example: algebra of SO(3)}{6}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Example: algebra of SU(2)}{7}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Group representations}{7}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Example: angular momentum as a representation}{7}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Example: reducible representation}{8}{section.2.6}%
-\contentsline {section}{\numberline {2.7}The Lorentz Group Representation}{8}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Poincaré Group}{11}{section.2.8}%
-\contentsline {subsection}{\numberline {2.8.1}Massive and massless particles representations}{12}{subsection.2.8.1}%
-\contentsline {section}{\numberline {2.9}Non-finite representations of groups: field representations}{13}{section.2.9}%
-\contentsline {chapter}{\numberline {3}Classical Field Theory}{15}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Fields}{15}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Lagrangian density and locality}{16}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Transformations of fields}{16}{subsection.3.1.2}%
-\contentsline {section}{\numberline {3.2}Constructing a Lagrangian}{18}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Least action and Euler Lagrange equations}{18}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Noether's Theorem}{19}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Transformation parameters}{21}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Examples}{21}{subsection.3.4.2}%
-\contentsline {section}{\numberline {3.5}The action of a scalar field}{22}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Symmetries: translations}{23}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Symmetries: Lorentz invariance}{23}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Charged scalar field}{23}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Spinor Field}{25}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Spinor representations of the Lorentz Group}{25}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Invariants built from spinors}{25}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Dirac Spinor}{26}{subsection.3.6.3}%
-\contentsline {subsection}{\numberline {3.6.4}Expanding the group}{27}{subsection.3.6.4}%
-\contentsline {subsection}{\numberline {3.6.5}Weyl representation}{27}{subsection.3.6.5}%
-\contentsline {subsection}{\numberline {3.6.6}Action and Lagrangian for Spinor Fields}{27}{subsection.3.6.6}%
-\contentsline {section}{\numberline {3.7}The Dirac equation}{28}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Properties of the Dirac Spinors}{29}{section.3.8}%
-\contentsline {subsection}{\numberline {3.8.1}Covariance}{29}{subsection.3.8.1}%
-\contentsline {subsection}{\numberline {3.8.2}Rewriting of the Lorentz Algebra}{30}{subsection.3.8.2}%
-\contentsline {subsection}{\numberline {3.8.3}Klein-Gordon strikes back}{31}{subsection.3.8.3}%
-\contentsline {subsection}{\numberline {3.8.4}Parity invariance}{31}{subsection.3.8.4}%
-\contentsline {subsection}{\numberline {3.8.5}Recap of invariants}{31}{subsection.3.8.5}%
-\contentsline {section}{\numberline {3.9}Massless Dirac Equation}{32}{section.3.9}%
-\contentsline {subsection}{\numberline {3.9.1}More on Noether currents}{32}{subsection.3.9.1}%
-\contentsline {subsection}{\numberline {3.9.2}Chirality and Chiral projectors}{32}{subsection.3.9.2}%
-\contentsline {subsection}{\numberline {3.9.3}The spin operator}{33}{subsection.3.9.3}%
-\contentsline {section}{\numberline {3.10}Solution to the Dirac Equation}{33}{section.3.10}%
-\contentsline {chapter}{\numberline {4}Quantum Field Theory}{36}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Canonical Quantization of the Scalar Field}{36}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Fock Space}{39}{subsection.4.1.1}%
-\contentsline {section}{\numberline {4.2}Canonical Quantization of the charged scalar field}{40}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Noether currents and charges}{41}{subsection.4.2.1}%
-\contentsline {section}{\numberline {4.3}Canonical Quantization of the Dirac Field}{41}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Noether current and charges}{43}{subsection.4.3.1}%
-\contentsline {section}{\numberline {4.4}The Propagator}{43}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Naming conventions}{44}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Propagator for the scalar field}{44}{subsection.4.4.2}%
-\contentsline {subsubsection}{Integral representation of the theta function}{45}{section*.6}%
-\contentsline {subsection}{\numberline {4.4.3}Propagator as a Green function}{47}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.4.4}The propagator and Causality}{48}{subsection.4.4.4}%
-\contentsline {subsection}{\numberline {4.4.5}The Dirac Field Propagator}{48}{subsection.4.4.5}%
-\contentsline {chapter}{\numberline {5}Interacting theories}{50}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Perturbation in Quantum Mechanics}{50}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Perturbation in QFT}{51}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Ground state and vacuum}{53}{subsection.5.2.1}%
-\contentsline {section}{\numberline {5.3}Gell-Mann-Low Formula}{54}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Wick's Theorem}{55}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}The S-matrix}{57}{subsection.5.3.2}%
-\contentsline {section}{\numberline {5.4}The $\phi ^4$ self-interaction}{58}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Feynman Rules for self interaction}{60}{subsection.5.4.1}%
-\contentsline {section}{\numberline {5.5}Final remarks}{61}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Counting divergences}{61}{subsection.5.5.1}%
+\contentsline {chapter}{\numberline {2}Elements of Group Theory}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Lorentz-Poincaré group}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Symmetries and Group Theory}{6}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Zoology}{6}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3}Lie Groups}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Example: algebra of SO(3)}{7}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Example: algebra of SU(2)}{8}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Group representations}{8}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Example: angular momentum as a representation}{9}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Example: reducible representation}{9}{section.2.6}%
+\contentsline {section}{\numberline {2.7}The Lorentz Group Representation}{10}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Poincaré Group}{13}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Massive and massless particles representations}{14}{subsection.2.8.1}%
+\contentsline {section}{\numberline {2.9}Non-finite representations of groups: field representations}{15}{section.2.9}%
+\contentsline {chapter}{\numberline {3}Classical Field Theory}{16}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Fields}{16}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Lagrangian density and locality}{17}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Transformations of fields}{17}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Constructing a Lagrangian}{20}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Least action and Euler Lagrange equations}{21}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Noether's Theorem}{22}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Transformation parameters}{23}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Examples}{24}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}The action of a scalar field}{25}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Symmetries: translations}{25}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Symmetries: Lorentz invariance}{25}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Charged scalar field}{26}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Spinor Field}{27}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Spinor representations of the Lorentz Group}{27}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Invariants built from spinors}{27}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Dirac Spinor}{28}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Expanding the group}{29}{subsection.3.6.4}%
+\contentsline {subsection}{\numberline {3.6.5}Weyl representation}{29}{subsection.3.6.5}%
+\contentsline {subsection}{\numberline {3.6.6}Action and Lagrangian for Spinor Fields}{29}{subsection.3.6.6}%
+\contentsline {section}{\numberline {3.7}The Dirac equation}{30}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Properties of the Dirac Spinors}{31}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Covariance}{31}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Rewriting of the Lorentz Algebra}{32}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Klein-Gordon strikes back}{33}{subsection.3.8.3}%
+\contentsline {subsection}{\numberline {3.8.4}Parity invariance}{33}{subsection.3.8.4}%
+\contentsline {subsection}{\numberline {3.8.5}Recap of invariants}{33}{subsection.3.8.5}%
+\contentsline {section}{\numberline {3.9}Massless Dirac Equation}{34}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}More on Noether currents}{34}{subsection.3.9.1}%
+\contentsline {subsection}{\numberline {3.9.2}Chirality and Chiral projectors}{34}{subsection.3.9.2}%
+\contentsline {subsection}{\numberline {3.9.3}The spin operator}{35}{subsection.3.9.3}%
+\contentsline {section}{\numberline {3.10}Solution to the Dirac Equation}{35}{section.3.10}%
+\contentsline {chapter}{\numberline {4}Quantum Field Theory}{38}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Canonical Quantization of the Scalar Field}{38}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Fock Space}{41}{subsection.4.1.1}%
+\contentsline {section}{\numberline {4.2}Canonical Quantization of the charged scalar field}{42}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Noether currents and charges}{43}{subsection.4.2.1}%
+\contentsline {section}{\numberline {4.3}Canonical Quantization of the Dirac Field}{43}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Noether current and charges}{45}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}The Propagator}{46}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Naming conventions}{46}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Propagator for the scalar field}{47}{subsection.4.4.2}%
+\contentsline {subsubsection}{Integral representation of the theta function}{47}{section*.6}%
+\contentsline {subsection}{\numberline {4.4.3}Propagator as a Green function}{49}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}The propagator and Causality}{50}{subsection.4.4.4}%
+\contentsline {subsection}{\numberline {4.4.5}The Dirac Field Propagator}{51}{subsection.4.4.5}%
+\contentsline {chapter}{\numberline {5}Interacting theories}{52}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Perturbation in Quantum Mechanics}{52}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Perturbation in QFT}{53}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Ground state and vacuum}{56}{subsection.5.2.1}%
+\contentsline {section}{\numberline {5.3}Gell-Mann-Low Formula}{57}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Wick's Theorem}{58}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}The S-matrix}{60}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}The $\phi ^4$ self-interaction}{60}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Feynman Rules for self interaction}{63}{subsection.5.4.1}%
+\contentsline {section}{\numberline {5.5}Final remarks}{64}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Counting divergences}{64}{subsection.5.5.1}%
