@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1798658501.58963 "intro_QFT.tex" "intro_QFT.pdf" "intro_QFT" 1798658505.60988 0
+["lualatex"] 1798731561.24001 "intro_QFT.tex" "intro_QFT.pdf" "intro_QFT" 1798731565.2753 0
   "/etc/texmf/tex/generic/config/language.dat" 1788356983.60566 2850 b86a6c5c7bf423c3902454d7e037ed0f ""
   "/home/paolo/.texlive/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.657pk" 1796831490.34067 7808 745b118f553bb6d5587d6ac89c2a08fd ""
   "/home/paolo/.texlive/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1785064381.88596 128397 dc8cded2bbafe8195c86cdaea92e40b2 ""
@@ -446,9 +446,9 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792593924 5385490 8673be925240dc2054d816ce847ba982 ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1792593917 5660320 6eb139e4aa32812856570795124dba69 ""
   "F_prop.png" 1793096282.362 30153 2ccc8d7582d964db3c272336e72d4561 ""
-  "aux/intro_QFT.aux" 1798658505.20466 25098 abbd2ef2a734f1e6bb6a7545ab11f2b4 "lualatex"
-  "aux/intro_QFT.out" 1798658505.20766 14130 064528e913fd7392ac29f37de04c73ab "lualatex"
-  "aux/intro_QFT.toc" 1798658505.20766 6865 a21494fc55be87931acdc78e6737deb2 "lualatex"
+  "aux/intro_QFT.aux" 1798731564.8637 25102 182593e7d67a4c01e51862ee01a8d618 "lualatex"
+  "aux/intro_QFT.out" 1798731564.8667 14130 064528e913fd7392ac29f37de04c73ab "lualatex"
+  "aux/intro_QFT.toc" 1798731564.8667 6865 a21494fc55be87931acdc78e6737deb2 "lualatex"
   "frontpage.png" 1798365884.8762 15925 02cfb855971e5adf49b5b4b5a2993e23 ""
   "intro_QFT.tex" 1798654965.75858 7688 71f28443269482f99c3deaf142970f06 ""
   "lessons/les01_2309.tex" 1798656184.48261 4636 81f57e1eaff69ba940642e26fb2cb039 ""
@@ -457,9 +457,9 @@
   "lessons/les04_3009.tex" 1798655899.4146 6914 3e89accbc87a861f8112792624f07149 ""
   "lessons/les05_0110.tex" 1798656184.49261 6183 737b3e2490736e6f79a6aa78855f4f7e ""
   "lessons/les06_0510.tex" 1798656184.48961 3870 844541bba63c8c6a9092ad74f3ccb352 ""
-  "lessons/les07_0610.tex" 1798657715.37264 9622 9c5191463d8f4e2e129316f05600bc79 ""
-  "lessons/les08_0710.tex" 1798658117.38865 7376 3aa514e80689891fd6c7572bbc121509 ""
-  "lessons/les09_0810.tex" 1798658317.74465 6767 15df8e2534e23a1b014c8f750dfed7b4 ""
+  "lessons/les07_0610.tex" 1798725395.4017 9590 3bd2796dd162ff030317e63ea71bd762 ""
+  "lessons/les08_0710.tex" 1798726862.7647 7299 eb70df6385eff878904211fde78f52af ""
+  "lessons/les09_0810.tex" 1798731560.3857 6753 259d115c37c294c5fe7073dd8e09a90f ""
   "lessons/les10_1210.tex" 1798152593.26652 7878 e2595d9ec1dbca89915ff00b5021f9e3 ""
   "lessons/les11_1310.tex" 1798658369.28065 4446 975680edca8c9dad8501860860aa03a9 ""
   "lessons/les12_1510.tex" 1798656184.49061 6329 3c4fdaeb51f310a459b8b97b2c8390bf ""

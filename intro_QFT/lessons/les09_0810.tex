@@ -12,11 +12,11 @@ It is convenient to drop the dependency on the parameters of the transformation:
 let \(\omega^A\) be the parameters of the symmetry transformation, with the set
 of indices \(A\), then
 \begin{gather*}
-\delta x^\rho = \pdv{\delta x^\rho}{\omega^A}\delta\omega^A\\
-\delta \phi = \pdv{\delta\phi}{\omega^A}\delta\omega^A:
+\delta x^\rho = \fdv{x^\rho}{\omega^A}\delta\omega^A\\
+\delta \phi = \fdv{\phi}{\omega^A}\delta\omega^A:
 \end{gather*}
 in general the Noether current is in the form 
-$$J'^\mu = J\indices{^\mu_A}\delta\omega^A$$
+$$J^\mu = J\indices{^\mu_A}\delta\omega^A$$
 and, because the continuity equation holds $\forall \omega^A$,
 $$\pd_\mu J\indices{^\mu_A}\delta \omega^A=0
 \iff \pd_\mu J\indices{^\mu_A} = 0.$$
